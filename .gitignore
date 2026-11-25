@@ -1,0 +1,24 @@
+# secrets / signing
+*.jks
+*.keystore
+key.properties
+android/key.properties
+*.pem
+!assets/keys/*.pub.pem
+local.properties
+android/local.properties
+# build
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/.gradle/
+**/ios/Pods/
+*.iml
+.idea/
+# data
+data/
+*.sqlite
+*.db
+tmp/
