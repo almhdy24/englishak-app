@@ -28,6 +28,7 @@ class EventRow {
 abstract class LearningStore {
   Future<ReviewRow?> review(String itemId);
   Future<void> upsertReview(String itemId, int box, int dueAt, int streak, int lastSeen);
+
   /// item ids with due_at <= now ordered by box ASC, due_at ASC (max 300)
   Future<List<String>> dueIds(int now);
   Future<int> dueCount(int now);
@@ -35,6 +36,7 @@ abstract class LearningStore {
 
   Future<void> mistakeInc(String itemId, int now);
   Future<void> mistakeDelete(String itemId);
+
   /// ordered by last_at ASC
   Future<List<String>> mistakeIds();
   Future<int> mistakesCount();
@@ -43,6 +45,7 @@ abstract class LearningStore {
   Future<List<EventRow>> events({required String sinceDay, required Set<String> kinds});
 
   Future<int?> bestScore(String lessonId);
+
   /// best = max(best, score), attempts + 1, last_at = now
   Future<void> saveProgress(String lessonId, int score, int now);
   Future<List<ProgressRow>> progressRows();
@@ -74,8 +77,7 @@ class MemoryStore implements LearningStore {
   @override
   Future<ReviewRow?> review(String itemId) async => reviews[itemId];
   @override
-  Future<void> upsertReview(String itemId, int box, int dueAt, int streak, int lastSeen) async =>
-      reviews[itemId] = ReviewRow(box, dueAt, streak, lastSeen);
+  Future<void> upsertReview(String itemId, int box, int dueAt, int streak, int lastSeen) async => reviews[itemId] = ReviewRow(box, dueAt, streak, lastSeen);
   @override
   Future<List<String>> dueIds(int now) async {
     final l = reviews.entries.where((e) => e.value.dueAt <= now).toList()
@@ -143,8 +145,7 @@ class MemoryStore implements LearningStore {
   @override
   Future<void> addDayXp(String day, int xp) async => days[day] = (days[day] ?? 0) + xp;
   @override
-  Future<List<String>> practiceDays({required String sinceDay}) async =>
-      (days.keys.where((d) => d.compareTo(sinceDay) >= 0).toList()..sort());
+  Future<List<String>> practiceDays({required String sinceDay}) async => (days.keys.where((d) => d.compareTo(sinceDay) >= 0).toList()..sort());
   @override
   Future<int> totalXp() async => days.values.fold<int>(0, (a, b) => a + b);
   @override

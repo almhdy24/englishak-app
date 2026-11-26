@@ -59,8 +59,7 @@ class Engine {
 
   String get today => todayKey(DateTime.fromMillisecondsSinceEpoch(clock() * 1000, isUtc: true));
 
-  static bool isReviewable(Json it) =>
-      isGraded(it) || (it['t'] == 'flash' && (it['en'] ?? '').toString().isNotEmpty && (it['ar'] ?? '').toString().isNotEmpty);
+  static bool isReviewable(Json it) => isGraded(it) || (it['t'] == 'flash' && (it['en'] ?? '').toString().isNotEmpty && (it['ar'] ?? '').toString().isNotEmpty);
 
   /* ---------------- answers ---------------- */
 
@@ -148,7 +147,10 @@ class Engine {
     return out;
   }
 
-  List<Json> itemsByIds(List<String> ids) => [for (final id in ids) if (content.itemFind(id) case final f?) f.item];
+  List<Json> itemsByIds(List<String> ids) => [
+        for (final id in ids)
+          if (content.itemFind(id) case final f?) f.item
+      ];
 
   /// flash card → "What does X mean?" with two other glosses from the unit.
   Json flashToChoice(Json it, List<Json> pool) {
@@ -159,8 +161,13 @@ class Engine {
     }.toList()
       ..shuffle(rng);
     return {
-      't': 'choice', 'id': it['id'], 'say': it['en'], 'q': 'What does "${it['en']}" mean?',
-      'o': [ans, ...c.take(2)], 'a': 0, '_from': 'flash',
+      't': 'choice',
+      'id': it['id'],
+      'say': it['en'],
+      'q': 'What does "${it['en']}" mean?',
+      'o': [ans, ...c.take(2)],
+      'a': 0,
+      '_from': 'flash',
       if (it['img'] != null) 'img': it['img'],
       if (it['audio'] != null) 'audio': it['audio'],
     };
@@ -244,8 +251,7 @@ class Engine {
 
   /// Adaptive rule 1: the two most recent results in the unit are both 90+ and lessons remain.
   Future<bool> offerSkipCheck(String unitKey) async {
-    final rows = (await store.progressRows()).where((r) => r.lessonId.startsWith('$unitKey-l')).toList()
-      ..sort((a, b) => b.lastAt.compareTo(a.lastAt));
+    final rows = (await store.progressRows()).where((r) => r.lessonId.startsWith('$unitKey-l')).toList()..sort((a, b) => b.lastAt.compareTo(a.lastAt));
     if (rows.length < 2 || rows[0].best < 90 || rows[1].best < 90) return false;
     final s = await unitState(unitKey);
     return s != null && s.open && s.unpassed.isNotEmpty;
@@ -344,7 +350,8 @@ class Engine {
   /* ---------------- session results (api/session-done.php) ---------------- */
 
   Future<({int score, int correct, int total, List<WeakTopic> weak, bool passed, bool stampNew, int skipped})> finishSession(
-      String mode, String key, List<(String, int)> answers, {String? game, int points = 0}) async {
+      String mode, String key, List<(String, int)> answers,
+      {String? game, int points = 0}) async {
     UnitState? s;
     var ans = answers;
     if (mode == 'challenge' || mode == 'skipcheck') {
@@ -385,7 +392,15 @@ class Engine {
         await store.eventInc(today, 'game_complete', '', 1);
         await markPracticeDay(r.correct * 3);
     }
-    return (score: r.score, correct: r.correct, total: r.total, weak: weakTopics(r.wrong).take(4).toList(), passed: passed, stampNew: stampNew, skipped: skipped);
+    return (
+      score: r.score,
+      correct: r.correct,
+      total: r.total,
+      weak: weakTopics(r.wrong).take(4).toList(),
+      passed: passed,
+      stampNew: stampNew,
+      skipped: skipped
+    );
   }
 
   List<WeakTopic> weakTopics(List<String> wrongIds) {
@@ -403,7 +418,8 @@ class Engine {
 
   Future<WeekProgress> week() async {
     final since = weekStart(today);
-    final from = DateTime.utc(int.parse(since.substring(0, 4)), int.parse(since.substring(5, 7)), int.parse(since.substring(8))).subtract(const Duration(days: 84));
+    final from =
+        DateTime.utc(int.parse(since.substring(0, 4)), int.parse(since.substring(5, 7)), int.parse(since.substring(8))).subtract(const Duration(days: 84));
     return weekProgress(await store.practiceDays(sinceDay: dayKey(from)), today);
   }
 
@@ -414,13 +430,15 @@ class Engine {
       return d.compareTo(wk.weekStart) >= 0 && p.best >= lessonPassScore;
     }).length;
     final stamps = await store.stamps();
-    final newStamps = stamps.values.where((s) => todayKey(DateTime.fromMillisecondsSinceEpoch(s.earnedAt * 1000, isUtc: true)).compareTo(wk.weekStart) >= 0).length;
+    final newStamps =
+        stamps.values.where((s) => todayKey(DateTime.fromMillisecondsSinceEpoch(s.earnedAt * 1000, isUtc: true)).compareTo(wk.weekStart) >= 0).length;
     final by = <String, ({String title, String unit, int ok, int bad})>{};
     for (final e in await store.events(sinceDay: wk.weekStart, kinds: {'item_correct', 'item_wrong'})) {
       final f = content.itemFind(e.itemId);
       if (f == null) continue;
       final v = by[f.lessonId] ?? (title: f.lesson['title_ar'] as String, unit: f.unit['title_ar'] as String, ok: 0, bad: 0);
-      by[f.lessonId] = e.kind == 'item_correct' ? (title: v.title, unit: v.unit, ok: v.ok + e.n, bad: v.bad) : (title: v.title, unit: v.unit, ok: v.ok, bad: v.bad + e.n);
+      by[f.lessonId] =
+          e.kind == 'item_correct' ? (title: v.title, unit: v.unit, ok: v.ok + e.n, bad: v.bad) : (title: v.title, unit: v.unit, ok: v.ok, bad: v.bad + e.n);
     }
     final strong = <TopicAccuracy>[], weak = <TopicAccuracy>[];
     var answers = 0;

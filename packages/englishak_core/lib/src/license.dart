@@ -58,7 +58,8 @@ License? parseLicense(String raw, RSAPublicKey pub) {
     if (p['v'] != 1 || p['scope'] != 'all-books') return null;
     final ck = base64.decode(p['ck'] as String);
     if (ck.length != 32) return null;
-    return License(t, p['lid'].toString(), (p['iat'] as num).toInt(), (p['exp'] as num).toInt(), p['scope'] as String, p['dh'] as String?, Uint8List.fromList(ck));
+    return License(
+        t, p['lid'].toString(), (p['iat'] as num).toInt(), (p['exp'] as num).toInt(), p['scope'] as String, p['dh'] as String?, Uint8List.fromList(ck));
   } catch (_) {
     return null;
   }

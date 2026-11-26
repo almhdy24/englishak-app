@@ -1,0 +1,131 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:englishak_core/englishak_core.dart';
+import 'package:flutter/services.dart';
+import 'package:path/path.dart' as p;
+import 'package:pointycastle/export.dart' show RSAPublicKey;
+
+import 'config.dart';
+
+/// Where a pack lives: bundled Flutter asset folder, or a verified download in app documents.
+class PackSource {
+  final String book;
+  final String? assetDir; // assets/packs/smile1
+  final String? fileDir; // <documents>/packs/smile2/<version>
+  final PackManifest manifest;
+  final Map<String, PackFile> files;
+  PackSource(this.book, this.assetDir, this.fileDir, this.manifest) : files = {for (final f in manifest.files) f.path: f};
+  bool get bundled => assetDir != null;
+}
+
+/// Loads content packs, verifies their signed manifests, decrypts paid units on the fly,
+/// and exposes a ContentIndex for the engine.
+class PackService {
+  final AssetBundle bundle;
+  final RSAPublicKey publicKey;
+  final String documentsDir;
+  final Map<String, PackSource> sources = {};
+  final Map<String, Map<String, dynamic>> bookMeta = {};
+  ContentIndex content = ContentIndex();
+
+  PackService(this.bundle, this.publicKey, this.documentsDir);
+
+  String get packsDir => p.join(documentsDir, 'packs');
+
+  Future<Uint8List> _asset(String path) async => (await bundle.load(path)).buffer.asUint8List();
+
+  Future<PackSource?> _openAsset(String book, String dir) async {
+    try {
+      final m = await _asset('$dir/manifest.json');
+      final sig = await bundle.loadString('$dir/manifest.sig');
+      if (!verifyManifest(m, sig, publicKey)) return null;
+      return PackSource(book, dir, null, PackManifest.parse(utf8.decode(m)));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Downloaded pack: <documents>/packs/<book>/current → version folder (see downloads.dart).
+  Future<PackSource?> _openDownloaded(String book) async {
+    try {
+      final link = File(p.join(packsDir, book, 'current.txt'));
+      if (!await link.exists()) return null;
+      final dir = p.join(packsDir, book, (await link.readAsString()).trim());
+      final m = await File(p.join(dir, 'manifest.json')).readAsBytes();
+      final sig = await File(p.join(dir, 'manifest.sig')).readAsString();
+      if (!verifyManifest(m, sig, publicKey)) return null;
+      return PackSource(book, null, dir, PackManifest.parse(utf8.decode(m)));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// (Re)loads every available book. [ck] = content key from a valid license, or null.
+  Future<void> load(Uint8List? ck) async {
+    sources.clear();
+    bookMeta.clear();
+    content = ContentIndex();
+    for (final book in ContentIndex.bookIds) {
+      // a newer downloaded version wins over the bundled one
+      final dl = await _openDownloaded(book);
+      final asset = dl == null
+          ? (book == 'smile1' ? await _openAsset(book, 'assets/packs/smile1') : (allBooksBundled ? await _openAsset(book, 'assets/packs_extra/$book') : null))
+          : null;
+      final src = dl ?? asset;
+      if (src == null) continue;
+      sources[book] = src;
+      final meta = jsonDecode(utf8.decode(await _read(src, 'book.json'))) as Map<String, dynamic>;
+      bookMeta[book] = meta;
+      content.addBook(meta);
+      for (final u in (meta['units'] as List).cast<Map<String, dynamic>>()) {
+        final bytes = await readFile(book, 'units/${u['id']}.json', ck);
+        if (bytes == null) continue; // locked: no license
+        final j = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+        content.addUnitItems(book, u['id'] as String, (j['lessons'] as Map).cast<String, dynamic>());
+      }
+    }
+  }
+
+  Future<Uint8List> _read(PackSource s, String path) async {
+    if (!PackManifest.safePath(path)) throw ArgumentError(path);
+    return s.bundled ? _asset('${s.assetDir}/$path') : File(p.join(s.fileDir!, path)).readAsBytes();
+  }
+
+  /// Bytes of a pack file, decrypted when needed. null when missing or locked.
+  Future<Uint8List?> readFile(String book, String path, Uint8List? ck) async {
+    final s = sources[book];
+    final f = s?.files[path];
+    if (s == null || f == null) return null;
+    try {
+      return openPackFile(s.manifest, f, await _read(s, path), ck);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  bool hasBook(String book) => sources.containsKey(book);
+
+  /// Pack path of an item image name.
+  String? imagePath(String book, String name) => (bookMeta[book]?['images'] as Map?)?[name] as String?;
+
+  /// lesson.js resolveAudioUrl: explicit pack path, or audio_map key word_/sentence_/say_ + slug.
+  String? audioPath(String book, String target, {String type = 'word'}) {
+    if (target.startsWith('audio/')) return target;
+    final map = (bookMeta[book]?['audio_map'] as Map?)?.cast<String, dynamic>();
+    if (map == null) return null;
+    final slug = target.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+    for (final k in ['${type}_$slug', 'word_$slug', 'sentence_$slug', 'say_$slug']) {
+      if (map[k] is String) return map[k] as String;
+    }
+    return null;
+  }
+
+  Future<Uint8List?> readCommon(String path) async {
+    try {
+      return await _asset('assets/packs/common/$path');
+    } catch (_) {
+      return null;
+    }
+  }
+}

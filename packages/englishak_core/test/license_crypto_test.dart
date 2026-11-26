@@ -30,7 +30,9 @@ void main() {
     test('tampered payload, signature, prefix rejected', () {
       final raw = fx['license_valid'] as String;
       final p = raw.split('.');
-      final forged = base64Url.encode(utf8.encode(jsonEncode({'v': 1, 'lid': 'x', 'iat': 0, 'exp': 4102444800, 'scope': 'all-books', 'ck': fx['ck_b64']}))).replaceAll('=', '');
+      final forged = base64Url
+          .encode(utf8.encode(jsonEncode({'v': 1, 'lid': 'x', 'iat': 0, 'exp': 4102444800, 'scope': 'all-books', 'ck': fx['ck_b64']})))
+          .replaceAll('=', '');
       expect(parseLicense('EAK1.$forged.${p[2]}', pub), isNull);
       expect(parseLicense('${p[0]}.${p[1]}.${p[2].substring(0, p[2].length - 4)}AAAA', pub), isNull);
       expect(parseLicense('EAK2.${p[1]}.${p[2]}', pub), isNull);

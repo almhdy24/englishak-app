@@ -40,7 +40,10 @@ Leitner leitnerNext({int? prevBox, int? prevStreak, required int ok, required in
 
 /// Round-robin across groups (units) — interleaving. Mirrors interleave() in learning.php.
 List<T> interleave<T>(Map<String, List<T>> groups, int limit) {
-  final g = {for (final e in groups.entries) if (e.value.isNotEmpty) e.key: List<T>.of(e.value)};
+  final g = {
+    for (final e in groups.entries)
+      if (e.value.isNotEmpty) e.key: List<T>.of(e.value)
+  };
   final out = <T>[];
   while (out.length < limit && g.isNotEmpty) {
     for (final k in g.keys.toList()) {

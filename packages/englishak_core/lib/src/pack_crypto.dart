@@ -13,8 +13,7 @@ import 'package:pointycastle/export.dart';
 
 import 'license.dart';
 
-Uint8List bookKey(Uint8List contentKey, String bookId) =>
-    Uint8List.fromList(c.Hmac(c.sha256, contentKey).convert(utf8.encode('eak-pack:$bookId')).bytes);
+Uint8List bookKey(Uint8List contentKey, String bookId) => Uint8List.fromList(c.Hmac(c.sha256, contentKey).convert(utf8.encode('eak-pack:$bookId')).bytes);
 
 Uint8List fileIv(String version, String path) => Uint8List.fromList(c.sha256.convert(utf8.encode('$version|$path')).bytes.sublist(0, 16));
 

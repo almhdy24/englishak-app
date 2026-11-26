@@ -8,13 +8,102 @@ class Fix {
   final List<String> words; // tap
   final int idx; // tap: index of the wrong word
   final String fix, end, wrong; // tap: correction; choose: wrong sentence
-  const Fix({required this.id, required this.kind, required this.right, required this.rule, this.words = const [], this.idx = -1, this.fix = '', this.end = '', this.wrong = ''});
+  const Fix(
+      {required this.id,
+      required this.kind,
+      required this.right,
+      required this.rule,
+      this.words = const [],
+      this.idx = -1,
+      this.fix = '',
+      this.end = '',
+      this.wrong = ''});
 }
 
-const _noS = {'is', 'was', 'has', 'does', 'goes', 'this', 'his', 'us', 'always', 'bus', 'glass', 'class', 'grass', 'yes', 'its', 'news', 'clothes', 'chess', 'sometimes', 'plus', 'less', 'across'};
-const _adj = {'big', 'small', 'new', 'old', 'red', 'green', 'blue', 'white', 'black', 'beautiful', 'clean', 'long', 'tall', 'large', 'little', 'good', 'kind', 'young', 'hot', 'cold', 'fresh', 'famous', 'modern', 'wooden', 'traditional', 'clever', 'warm', 'sweet', 'heavy', 'bright', 'healthy', 'favourite', 'colourful'};
+const _noS = {
+  'is',
+  'was',
+  'has',
+  'does',
+  'goes',
+  'this',
+  'his',
+  'us',
+  'always',
+  'bus',
+  'glass',
+  'class',
+  'grass',
+  'yes',
+  'its',
+  'news',
+  'clothes',
+  'chess',
+  'sometimes',
+  'plus',
+  'less',
+  'across'
+};
+const _adj = {
+  'big',
+  'small',
+  'new',
+  'old',
+  'red',
+  'green',
+  'blue',
+  'white',
+  'black',
+  'beautiful',
+  'clean',
+  'long',
+  'tall',
+  'large',
+  'little',
+  'good',
+  'kind',
+  'young',
+  'hot',
+  'cold',
+  'fresh',
+  'famous',
+  'modern',
+  'wooden',
+  'traditional',
+  'clever',
+  'warm',
+  'sweet',
+  'heavy',
+  'bright',
+  'healthy',
+  'favourite',
+  'colourful'
+};
 const _fem = {'mother', 'sister', 'grandmother', 'aunt', 'daughter', 'girl', 'nurse'};
-const _masc = {'father', 'brother', 'grandfather', 'uncle', 'son', 'boy', 'baker', 'farmer', 'grocer', 'carpenter', 'tailor', 'imam', 'pilot', 'driver', 'poet', 'artist', 'doctor', 'teacher', 'coach', 'referee', 'shopkeeper', 'seller'};
+const _masc = {
+  'father',
+  'brother',
+  'grandfather',
+  'uncle',
+  'son',
+  'boy',
+  'baker',
+  'farmer',
+  'grocer',
+  'carpenter',
+  'tailor',
+  'imam',
+  'pilot',
+  'driver',
+  'poet',
+  'artist',
+  'doctor',
+  'teacher',
+  'coach',
+  'referee',
+  'shopkeeper',
+  'seller'
+};
 
 Fix? makeFix(String sentence, String id) {
   final s = sentence.trim().replaceAll(RegExp(r'\s+'), ' ');
@@ -34,7 +123,8 @@ Fix? makeFix(String sentence, String id) {
   for (var i = 1; i <= 2 && i < w.length; i++) {
     if (const {'is', 'are', 'am'}.contains(w[i]) && i + 1 < w.length && !w[i + 1].endsWith('ing')) {
       final bad = List.of(w)..removeAt(i);
-      return Fix(id: id, kind: 'choose', wrong: '${bad.join(' ')}$end', right: s, rule: 'الجملة الإنجليزية تحتاج فعل am أو is أو are حتى لو ما في فعل في العربي.');
+      return Fix(
+          id: id, kind: 'choose', wrong: '${bad.join(' ')}$end', right: s, rule: 'الجملة الإنجليزية تحتاج فعل am أو is أو are حتى لو ما في فعل في العربي.');
     }
   }
   // 3) resumptive pronoun: The brain controls → The brain it controls
@@ -42,7 +132,15 @@ Fix? makeFix(String sentence, String id) {
     final n = w[1].toLowerCase();
     final pron = _fem.contains(n) ? 'she' : (_masc.contains(n) ? 'he' : 'it');
     final bad = List.of(w)..insert(2, pron);
-    return Fix(id: id, kind: 'tap', words: bad, idx: 2, fix: '(احذفها)', right: s, end: end, rule: 'لا نكرر الفاعل بضمير بعده: The brain controls وليس The brain it controls.');
+    return Fix(
+        id: id,
+        kind: 'tap',
+        words: bad,
+        idx: 2,
+        fix: '(احذفها)',
+        right: s,
+        end: end,
+        rule: 'لا نكرر الفاعل بضمير بعده: The brain controls وليس The brain it controls.');
   }
   // 4) adjective after the noun
   for (var i = 1; i < w.length; i++) {
@@ -82,7 +180,8 @@ class GamePool {
 
 /// game_pool(): due items first, then the current unit and the previous one.
 /// [imageUsable] filters placeholder images (the pack exporter already dropped shared placeholders).
-GamePool buildGamePool(ContentIndex content, String unitKey, List<String> dueIds, {String? Function(String name)? imagePath, String? Function(String audio)? audioPath}) {
+GamePool buildGamePool(ContentIndex content, String unitKey, List<String> dueIds,
+    {String? Function(String name)? imagePath, String? Function(String audio)? audioPath}) {
   final words = <String, GameWord>{};
   final sentences = <String, GameSentence>{};
   final fixes = <String, Fix>{};

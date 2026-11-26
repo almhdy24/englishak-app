@@ -23,17 +23,43 @@ void main() {
   });
   test('norm and typed answers (curly apostrophe, case, punctuation, alt)', () {
     expect(norm('  Don’t  Stop! '), "don't stop");
-    final it = {'t': 'type', 'a': 'neighbour', 'alt': ['neighbor']};
+    final it = {
+      't': 'type',
+      'a': 'neighbour',
+      'alt': ['neighbor']
+    };
     expect(checkTyped(it, 'Neighbor.'), isTrue);
     expect(checkTyped(it, 'neighbur'), isFalse);
-    expect(checkOrder({'w': ['I', 'play', 'chess'], 'a': 'I play chess'}, [0, 1, 2]), isTrue);
-    expect(checkOrder({'w': ['I', 'play', 'chess'], 'a': 'I play chess'}, [1, 0, 2]), isFalse);
+    expect(
+        checkOrder({
+          'w': ['I', 'play', 'chess'],
+          'a': 'I play chess'
+        }, [
+          0,
+          1,
+          2
+        ]),
+        isTrue);
+    expect(
+        checkOrder({
+          'w': ['I', 'play', 'chess'],
+          'a': 'I play chess'
+        }, [
+          1,
+          0,
+          2
+        ]),
+        isFalse);
   });
   test('shuffledOptions keeps the right answer and moves it off index 0 when possible', () {
     final rng = Random(3);
     var moved = 0;
     for (var i = 0; i < 200; i++) {
-      final s = shuffledOptions({'t': 'choice', 'o': ['right', 'b', 'c'], 'a': 0}, rng);
+      final s = shuffledOptions({
+        't': 'choice',
+        'o': ['right', 'b', 'c'],
+        'a': 0
+      }, rng);
       expect((s['o'] as List)[s['a'] as int], 'right');
       if (s['a'] != 0) moved++;
     }

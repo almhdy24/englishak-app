@@ -1,0 +1,267 @@
+name: englishak
+description: إنجليزك — تمارين إنجليزي لطلاب المرحلة المتوسطة في السودان. Works fully offline.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  englishak_core:
+    path: packages/englishak_core
+  pointycastle: ^3.9.1          # RSA public key type (verification lives in englishak_core)
+  flutter_riverpod: ^2.5.1      # state: small, no code generation
+  sqflite: ^2.3.3               # local DB: plain SQL copied from the web, no build_runner
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  just_audio: ^0.9.39           # offline audio from assets, files and decrypted bytes
+  record: ^5.1.2                # "listen to yourself" (local temp file, never uploaded)
+  share_plus: ^10.0.0           # Android share sheet for the parent summary
+  url_launcher: ^6.3.0          # WhatsApp support link
+  http: ^1.2.2                  # optional pack downloads / updates (Range requests)
+  archive: ^3.6.1               # unzip downloaded packs
+  mobile_scanner: ^5.2.3        # scan the license QR (optional; paste works too)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/keys/
+    - assets/packs/common/
+    - assets/packs/common/icons/
+    - assets/packs/common/stamps/
+    - assets/packs/smile1/
+    - assets/packs/smile1/audio/u1/dialogues/
+    - assets/packs/smile1/audio/u1/listening/
+    - assets/packs/smile1/audio/u1/sentences/
+    - assets/packs/smile1/audio/u1/stories/
+    - assets/packs/smile1/audio/u1/vocab/
+    - assets/packs/smile1/audio/u2/dialogues/
+    - assets/packs/smile1/audio/u2/listening/
+    - assets/packs/smile1/audio/u2/sentences/
+    - assets/packs/smile1/audio/u2/stories/
+    - assets/packs/smile1/audio/u2/vocab/
+    - assets/packs/smile1/audio/u3/dialogues/
+    - assets/packs/smile1/audio/u3/listening/
+    - assets/packs/smile1/audio/u3/sentences/
+    - assets/packs/smile1/audio/u3/stories/
+    - assets/packs/smile1/audio/u3/vocab/
+    - assets/packs/smile1/audio/u4/dialogues/
+    - assets/packs/smile1/audio/u4/listening/
+    - assets/packs/smile1/audio/u4/sentences/
+    - assets/packs/smile1/audio/u4/stories/
+    - assets/packs/smile1/audio/u4/vocab/
+    - assets/packs/smile1/audio/u5/dialogues/
+    - assets/packs/smile1/audio/u5/listening/
+    - assets/packs/smile1/audio/u5/sentences/
+    - assets/packs/smile1/audio/u5/stories/
+    - assets/packs/smile1/audio/u5/vocab/
+    - assets/packs/smile1/audio/u6/dialogues/
+    - assets/packs/smile1/audio/u6/listening/
+    - assets/packs/smile1/audio/u6/sentences/
+    - assets/packs/smile1/audio/u6/stories/
+    - assets/packs/smile1/audio/u6/vocab/
+    - assets/packs/smile1/audio/u7/dialogues/
+    - assets/packs/smile1/audio/u7/listening/
+    - assets/packs/smile1/audio/u7/sentences/
+    - assets/packs/smile1/audio/u7/stories/
+    - assets/packs/smile1/audio/u7/vocab/
+    - assets/packs/smile1/audio/u8/dialogues/
+    - assets/packs/smile1/audio/u8/listening/
+    - assets/packs/smile1/audio/u8/sentences/
+    - assets/packs/smile1/audio/u8/stories/
+    - assets/packs/smile1/audio/u8/vocab/
+    - assets/packs/smile1/img/
+    - assets/packs/smile1/units/
+    - path: assets/packs_extra/smile2/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u1/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u1/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u1/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u1/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u1/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u2/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u2/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u2/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u2/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u2/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u3/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u3/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u3/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u3/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u3/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u4/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u4/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u4/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u4/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u4/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u5/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u5/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u5/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u5/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u5/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u6/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u6/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u6/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u6/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u6/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u7/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u7/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u7/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u7/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u7/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u8/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u8/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u8/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u8/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/audio/u8/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/img/
+      flavors: [all]
+    - path: assets/packs_extra/smile2/units/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u1/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u1/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u1/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u1/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u1/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u2/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u2/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u2/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u2/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u2/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u3/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u3/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u3/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u3/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u3/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u4/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u4/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u4/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u4/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u4/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u5/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u5/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u5/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u5/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u5/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u6/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u6/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u6/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u6/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u6/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u7/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u7/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u7/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u7/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u7/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u8/dialogues/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u8/listening/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u8/sentences/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u8/stories/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/audio/u8/vocab/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/img/
+      flavors: [all]
+    - path: assets/packs_extra/smile3/units/
+      flavors: [all]
+  fonts:
+    - family: Naskh
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf
+        - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
+          weight: 700
+    - family: Andika
+      fonts:
+        - asset: assets/fonts/Andika-Regular.ttf
+        - asset: assets/fonts/Andika-Bold.ttf
+          weight: 700

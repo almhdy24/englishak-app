@@ -48,7 +48,15 @@ void main() {
       final s = MemoryStore();
       final e = free(s);
       final r = await e.recordAnswers([('s1u1l1-07', 1), ('s1u1l1-08', 0), ('s1u1l2-01', 1), ('s1u2l1-07', 1), ('s1u1l1-07', 0)], now: now);
-      expect([r.total, r.correct, r.wrong], [2, 1, ['s1u1l1-08']]);
+      expect([
+        r.total,
+        r.correct,
+        r.wrong
+      ], [
+        2,
+        1,
+        ['s1u1l1-08']
+      ]);
       expect(s.reviews['s1u1l1-07']!.box, 2);
       expect(s.reviews['s1u1l1-07']!.dueAt, now + 2 * day);
       expect(await s.mistakesCount(), 1);
@@ -113,7 +121,12 @@ void main() {
       for (var i = 1; i <= 8; i++) {
         await s.saveProgress('smile1-u1-l$i', 80, now);
       }
-      final ans = [for (final id in ['s1u1l1-07', 's1u1l1-08', 's1u1l1-09', 's1u1l1-10', 's1u1l1-11', 's1u1l1-12', 's1u1l2-02', 's1u1l2-03', 's1u1l2-04', 's1u1l2-05']) (id, 1), ('s1u1l2-06', 0), ('s2u1l1-07', 1)];
+      final ans = [
+        for (final id in ['s1u1l1-07', 's1u1l1-08', 's1u1l1-09', 's1u1l1-10', 's1u1l1-11', 's1u1l1-12', 's1u1l2-02', 's1u1l2-03', 's1u1l2-04', 's1u1l2-05'])
+          (id, 1),
+        ('s1u1l2-06', 0),
+        ('s2u1l1-07', 1)
+      ];
       final r = await e.finishSession('challenge', 'smile1-u1', ans);
       expect(r.total, 11);
       expect(r.passed, isTrue);

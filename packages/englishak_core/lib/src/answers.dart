@@ -4,12 +4,7 @@ library;
 import 'dart:math';
 
 /// lesson.js `norm`: lowercase, curly quotes → ', drop . , ! ? ; : " and smart double quotes, collapse spaces.
-String norm(String s) => s
-    .toLowerCase()
-    .replaceAll(RegExp('[‘’`]'), "'")
-    .replaceAll(RegExp('[.,!?;:"“”]'), '')
-    .replaceAll(RegExp(r'\s+'), ' ')
-    .trim();
+String norm(String s) => s.toLowerCase().replaceAll(RegExp('[‘’`]'), "'").replaceAll(RegExp('[.,!?;:"“”]'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
 
 /// `type` items: answer `a` plus optional `alt` list.
 bool checkTyped(Map<String, dynamic> item, String given) {
@@ -36,5 +31,9 @@ Map<String, dynamic> shuffledOptions(Map<String, dynamic> item, Random rng) {
     order.shuffle(rng);
     guard++;
   } while (order.length > 1 && guard < 8 && order[0] == a);
-  return {...item, 'o': [for (final i in order) o[i]], 'a': order.indexOf(a)};
+  return {
+    ...item,
+    'o': [for (final i in order) o[i]],
+    'a': order.indexOf(a)
+  };
 }
