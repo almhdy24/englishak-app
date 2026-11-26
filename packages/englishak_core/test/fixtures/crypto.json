@@ -1,0 +1,14 @@
+{
+    "license_valid": "EAK1.eyJ2IjoxLCJsaWQiOiJ1Ny03OWE1ODJkMyIsImlhdCI6MTc5NTY1MTE4MSwiZXhwIjoxODAzNDI3MTgxLCJzY29wZSI6ImFsbC1ib29rcyIsImNrIjoiRVJFUkVSRVJFUkVSRVJFUkVSRVJFU0lpSWlJaUlpSWlJaUlpSWlJaUlpST0iLCJkaCI6InRhYi1hNyJ9.Dkt7IsvkXgWCHmEd2GgH-GZ-0seRaDTjm84WXJOs2QLnOYcYB_zQA1xSydc_z4Bt8Dxn7Fk0wxsfjRqn_G8HWGZzywq_7-2vFlhnb6B9YvKHVdQT-ynqOrlY4T7a3kJ7oVSv6q82J1b_lAsBqUqtt5lUlLcexIfPxRJqU6OHYBdjk8plfLHwreq1DlGa6Jt-MNnx2WkF4x9eCrklHwRSmaZ6JpitqQXpmZnBd3mQkCSSOHr54jtUW9zUWlNgKMhBUtPjjqbXpecNy9Qv6qYqCxlZS1f8V0kqjGbtPTNbhpstiXTLKoJqjX6FhukB0UerJbVfJIDUswFQyRnmiZco_Q",
+    "license_expired": "EAK1.eyJ2IjoxLCJsaWQiOiJ1Ny1vbGQiLCJpYXQiOjE3NzgzNzExODEsImV4cCI6MTc5NDc4NzE4MSwic2NvcGUiOiJhbGwtYm9va3MiLCJjayI6IkVSRVJFUkVSRVJFUkVSRVJFUkVSRVNJaUlpSWlJaUlpSWlJaUlpSWlJaUk9In0.CE-_ExUXZAaDTAAZ_0YGkn_5zLNzmkcvw9_wUMIuKVNNk8KZPUCA7OJu6Fqfyxdu85QsqOHp-JfH51N-6LxEW8zmk-qaUl1jTC0XB0OApfL2OAku_olfmkZuevLJB-ENB6kGkfJh4b8a6Vzi72PFANZSJLszD2mibbSSui9Qq07iaE14e9qkr-ww6NufcTzjP3Y850QFT671oTyZ11zmviHb53Tk621qoftppulUJB5mmPkpwz3Vc7Vv_DLw7YTX2NBArSGD2DM1d9iw2bQ-ABiaNY1__5aFL7Iz0KNPdTQDpUdhmm3sFhgnN7WLv4B2kH0cTTOkoDGEoVUyxbfJlQ",
+    "now": 1795651181,
+    "ck_b64": "ERERERERERERERERERERESIiIiIiIiIiIiIiIiIiIiI=",
+    "book_key_hex": "89867a10ce3b9beb26413287e49f4e2b92839860eeaeb9a5e8392d032267c665",
+    "iv_hex": "4f6ed42404ce34cb3a7e69a4b94ea8d0",
+    "version": "abc123def456",
+    "path": "units/u2.json",
+    "plain_b64": "SGVsbG8gRU5HTElTSEFLIOKAlCDZhdix2K3YqNin2IwgdGhpcyBpcyB1bml0IDIgY29udGVudC4gMDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OQ==",
+    "cipher_b64": "OCodbsorZX7w4gk+IImTgGK3+lCTQclYSz4zhT+jJGKQkHldGVYm+ItIRUO4UhBsqIm648/pdTUUhO5iJSWrJPXjBW9sbSmFz5pVsqYCo3+LIiDId3wURlH36Rwx/lv0nIvM1OA3FDI3FOiOJBBQEzIQOWa1FX012GPho2YXNw==",
+    "manifest": "{\n    \"format\": 1,\n    \"book\": \"smile1\",\n    \"version\": \"abc123def456\",\n    \"files\": [\n        {\n            \"path\": \"units/u2.json\",\n            \"sha256\": \"a7d6e77f2ad175ab05b3d5b0727ee764e0a1ec5a349f30eb1d23b911cf799306\",\n            \"bytes\": 127,\n            \"unit\": \"u2\",\n            \"enc\": true\n        }\n    ],\n    \"total_bytes\": 127,\n    \"encrypted_units\": [\n        \"u2\"\n    ]\n}",
+    "manifest_sig": "kRJnh7bMs0ZA0qt913qtieHZf7BbDoucmWsBxZ7/mVkCNu9NmwH52CVof9jYwAlBiZL6rBPd922prGlOlBRjSrUKnJCDCcFHYJKeqFBIRX3r+5RFT/wwu3WEDd0igjf9rbkEJG91pzFVv9NyPpDMm5w2hfi80dQ+il2l7X4/pB1njunQPeUTBWy6cKubdj9qgSLhuhN0M9klE9lOknDUvrwj1dkxZOTSeGkQtht2j5fppMOWyFftsSD9xyaKn9/P/1rpMsWTCZZ3XroQeQjLZznuVrTO6N8KwHFYLHUQudajyS1RRxqsb+FgiK0qQE/QDbHN3xDx3EnTA32GGk35BA=="
+}

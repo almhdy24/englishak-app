@@ -1,0 +1,214 @@
+{
+    "format": 1,
+    "book": "common",
+    "version": "080a2a0a0e10",
+    "generated_at": "2026-11-25T23:55:10+00:00",
+    "cipher": null,
+    "encrypted_units": [],
+    "files": [
+        {
+            "path": "icons/game-fix.webp",
+            "sha256": "1a7ce6dc4806425460e7c698479d680259d3673e660cf05111af1e4871c4a8a4",
+            "bytes": 1958,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/game-listen.webp",
+            "sha256": "81841ab429fc3cf53d744f5179e2d0c0e64901d5aeaeb022b45fd649fbeed158",
+            "bytes": 1880,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/game-memory.webp",
+            "sha256": "acc46c7f2d542f3d87e5b8599328285226d342d8b419e2f4d75e8ee31cc90122",
+            "bytes": 1708,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/game-race.webp",
+            "sha256": "1199c099ed601e2dce6e31f75a134b4c91dbb3806dbf9db56f5a833732dd4b44",
+            "bytes": 2556,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/game-spell.webp",
+            "sha256": "26d4f253d7f928c0d44c235bc0b7d886a75279bcb74771eb33eefbd85e866356",
+            "bytes": 1986,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/game-train.webp",
+            "sha256": "c8203833b7eef677fe056a723beb1f5fb5dd0a58f3e8190f40fc478fabf54964",
+            "bytes": 1970,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/ic-lesson.webp",
+            "sha256": "f97151c597ae94ed0c862f2721aa17b5a61f30ee7d99f8ffbf771b96fb3b2157",
+            "bytes": 1904,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/ic-map.webp",
+            "sha256": "16c5a55a49555a3a406aa942b301d45e72757497e6d864ae5b275c1dd61fb868",
+            "bytes": 2112,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/ic-notebook.webp",
+            "sha256": "011a700c1c52742bf63518e59cb734d9e03ed0fb8c1aebb5504e952111957168",
+            "bytes": 1564,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/ic-play.webp",
+            "sha256": "e4c0d421a7ff2fe114ad98b43689cec05559cb9f63142b8f250c8f15cffc86e7",
+            "bytes": 1788,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "icons/ic-review.webp",
+            "sha256": "63593bae4b38eab9d32031c9c61356443e39ee1c204865f098e409baa500e30b",
+            "bytes": 2172,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "journey.json",
+            "sha256": "bd886e82c38cacaa32c8535ade06408410606e3a8a291cb5e21c1a3cb0eb77e9",
+            "bytes": 7411,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-boat.webp",
+            "sha256": "86cf1f0f3aabfc434cf2121d28a0706c8638f4d97303a41dd0cdaa267014bb47",
+            "bytes": 684,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-book.webp",
+            "sha256": "7f10279a16143eef4daafd8ab907a58c93137a6bdb8ab6b1544ab1245b3e6af9",
+            "bytes": 1168,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-camel.webp",
+            "sha256": "7309c6f928cc99f4ab5b397900b986e9bbb754e90883465440f9a096cd4b81b0",
+            "bytes": 1158,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-fish.webp",
+            "sha256": "cf5192a246b9f99fb1c549e154fac7418fec2988623ca19e8ac748850202f525",
+            "bytes": 898,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-frame.webp",
+            "sha256": "02edc9ae1ce516cbc076327898a6d66e9687ccfbb62f5404208d08c7b2f5e61b",
+            "bytes": 4610,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-jebena.webp",
+            "sha256": "7e032533b90b169d1e3ff1ad916382b727e04cc2705579d23027b8b52ba99711",
+            "bytes": 1052,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-mosque.webp",
+            "sha256": "52ac6380c833ee8cb4c421f436c43f449ca0dab69923bf4fa7e552775c613002",
+            "bytes": 646,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-mountain.webp",
+            "sha256": "be5dc276d61e3b50dfacbfe861c9125c70c9b69d9dc537b3d5e0955a3f8fff50",
+            "bytes": 850,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-nile.webp",
+            "sha256": "b5f0b1ae7a0292c0f14fb8e1adb86a2825583371a266f86b7e37e59d78271294",
+            "bytes": 900,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-palm.webp",
+            "sha256": "79804cfeb2d55cbbf72f1ec179c1ff26d62eb913c07c4419ae8de104718fe7ce",
+            "bytes": 1562,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-pyramid.webp",
+            "sha256": "9c0113aa5dc38d93fac4ba150d565328ee81d5a3d51689fec2621a91e5013105",
+            "bytes": 834,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-star.webp",
+            "sha256": "412ac83251e3e4b34a72fd4fe905658a270e6315d1101d2108c9460e047fbbc3",
+            "bytes": 1124,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-train.webp",
+            "sha256": "c560cf1710ef3139e260ac4c511c5b533766b09a3cc99d38f53e5aaf6d0ed1e7",
+            "bytes": 726,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "stamps/stamp-tree.webp",
+            "sha256": "33648d0f7c5082accf1137df7e6494ec10cd001d2e066224e9482d2147b54b6e",
+            "bytes": 860,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "strings.json",
+            "sha256": "1284ea8c2d2251d3a48147930b5ac549917c9858a134e22831f43e57f0283852",
+            "bytes": 3578,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "tips.json",
+            "sha256": "d1f1a535679bedd44c773ffafc9b0f2ca46ea94cebfd1a934438e1e164ef0db6",
+            "bytes": 6113,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "tokens.json",
+            "sha256": "71f80b5e2a285efd5306671ec704d2569eef430e03704f485173fd170c717644",
+            "bytes": 11403,
+            "unit": null,
+            "enc": false
+        }
+    ],
+    "total_bytes": 67175
+}

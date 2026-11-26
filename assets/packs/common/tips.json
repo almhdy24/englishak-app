@@ -1,0 +1,250 @@
+{
+  "$note": "DRAFT pronunciation and contrastive tips for Arabic speakers. Shown with the flag 'قيد مراجعة الأساتذة' until reviewed_by is set.",
+  "status": "draft",
+  "reviewed_by": null,
+  "tips": [
+    {
+      "id": "p-b",
+      "title_ar": "الفرق بين p و b",
+      "match": "p",
+      "pairs": [
+        [
+          "pen",
+          "Ben"
+        ],
+        [
+          "pin",
+          "bin"
+        ],
+        [
+          "park",
+          "bark"
+        ]
+      ],
+      "tip_ar": "العربي ما فيه صوت p. ضع يدك أمام فمك: مع p يخرج نفَس هواء واضح، ومع b لا يخرج تقريباً.",
+      "say": [
+        "paper",
+        "people",
+        "pencil"
+      ]
+    },
+    {
+      "id": "v-f",
+      "title_ar": "الفرق بين v و f",
+      "match": "v",
+      "pairs": [
+        [
+          "very",
+          "ferry"
+        ],
+        [
+          "van",
+          "fan"
+        ],
+        [
+          "vest",
+          "fest"
+        ]
+      ],
+      "tip_ar": "في v و f الأسنان العليا تلمس الشفة السفلى. مع v يهتز الحلق (ضع إصبعك على حنجرتك)، ومع f لا يهتز.",
+      "say": [
+        "visit",
+        "seven",
+        "village"
+      ]
+    },
+    {
+      "id": "th-voiceless",
+      "title_ar": "صوت th مثل ث",
+      "match": "th(?!e\\b|is\\b|at\\b|ey\\b|ere\\b|em\\b|en\\b|ose\\b|ese\\b|eir\\b)",
+      "pairs": [
+        [
+          "think",
+          "sink"
+        ],
+        [
+          "three",
+          "tree"
+        ],
+        [
+          "mouth",
+          "mouse"
+        ]
+      ],
+      "tip_ar": "في كلمات مثل think و three: طرف اللسان بين الأسنان، والصوت قريب من حرف «ث». لا تقلها «س» ولا «ت».",
+      "say": [
+        "thank",
+        "birthday",
+        "healthy"
+      ]
+    },
+    {
+      "id": "th-voiced",
+      "title_ar": "صوت th مثل ذ",
+      "match": "\\bth(e|is|at|ey|ere|em|en|ose|ese|eir)\\b",
+      "pairs": [
+        [
+          "they",
+          "day"
+        ],
+        [
+          "then",
+          "den"
+        ],
+        [
+          "those",
+          "doze"
+        ]
+      ],
+      "tip_ar": "في كلمات صغيرة مثل the و this و they: اللسان بين الأسنان والصوت قريب من حرف «ذ»، وليس «ز» أو «د».",
+      "say": [
+        "mother",
+        "brother",
+        "weather"
+      ]
+    },
+    {
+      "id": "short-vowels",
+      "title_ar": "الحركات القصيرة",
+      "match": "\\b\\w*(i|u)\\w*\\b",
+      "pairs": [
+        [
+          "ship",
+          "sheep"
+        ],
+        [
+          "sit",
+          "seat"
+        ],
+        [
+          "cup",
+          "cap"
+        ]
+      ],
+      "tip_ar": "الإنجليزي فيه حركات قصيرة وطويلة تغيّر المعنى: ship (قصيرة) و sheep (طويلة). مدّ الصوت فقط عندما تكون الحركة طويلة.",
+      "say": [
+        "bit",
+        "beat",
+        "full",
+        "fool"
+      ]
+    },
+    {
+      "id": "silent-letters",
+      "title_ar": "حروف لا تُنطق",
+      "match": "\\b(kn|wr)|mb\\b|ight|\\bhour|island|lis?ten|half|walk|talk|could|should|would",
+      "pairs": [
+        [
+          "know",
+          "no"
+        ],
+        [
+          "write",
+          "right"
+        ],
+        [
+          "hour",
+          "our"
+        ]
+      ],
+      "tip_ar": "بعض الحروف تُكتب ولا تُنطق: k في know، و w في write، و gh في night، و b في climb. احفظ الكلمة بصوتها وشكلها معاً.",
+      "say": [
+        "knife",
+        "listen",
+        "island"
+      ]
+    },
+    {
+      "id": "consonant-clusters",
+      "title_ar": "حرفان ساكنان في البداية",
+      "match": "\\b(str|spr|spl|sch|sk|sp|st|pl|pr|tr|gr|cl|fl|br)",
+      "pairs": [
+        [
+          "school",
+          "«إسكول» ✗"
+        ],
+        [
+          "street",
+          "«إستريت» ✗"
+        ],
+        [
+          "spring",
+          "«إسبرينق» ✗"
+        ]
+      ],
+      "tip_ar": "لا تضف حركة قبل الحرفين في أول الكلمة: قل school مباشرة وليس «إسكول»، و street وليس «إستريت».",
+      "say": [
+        "study",
+        "spring",
+        "train"
+      ]
+    },
+    {
+      "id": "word-stress",
+      "title_ar": "الضغط على المقطع",
+      "match": "\\w{8,}",
+      "pairs": [
+        [
+          "TEAcher",
+          "teaCHER ✗"
+        ],
+        [
+          "comPUter",
+          "COMputer ✗"
+        ],
+        [
+          "HOSpital",
+          "hosPItal ✗"
+        ]
+      ],
+      "tip_ar": "الكلمات الطويلة فيها مقطع واحد أقوى. اسمع الصوت وكرّر مع الضغط على نفس المقطع: TEA-cher، com-PU-ter.",
+      "say": [
+        "important",
+        "beautiful",
+        "yesterday"
+      ]
+    },
+    {
+      "id": "be-verb",
+      "title_ar": "لا تنسَ am / is / are",
+      "kind": "grammar",
+      "match": "\\b(is|are|am)\\b",
+      "pairs": [
+        [
+          "She is a teacher.",
+          "She a teacher. ✗"
+        ],
+        [
+          "They are happy.",
+          "They happy. ✗"
+        ]
+      ],
+      "tip_ar": "في العربي نقول «هي معلمة» بدون فعل، لكن الإنجليزي يحتاج am أو is أو are دائماً.",
+      "say": [
+        "I am ready.",
+        "It is hot."
+      ]
+    },
+    {
+      "id": "third-s",
+      "title_ar": "s مع He / She / It",
+      "kind": "grammar",
+      "match": "\\b(he|she|it)\\s+\\w+s\\b",
+      "pairs": [
+        [
+          "He plays.",
+          "He play. ✗"
+        ],
+        [
+          "She goes.",
+          "She go. ✗"
+        ]
+      ],
+      "tip_ar": "في المضارع البسيط نضيف s للفعل مع He و She و It فقط.",
+      "say": [
+        "She reads.",
+        "It works."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+name: englishak_core
+description: Pure Dart learning engine for ENGLISHAK (ported 1:1 from the web PHP/JS). No Flutter dependency so it can be tested with `dart test`.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  crypto: ^3.0.3
+  pointycastle: ^3.9.1
+dev_dependencies:
+  test: ^1.25.0

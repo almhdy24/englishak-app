@@ -1,0 +1,3435 @@
+{
+    "format": 1,
+    "book": "smile1",
+    "version": "9c7b1e58d124",
+    "generated_at": "2026-11-25T23:56:44+00:00",
+    "cipher": "aes-256-ctr;key=hmac-sha256(ck,\"eak-pack:\"+book);iv=sha256(version|path)[0:16]",
+    "encrypted_units": [
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u8"
+    ],
+    "files": [
+        {
+            "path": "audio/u1/dialogues/full_dialogue.ogg",
+            "sha256": "2e3027a31be35641655a4032474dce4feb7d1643c0b1eb41ca79c976f49827a1",
+            "bytes": 102927,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_1_omar.ogg",
+            "sha256": "96dee46ae276adbf77c671579323faa4470008e738e3c037cbbca298a718a235",
+            "bytes": 17782,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_2_tariq.ogg",
+            "sha256": "76a81d4f531e69273a2a5c532eccb4d1b370edc29dee052e7acba3e0e86e9ad0",
+            "bytes": 19020,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_3_omar.ogg",
+            "sha256": "db9de86b34c8a73d6b18c220b506b1e1bdecb5cd38b4b3cf733ac51c032327d9",
+            "bytes": 17487,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_4_tariq.ogg",
+            "sha256": "34b33585a73d0d5076ec475213fc3acb920036f416842a2459ff476bcc2b2ebf",
+            "bytes": 7687,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_5_omar.ogg",
+            "sha256": "6107987227256bd112476cdc18c2f186741d36c0a720e3c0a26c40b7025467f2",
+            "bytes": 14622,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/dialogues/line_6_tariq.ogg",
+            "sha256": "8f9517f49bcc8f7435794b5bdf0fd565d0810c245c29f05b5ce0e6b33c33c984",
+            "bytes": 15806,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/listening/cousin.ogg",
+            "sha256": "400f75816670bf398e674d39f246464ac51d623707121b47f3c27b9e30eaf5ae",
+            "bytes": 5531,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/listening/flying-a-kite.ogg",
+            "sha256": "bfd7ae65f92f2bfd273e4f8ecb9c759e6ed1afbc3c15752a7be92f4a88599f90",
+            "bytes": 7167,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/listening/swimming.ogg",
+            "sha256": "8e669af98e36b4d26e0799237c199974ad2b10085e2dd836db1b624e20095696",
+            "bytes": 5729,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/listening/team-game.ogg",
+            "sha256": "b92d0f7c8e33618ccc25d8fcb36c3c0e0a06a3a4099c8dc3da6a3ff42803a326",
+            "bytes": 6091,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/listening/welcome-back-to-school.ogg",
+            "sha256": "3959d415dc2de70da79c637722f465c30a5dea424173099230f377527c0b8db7",
+            "bytes": 7291,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/do-not-stay-up-late.ogg",
+            "sha256": "d518d4ff75ec2b7e0cf09eb710740a06e925714f9da9b9e847afabde13794f28",
+            "bytes": 7339,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/drink-plenty-of-clean-water.ogg",
+            "sha256": "ab7c0c6a8eef592bc33ff753dd48d3248559cced1a30d20d619184ad29cbb71e",
+            "bytes": 8879,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/eat-fresh-fruit-every-day.ogg",
+            "sha256": "b3a384391cd147f88115bfe78ee3ba20adb31c37fb40bb76d7cd4fba2dcdd7b0",
+            "bytes": 8935,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/he-is-the-oldest-grandchild.ogg",
+            "sha256": "8262890113b1f8d08657b1875d82c9e5d386e65f3e4024865a4dbcfa8e3a4141",
+            "bytes": 9258,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/helping-poor-people-is-charity.ogg",
+            "sha256": "a731775a12405d02858c4df15afbec4845fd13f8ebde128f2cc55b4ccf77716c",
+            "bytes": 9968,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/i-live-in-khartoum.ogg",
+            "sha256": "9a96357ea83426f22a1ee21a0e32a5c1960a487c6ce69d93d96f13f6c0bcf8bf",
+            "bytes": 7620,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/i-play-chess-with-my-uncle.ogg",
+            "sha256": "a44b812d5de004e1ea261d246e6dbe15f12455dcea8df98fe2f65fc43489e6b9",
+            "bytes": 8872,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/mona-is-always-helpful-at-home.ogg",
+            "sha256": "e9346b03f629601d78818b1c2da7b0f60dff5b4b7cfc137c21bb1ac3e15cda98",
+            "bytes": 10464,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/my-cousin-lives-in-omdurman.ogg",
+            "sha256": "37a356f8d7a4f6ee197e3c67dfe2c9d024de7b56aabc749f90bfffdac6198c5d",
+            "bytes": 9106,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/my-grandfather-is-seventy-years-old.ogg",
+            "sha256": "b5a4ab0042c87dbfeb7c3b480e9c98a3ea2d90b0b05dbb89f14edd69a278240f",
+            "bytes": 12079,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/my-grandmother-tells-wonderful-stories.ogg",
+            "sha256": "eac7db284f7662ee1865d0db2d21b1e6945040f58a530aa1e3deec7cb886dfda",
+            "bytes": 11863,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/our-neighbour-is-very-kind.ogg",
+            "sha256": "0d20fc4e163e4f136bd52cf48b336929621f31d471d34a3d02932edbd4036c08",
+            "bytes": 9219,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/tariq-plays-chess-every-week.ogg",
+            "sha256": "bf0051e12d3250585ec71168bad977ca45da6fe50f5d51157523de83bb79066e",
+            "bytes": 9597,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/we-help-our-grandmother.ogg",
+            "sha256": "10b5e609816a93aa65ff3dcdee3e7dd2333eedcc2374041b5835b5b2b20802f5",
+            "bytes": 8043,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/sentences/we-visit-our-relatives-on-friday.ogg",
+            "sha256": "339bda817fa7ce244c8a2578550ad6e0ad9b9787e0271640e639d60647ec5c4b",
+            "bytes": 10329,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/stories/page_1.ogg",
+            "sha256": "861e4d63a8a38d1beb776ff13ae6aae794e577d973a5a2d1711170727c97386f",
+            "bytes": 38731,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/stories/page_2.ogg",
+            "sha256": "921c634b7b2d17150df28a5464c68397f7e7b9607b712262533cd5ac6ba4039b",
+            "bytes": 33185,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/stories/page_3.ogg",
+            "sha256": "7f95d46c1ce3771e17b6b53eceb65b000a9cee0092a02366c49e7c0df9ddeb75",
+            "bytes": 35235,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/charity.ogg",
+            "sha256": "f2938b76ca6ae8d828e1d2a41c316a510f6f481c4630ba4cc6b841a40b2eb992",
+            "bytes": 5932,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/chess.ogg",
+            "sha256": "a9521db98bc74839ddf3314e68310ff4694fe59aee87ddcfaa030388a467e696",
+            "bytes": 5459,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/clock.ogg",
+            "sha256": "d1e9e691d18df9ee9a4a219d4c38b818c973a15c9254101cdd8c1e546d7d240b",
+            "bytes": 6334,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/cousin.ogg",
+            "sha256": "2f5c8e9a368d0289165243669eb0bcc7ae7144b80bf03ebb7046ef584d3dc58e",
+            "bytes": 5602,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/garden.ogg",
+            "sha256": "bbe46ce359272486f53515bbf48629f47684c9a2142132430349d61dddaac1df",
+            "bytes": 5728,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/grandchild.ogg",
+            "sha256": "b9ab18ab2c310deb1f1906aca3790a9d1fe4bf84eea6b86b4a31228e5f56c114",
+            "bytes": 6232,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/grandfather.ogg",
+            "sha256": "e15555a57d79a78e29dece292340b0f7e8c0106833e5854d3c941acaf56de36a",
+            "bytes": 6260,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/grandmother.ogg",
+            "sha256": "721a72825d282e8a8447fdc2fb0bec541fc7b63b956a04ee32dfe6edeb1a61f8",
+            "bytes": 6200,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/helpful.ogg",
+            "sha256": "faf73eaada45b818138cb60c6b46be2b4489943401891257f48dcec3de722d8e",
+            "bytes": 5864,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/neighbour.ogg",
+            "sha256": "dcc482ccc362f6602ae84a56c5bc53b476db92eb5cc6abcf1c1bab33d78afd9c",
+            "bytes": 5776,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/relatives.ogg",
+            "sha256": "b081fbd18501bab29e5b8b2b21abc28be65d346c00f94a8375051559b406d989",
+            "bytes": 6191,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/shadow.ogg",
+            "sha256": "19ebdc4c801d445b122f24a511569a985405f91f068455947192bdfd01814074",
+            "bytes": 5695,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/stick.ogg",
+            "sha256": "262bd6f4e094562a43afe755173b4e2f99cbde6c25fe7649ae3572d9e0988171",
+            "bytes": 5564,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/stones.ogg",
+            "sha256": "b84888965a46de51a25ce9f9f4c95b2523423bd924191debdb96808e4be29b58",
+            "bytes": 5904,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u1/vocab/warm.ogg",
+            "sha256": "13238788e82a55f5920fcb49a61cd47c8dca2e607157a0828b78586b7ed882c7",
+            "bytes": 5612,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "audio/u2/dialogues/full_dialogue.ogg",
+            "sha256": "8d8108f0f44f6b02a9556210c29e303555a2ee9b178f36a001365873151b7bcb",
+            "bytes": 89229,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_1_visitor.ogg",
+            "sha256": "6722604701c213ed9ea1fb6d8a6c0182706611bac3ec81dd65f6af735620e381",
+            "bytes": 14163,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_2_khalid.ogg",
+            "sha256": "07b05a520c37dc9832323959e91c2712ed8e8418a1a82a4cf4c06ecebc735425",
+            "bytes": 16815,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_3_visitor.ogg",
+            "sha256": "5afdde035b64f391d72f5933dc732cdef1aaa9ceaa12c7d667d6ec36de1379b0",
+            "bytes": 8725,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_4_khalid.ogg",
+            "sha256": "8f3e60bed85c58558683de58d502d91048a3695a0ca26a29df43f6d0e7200086",
+            "bytes": 10730,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_5_visitor.ogg",
+            "sha256": "5a0d5da579705991e98a3fc33beb75234c7bea331b297a1f547b0a54b5c2d5de",
+            "bytes": 7074,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/dialogues/line_6_khalid.ogg",
+            "sha256": "ac4384a7b17984548903723374a78636acef6d082e51229e11332d0e73073f03",
+            "bytes": 18089,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/listening/comfortable.ogg",
+            "sha256": "e735aa41face189569650747eba4f4576d07b275c89ed321e09b44dada3e571e",
+            "bytes": 6004,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/listening/cooker.ogg",
+            "sha256": "76317a7de6b8811a8e9b09ba54868fab5456d3f733aa54db0be481959677db40",
+            "bytes": 6649,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/listening/excuse-me-can-you-tell-me-where-the-post.ogg",
+            "sha256": "3913874721aa4e598d89e5ccd81d0995200854ec4d66368aafdf900756fa74d6",
+            "bytes": 14719,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/listening/living-room.ogg",
+            "sha256": "36110e15652b9f3c56f0e239ddbb707cf0c595cca25a57c9efa94ae993a81ee2",
+            "bytes": 6240,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/listening/wardrobe.ogg",
+            "sha256": "aef91a9621d2e00c1f86ed894dfd82bde5924d7c323060b4e94a63e982743cce",
+            "bytes": 6042,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/be-careful-with-sharp-knives.ogg",
+            "sha256": "1592b94c6efa0fc5ab8bbb54dd46a1b5019260c9ee0fc505e3b25aa02983b59f",
+            "bytes": 9452,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/do-not-touch-electric-wires-with-wet-han.ogg",
+            "sha256": "0dff3b28dd63c60bd66d99a36cd3e5439ac5c0af52c2eac16b53e1862ae81406",
+            "bytes": 12732,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/keep-medicines-away-from-young-children.ogg",
+            "sha256": "3845d64559f0cb6fef447cc2c27262fedf95e0f85c73579582e15099f9f928d5",
+            "bytes": 10829,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/khartoum-is-the-capital-isn-t-it.ogg",
+            "sha256": "aeadb52a4919b5232c516c548343b530485bc3c96611cb6a4eba5de20c2ea5e1",
+            "bytes": 10230,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/many-modern-houses-are-made-of-red-brick.ogg",
+            "sha256": "1d400ea3de6009d070eb3420aa1f5df5246b78629c3b14527656a4fc7839ea68",
+            "bytes": 11417,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/nomads-live-in-tents-made-of-animal-hair.ogg",
+            "sha256": "058e91028d4c8ae7ae68e9ebf389dfa9c7160552c5dfacf5925233fc11aefbeb",
+            "bytes": 12328,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/our-living-room-is-very-comfortable.ogg",
+            "sha256": "39f3b9632ac2e676ffc004e0b790315c810ddc5ba1b98a55f04cb9e74c520824",
+            "bytes": 10398,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-cooker-is-in-the-kitchen-isn-t-it.ogg",
+            "sha256": "0b2a28d74fc9efadb1c492166ea3609c035cc53e72a33c045dbb835dd5284db3",
+            "bytes": 10299,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-cushions-are-comfortable-aren-t-they.ogg",
+            "sha256": "5823168b6a55cb52023033b81de6e8738fcd73176bfcc4f7ff3a6e6d34450e17",
+            "bytes": 10528,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-roof-keeps-the-house-cool-in-summer.ogg",
+            "sha256": "b504a7ff139c25f8e8d8e3f8dd9f5ef1317d9da69f64006ff202581326ccf348",
+            "bytes": 10923,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-school-is-opposite-the-mosque.ogg",
+            "sha256": "fe6156d645f37f44d299cedc58e071a86f54ee6bae0c1dc138f21746b5b80029",
+            "bytes": 9029,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-sofa-is-between-the-two-lamps.ogg",
+            "sha256": "ec8fd8b11c42b47d3f79302a45a7a553afdc8ab49498f2e220e50420167d50de",
+            "bytes": 10550,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-table-is-next-to-the-bed.ogg",
+            "sha256": "741424a3547b780f5e4f21cd198d11449624ac8e8d015e78741568024c52f6ea",
+            "bytes": 8535,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/the-window-frame-is-made-of-strong-wood.ogg",
+            "sha256": "ca866b443486fae65b59e257e61ef423232cfc602c0c171e86d136615df2dd3d",
+            "bytes": 11169,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/sentences/traditional-houses-in-the-village-are-ma.ogg",
+            "sha256": "40fbf63371c859c86263379b5e1064c96910e67e89478f305f073b8d13ea1692",
+            "bytes": 11609,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/stories/page_1.ogg",
+            "sha256": "3189de4c81cff77b8618d841f0bdbea4119f19335f31b294a2281f524a5722c5",
+            "bytes": 35195,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/stories/page_2.ogg",
+            "sha256": "e58a99a0e32c112624396df12319d6bc4e7d8fbd2b78bf840c0d5a2738427ab3",
+            "bytes": 34923,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/stories/page_3.ogg",
+            "sha256": "7b5a35c4ed9c9b0af6e8c58580b9b5d108c2844ea42f4668e5c903eb61549eb7",
+            "bytes": 33567,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/brick.ogg",
+            "sha256": "6a6bc59c7a8f5e242f8ebd8cffcf13a793e788fad979cc13ff8260ec8e764cd9",
+            "bytes": 5361,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/comfortable.ogg",
+            "sha256": "521cdfc4ef9d76d2ec5943f32abe703efbf69ff45680d548c3817b27c5289edd",
+            "bytes": 6014,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/courtyard.ogg",
+            "sha256": "479b0e80294d492d3f245cf1137ff3c3d6fafd8f5b315f26b766920b45974a3a",
+            "bytes": 5944,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/cup.ogg",
+            "sha256": "225dae693d8cf512a86baaa80eff4bd3adc9be377e0bffb02ec158158a13c068",
+            "bytes": 5299,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/electricity.ogg",
+            "sha256": "9225b00df06bb23477d1a0a4c74a482b4d758b0c6ebf963e2fce3ccc04042af2",
+            "bytes": 6451,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/lid.ogg",
+            "sha256": "5be7d3a015b8ca10503fd446cfd91864c6d29c7020cfb705befe8e3c73b8d696",
+            "bytes": 5362,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/mint.ogg",
+            "sha256": "914de7cf4631a2a8faf20669887a461b0114a194f779eff2007d9838606ce0e4",
+            "bytes": 5492,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/mud.ogg",
+            "sha256": "86f65affbf617464a55f7aa16505985546ade21076fd71dbbba3490c86ac658a",
+            "bytes": 5409,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/pure.ogg",
+            "sha256": "fb8a8d0142ef5f2f4e8a4f7dbcac800dc589946d88546d4540aad6fb65ddfeca",
+            "bytes": 5509,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/roof.ogg",
+            "sha256": "a1596c1ddf6fed9072f38372874957a0e670a189f3df233cc193c3cd2c3b8b7a",
+            "bytes": 5518,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/shade.ogg",
+            "sha256": "f5fac0d86d6c4a97bbc7e93e210d19dd2dec20b9408d163005889cbce766891f",
+            "bytes": 5683,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/summer.ogg",
+            "sha256": "1c37f8784d3b824a507b2455813fc4c8ad0b0c28f15b1d58f94ff4cc02e9c48b",
+            "bytes": 5632,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/tent.ogg",
+            "sha256": "475f9400a967a2055cc88c7ceaaf9ce8d91221b56934d1f560a88a7430d6db16",
+            "bytes": 5537,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u2/vocab/wood.ogg",
+            "sha256": "e892e9e235dd3c9ec84233d4c563e4db9c795e3257d4679ba2bec927a50e1ad9",
+            "bytes": 5434,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/full_dialogue.ogg",
+            "sha256": "dbf4a9a77c46eb4faa39ba0151ad6c91003b9661ad3d6eeb88e4535e25de0851",
+            "bytes": 86543,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_1_mazen.ogg",
+            "sha256": "952028e455373a1cba456dbb14dd3c52a8aabcb03161a5747c664e3eb49554c7",
+            "bytes": 12043,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_2_yousif.ogg",
+            "sha256": "15f14c3b0a3786d9d8b1cb02a87cc5bd3f7927cd425e27229525d7c1df5e849b",
+            "bytes": 11512,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_3_mazen.ogg",
+            "sha256": "6aeeb20d5ba6c67760f08be3246e81b08c6e03b1d6892ccd5f1ca9fde6f37292",
+            "bytes": 12553,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_4_yousif.ogg",
+            "sha256": "a170ff4a3c5cc6cba5c55acac2812ae58b379878cd7c43a8eae5742144f8d34c",
+            "bytes": 11319,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_5_mazen.ogg",
+            "sha256": "4c4f3cb07747867cefc6d55fadfe9a91a7b055d16440d8b4e9b98d31aaa0e754",
+            "bytes": 11781,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/dialogues/line_6_yousif.ogg",
+            "sha256": "c3e958a03399c34458c34c33a4f74b2d5694ff478cb81fca64970e7469645c15",
+            "bytes": 10279,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/listening/break-time.ogg",
+            "sha256": "e92f7f138baae3fe8443368beb3c20e1eaee831b1d5d71eff71ac80aab199ea8",
+            "bytes": 6056,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/listening/geography.ogg",
+            "sha256": "18e16e67a9c4e4774276629be97057660b8c67403d94d68346fb80a97a15a169",
+            "bytes": 6034,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/listening/islamic-studies.ogg",
+            "sha256": "18b967395ef717379f007111eb27e43d9eb2a0ce5ee5243fc3c791255e4bb0f5",
+            "bytes": 7077,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/listening/physical-education.ogg",
+            "sha256": "4700d70822f8aa3175061a5ff10d8bf172a42a8bcb39f4da23fe36af4e2f484e",
+            "bytes": 7783,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/listening/we-have-four-english-lessons-every-week.ogg",
+            "sha256": "47ad90988019d823cd0914774713c97a868f0c3e882d19b2aa59ca20b5c829ae",
+            "bytes": 11805,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/amal-is-good-at-solving-maths-problems.ogg",
+            "sha256": "4a503539f47c4c2c7722903f359fd490eda8032622d6541fa2c1171df2b468ea",
+            "bytes": 12354,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/check-the-timetable-for-sunday-morning.ogg",
+            "sha256": "085217f8567226643ec089dd91bedddd2ffba87a661ebc4d8dc0e0b74582f68f",
+            "bytes": 10971,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/geography-teaches-us-about-rivers-and-mo.ogg",
+            "sha256": "9b5e94efecdfeaa46a57b97f75f1fa70b47dcb4c92cd07ce2ab532e91437478e",
+            "bytes": 13429,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/i-like-reading-history-stories.ogg",
+            "sha256": "62b077d590cb3209bab64c54f3259053749f01e67422ab63893537b9f6fbef79",
+            "bytes": 9972,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/in-science-we-do-experiments-in-the-labo.ogg",
+            "sha256": "ee8560dfbff83d9ed89deb72b875ff9b223b214fa78b59f81e5fffac8f28467a",
+            "bytes": 12344,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/our-classroom-is-bright-and-tidy.ogg",
+            "sha256": "14c80b857f1882a0a1fbfa8df263d8a336e0ac92e3c6876e50621fc45fd52647",
+            "bytes": 10141,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/put-all-litter-in-the-waste-bin.ogg",
+            "sha256": "2fa8da842587d6e8555503b4cf3babeea5bb3ec62d093f3f239ebd8394156280",
+            "bytes": 8579,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/students-must-arrive-on-time-for-school.ogg",
+            "sha256": "819e3e957c85dc96da3764af34c96a05408800cac3c35221bbe81f91ee874e03",
+            "bytes": 11751,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/students-mustn-t-drop-litter-on-the-grou.ogg",
+            "sha256": "2bc63a2f1d26f2f766accdc97d128a661094482512f6c72ad8863450dc8780d7",
+            "bytes": 11271,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/the-students-wear-a-neat-blue-uniform.ogg",
+            "sha256": "7f1febc370a2416bb51c7c79f2f8cba06d3a4bfdba691c40c5957df6ea498dea",
+            "bytes": 11242,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/they-like-doing-science-experiments.ogg",
+            "sha256": "0e25b68acecf96f48e6203b38b66d934dd0b0b99fb68287b62bb39f55f1b2f72",
+            "bytes": 10477,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/we-did-a-fun-experiment-with-water-today.ogg",
+            "sha256": "cfc1d87fd27edb0456a34a031f1d4f5b2c00e8b005464176192af5d8cd08c1ea",
+            "bytes": 11804,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/we-learn-about-numbers-and-shapes-in-mat.ogg",
+            "sha256": "db7f1f3849a9f2b6e673de8201760ae5eb56d926247f6299adee98a8aa0c32b3",
+            "bytes": 11463,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/we-study-the-past-and-ancient-sudan-in-h.ogg",
+            "sha256": "c46e3535c56f60868c663a894380a8c5d17858b995ab9d1b8198eb2429dfa6fb",
+            "bytes": 12946,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/sentences/you-must-wear-your-clean-school-uniform.ogg",
+            "sha256": "ca2f2f8a7e857436ecab19cde95da00c9a79ba6fdbec8751b1accb6ba1cf0535",
+            "bytes": 11538,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/stories/page_1.ogg",
+            "sha256": "fea52c5c0ea597ed369bade009ca13622746158aab19a7cb733515f5879cc67b",
+            "bytes": 38522,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/stories/page_2.ogg",
+            "sha256": "b7afa9cb69c8e08b9a4a5a4ce33d7c688387ec372929ca4931877b62350238e0",
+            "bytes": 36710,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/stories/page_3.ogg",
+            "sha256": "32cdf655e538dc92860e17ba53129c89ece5aa7d0bd06201960fe0c267c6831a",
+            "bytes": 39179,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/circle.ogg",
+            "sha256": "f6db3cce51d16d4ddb7425ae41aee584db222c572f2ea4d62eeb94d47f1532b9",
+            "bytes": 5906,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/experiment.ogg",
+            "sha256": "c0bfbe71482f4fcf9563a7c0eb746cd95993e9fd5eaf181c129fa61ac42a18aa",
+            "bytes": 6395,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/geography.ogg",
+            "sha256": "7265b0b18035b5ccc542dd9b74aaa1ce5ac7a5d2c7881dcc1c8ea76c3cae0797",
+            "bytes": 6088,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/gum.ogg",
+            "sha256": "19726dd8def2bacb051676e262c8d27578bd802b1cc94569fb323da11fc378bb",
+            "bytes": 5319,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/history.ogg",
+            "sha256": "d9efce49e17e22f36f3fd1473a3d89af3fc5f253a61d898aba0ea13a364b5707",
+            "bytes": 5766,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/ink.ogg",
+            "sha256": "71545de66d94c5eb3b95271995044ea8e7e51e1ffa2c20774a8a2b19a6cabcb4",
+            "bytes": 6366,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/litter.ogg",
+            "sha256": "87e634bbbd4d58b646ab1b0ac163b0cba70c63cb8eff97dcbe4b741120b4efd2",
+            "bytes": 5687,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/maths.ogg",
+            "sha256": "60db727f51518acc40d1f2764da0e4f9856af0ebbfc0f6f155ec11b56ce80694",
+            "bytes": 5693,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/memorised.ogg",
+            "sha256": "97b6a901688370aafe744beb638a15f4b5f86198e875d37c8529ccdf3779438e",
+            "bytes": 6250,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/recited.ogg",
+            "sha256": "1ba42548227508df327ed98eee1be766598a80fbe38b42757d737f1e354abd1f",
+            "bytes": 6083,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/science.ogg",
+            "sha256": "c898988dbe05535b2e33e33cd908c343ff47742e5934d42f919cddc8a70d99f3",
+            "bytes": 6003,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/soot.ogg",
+            "sha256": "8e91969b7af703d20fb3000b3c5583b1c9f421ee2ba6599eb11737c099ecb22a",
+            "bytes": 5504,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/sunrise.ogg",
+            "sha256": "027a673ce97fa8a4821fa376138b9e10fdfdbd2257ec637dd2c399f1c6f18737",
+            "bytes": 6143,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/tidy.ogg",
+            "sha256": "f9da42c9f6b8f8da69ba60308152a5ab05da20d4477c59c49a9337ec917c2de3",
+            "bytes": 5698,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/timetable.ogg",
+            "sha256": "634a78c7b2a6e7d7651606d716ca1c6e56891d5b8bb81da2dd560c4a8aa2cdb1",
+            "bytes": 6204,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/uniform.ogg",
+            "sha256": "ff9978f36edbdd0a5f231537c61567aa7ea03e0f645d88ea3d31ee5bd0372843",
+            "bytes": 5981,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/village.ogg",
+            "sha256": "f66bbcfdd87c840716e814ba53b5271f081ab74d99aadd493b52fabbc56aee98",
+            "bytes": 5749,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u3/vocab/wooden.ogg",
+            "sha256": "0e1d99807f98cf0f1b9a2665bf16e77e71f9e9ec8271d0fc29617222152f112c",
+            "bytes": 5520,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/full_dialogue.ogg",
+            "sha256": "63f7bc7107c351f9d6a88b85ce90f694ea6f50f09000c252e49a758911114556",
+            "bytes": 103810,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_1_shopkeeper.ogg",
+            "sha256": "a431822f1858db54f27e78b554f7ee5bc490ac584943c95aa733ae2fad173da5",
+            "bytes": 14041,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_2_nadia.ogg",
+            "sha256": "389c5057a8e0c195402030075a181f4564fca777aa0925e281efb53358a10827",
+            "bytes": 19416,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_3_shopkeeper.ogg",
+            "sha256": "77779ea9692a41be90b0563feb6796f7cc1d500f9c4a059516a506d381a4d90f",
+            "bytes": 17252,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_4_nadia.ogg",
+            "sha256": "024edeef913ad8f2327abc91a1398f8cfdc2d61f42025ac0111f3be97176117b",
+            "bytes": 10292,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_5_shopkeeper.ogg",
+            "sha256": "909e891cc8f0433a8a26f14a64826bb78a95179ec37ade613d92397481ffb7e6",
+            "bytes": 10474,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/dialogues/line_6_nadia.ogg",
+            "sha256": "9adee059b3f86098154877e9f18391257abe60620ed1001b6f6423dc2058632c",
+            "bytes": 15350,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/listening/first-press-the-power-button.ogg",
+            "sha256": "7a55458fd27011fcbabbf5b6cee56492026ec0a946dbd0daf9cf4005829bf8dc",
+            "bytes": 10030,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/listening/headphones.ogg",
+            "sha256": "0bd7bb3aa7ca70e98aa2a3cddcb420f94bef1d5237c8c543ba2c1d415a8c356d",
+            "bytes": 6124,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/listening/next-connect-to-the-internet.ogg",
+            "sha256": "e758d2cc33c9a1faae0a2b9540de908307ded236d41ba3ed3258a4653c160a92",
+            "bytes": 11372,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/listening/power-button.ogg",
+            "sha256": "36ec8924194af320d06b88e12f679296ec68b2fed46943a63428730eb548ec25",
+            "bytes": 6188,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/listening/the-sound-is-very-clear.ogg",
+            "sha256": "dd65beb280028509facb2191cc5a9084c44a4c1054e6a6fb4f161d35eb458801",
+            "bytes": 8072,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/can-i-borrow-your-tablet-charger-please.ogg",
+            "sha256": "299482ee94a1a8d5ffef4efe325fbcf7c59ec1b26356b9e9cf6fea509ec9e31c",
+            "bytes": 12116,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/could-you-please-show-me-how-this-camera.ogg",
+            "sha256": "09510fa38d0ca5dcde1694e76518ebff43327086e94357d00f5ed99ae6fac131",
+            "bytes": 11638,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/do-not-forget-your-phone-charger.ogg",
+            "sha256": "5b3d0ab2696330960daf72b3775f855c19f4b07b46b8956dd5e18f410a432bb3",
+            "bytes": 9379,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/he-uses-his-smartphone-to-call-his-paren.ogg",
+            "sha256": "f7e65d4f48281207574060fff7551aed86849228c6765fc29450d7c6b607f230",
+            "bytes": 13403,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/how-much-are-these-headphones.ogg",
+            "sha256": "ddc88e2f0677e2cad191b15cd4df485dab8ee7c373a4ed58795db2844d0335d3",
+            "bytes": 8740,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/how-much-is-this-digital-radio.ogg",
+            "sha256": "6d55b04c3068296d892f3cefa42dd4ac0f31ebd7246b68da9d8d4414813ef610",
+            "bytes": 9924,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/it-is-two-hundred-pounds.ogg",
+            "sha256": "823e6d606ba25ee68c4b6fa49641d505c5eaf67bdec79678313e219f2ace514a",
+            "bytes": 8572,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/listen-to-the-audio-lesson-using-headpho.ogg",
+            "sha256": "b636fe037199af01aa2eeaa5bdf6ccd4a4ada110c7195157b645921a4f7769ef",
+            "bytes": 12967,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/my-elder-brother-types-his-project-on-a.ogg",
+            "sha256": "88c08de6cc78905bae823959c31504e2bf56144398a57c4778f933e892804ce9",
+            "bytes": 13058,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/she-reads-electronic-books-on-her-tablet.ogg",
+            "sha256": "9ea580274e51afc4dc43068453f3d0900123366a099a379a6761a7d51a6215a6",
+            "bytes": 11480,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/the-camera-battery-is-fully-charged.ogg",
+            "sha256": "46dcad1d596c2ff755e4f53a93132613076aa58ccc785494212bb5287e77ef1b",
+            "bytes": 10997,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/yes-of-course-here-you-are.ogg",
+            "sha256": "c8ee82ebf1d347c9803b0cc8a32b2215b42035215b20fb459a208104bf4e89db",
+            "bytes": 11469,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/you-should-ask-your-parents-before-downl.ogg",
+            "sha256": "b8444bd31b96eb0454db182485e4b6b123673029ff256e1999e9a96c1b133564",
+            "bytes": 14753,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/you-should-keep-your-password-secret.ogg",
+            "sha256": "b91bfdd7fe4810530b10662120d1e2b598d570259cfcb9350efdc55005aff698",
+            "bytes": 10211,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/sentences/you-shouldn-t-spend-too-many-hours-on-sc.ogg",
+            "sha256": "3a748f329ecf548f064d7a49906c76b5471c411f152baf5350fd0b1bdcd55945",
+            "bytes": 13059,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/stories/page_1.ogg",
+            "sha256": "6046620f2fa9dffea9e0ebe5626b7f8073275a02c9f8bf69bb545138da1679df",
+            "bytes": 34273,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/stories/page_2.ogg",
+            "sha256": "7cde217d8ef8679396f309d94e6f364791d28a14bfe54f59773c142d20e1e040",
+            "bytes": 33360,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/stories/page_3.ogg",
+            "sha256": "a0a767cf7d6002aeb6ea60f201aa3a0567a9cde746347d79fa0357b0ebba8f64",
+            "bytes": 36371,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/appeared.ogg",
+            "sha256": "12c6efca0fb82f698b958afa9d1843a30deb1ddc723d1e3188e9f990157109bf",
+            "bytes": 5811,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/battery.ogg",
+            "sha256": "fe850e7d93ef1afd080a9af54c714f1f898040a725ad698acd2bf6927a4d49fe",
+            "bytes": 5802,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/button.ogg",
+            "sha256": "d10329fe9e8525c09307bda0fa8e5fc1c5e340c4fecadf5f719cc90b8dcc35f2",
+            "bytes": 5532,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/charger.ogg",
+            "sha256": "d4abd866e2a07bcb460e28d2e534c8f06d75b5b4d2cda37d40d590fd5e3caabd",
+            "bytes": 5856,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/connected.ogg",
+            "sha256": "c69e4e71bec2e25235d8277c12e09c81a7d32c03b2c4d27b57eef8831266b809",
+            "bytes": 6788,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/headphones.ogg",
+            "sha256": "1d34e6a26150408629c4b78bc87cb27e3ff597a41b42c60300cf4efad26099f7",
+            "bytes": 6170,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/internet.ogg",
+            "sha256": "a37c9e0adc9d6fa5176a71cf89a5265b9238533f78a43299496bcd7f178fd4f2",
+            "bytes": 5888,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/joy.ogg",
+            "sha256": "7cb8e1279d30634b32ee7ff6a7112f792045b5e74908795236c4f8487f4675bd",
+            "bytes": 5503,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/laptop.ogg",
+            "sha256": "385b3ca3aa5930f3fe441f1bb8b148ce6871b644a4e66720dc26d98df891be6f",
+            "bytes": 6765,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/received.ogg",
+            "sha256": "2260821de8df14284215f219441ebf9c6dde2a2527855ba44f81734d50145e4c",
+            "bytes": 5909,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/screen.ogg",
+            "sha256": "c5dfed3761692ce39eacc47de2969d2cc1569d952d7e08a83ff2233146ab6b6c",
+            "bytes": 5781,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/smartphone.ogg",
+            "sha256": "80e9a5f25a89776b26e5f6a9c36502891e5adae54811b3a024e8377afa7610d4",
+            "bytes": 6205,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/tablet.ogg",
+            "sha256": "a60eab28b9ed67074930c5c6aaa6e25124dcd52f5afa511a9190778714b6d638",
+            "bytes": 5816,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u4/vocab/waved.ogg",
+            "sha256": "bd765046ec06c92d0b58494e16342f88e438ada5b407b235d5c71cf60c68b7ba",
+            "bytes": 5689,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/full_dialogue.ogg",
+            "sha256": "843beeca34a2b5484410e98a8bb90063a99bb7abe530ba5e010843b9824dba63",
+            "bytes": 108432,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_1_salma.ogg",
+            "sha256": "8fd230ff2661b68f56ea2bb244e4c36b2bdcca735ee5542a195c425ba8d8aff1",
+            "bytes": 11549,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_2_rayan.ogg",
+            "sha256": "093ac07a9efe8e14832b8923b266611e37be2bcbadb1faa308338c528f94c8c7",
+            "bytes": 17532,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_3_salma.ogg",
+            "sha256": "9604ed1764e9d9e3ba700b5dc9dc5b78647bbbcd975411d37eedfe62cb0517df",
+            "bytes": 9203,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_4_rayan.ogg",
+            "sha256": "214b93c48c80db32e3dcb3d7d1f8f7bc3cd9a310c33481ce58769742cc1e3d26",
+            "bytes": 22324,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_5_salma.ogg",
+            "sha256": "9b1331cd434337f75910df80437ca4bd25f8f2e1b7991608fcee73d79b2318d6",
+            "bytes": 16076,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/dialogues/line_6_rayan.ogg",
+            "sha256": "50903cf58bd66a3ce4464d03b137daaa7c8431eb2644133b505b7aff38d11433",
+            "bytes": 16135,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/listening/community-volunteer.ogg",
+            "sha256": "e985d56febbb0cba84482ed39381a9f281f1d7766c8a381d4385f082aec3389b",
+            "bytes": 7674,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/listening/determination.ogg",
+            "sha256": "6eac5255f2f35b17c7b9ed119215adbd59f3a26c2463de225786af5a4b69d311",
+            "bytes": 6380,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/listening/generous.ogg",
+            "sha256": "8780baf5101a3e640da8f5ad1b297d41dfce3beefd39bcbb9da611217054f47b",
+            "bytes": 5935,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/listening/hard-work-and-patience-will-help-you-ach.ogg",
+            "sha256": "874ae55c3d356a53e572462b9ea640f67f38d54e5033c8efdccbcdb0819cbf20",
+            "bytes": 14885,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/listening/inspiring-person.ogg",
+            "sha256": "00342472e513b4595b5df3b9791c313317c6a099ed908a09febf9d81e1d0d6d3",
+            "bytes": 7246,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/a-good-leader-listens-to-the-people.ogg",
+            "sha256": "3ceac46875af126d92de01d0bc0891e28bf2ea4a37c04bb9a774fae28870ae60",
+            "bytes": 9352,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/he-is-generous-and-shares-his-dates-with.ogg",
+            "sha256": "c7509251f9a2c9a8b4b0ea1747682a496632ee611afa8ae38d4abfa79930e9ed",
+            "bytes": 12687,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/her-speech-about-education-was-truly-ins.ogg",
+            "sha256": "e4e57be5e13c604423d15526e6bf0f56e95b6712bc04103e58f1df60bfacaf8f",
+            "bytes": 14159,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/honesty-is-the-best-quality-in-a-friend.ogg",
+            "sha256": "c935628da6dc3591702abf0c01ca175334ef89d505ea56d353c024d72e9604ef",
+            "bytes": 11825,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/my-elder-sister-is-my-role-model-in-life.ogg",
+            "sha256": "65fdc992049d614176327f403cc2de929c7f26bc46c726b86998c47d1b318ec5",
+            "bytes": 13005,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/our-school-gives-clothes-to-charity.ogg",
+            "sha256": "0dbd983331d6c777e14b8f89dae59a719889e0a87318b8b3601772cf69e44795",
+            "bytes": 10652,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/our-teacher-is-very-patient-with-all-pup.ogg",
+            "sha256": "8bd03ed414100e402af7fe7397441cac2388c2489ac1bc47129053c119de4ffe",
+            "bytes": 13312,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/she-couldn-t-speak-english-three-years-a.ogg",
+            "sha256": "08f2d28fc3efd7cbdaf38848ffa1185f977d152e82ab7d1872723f07e17692bb",
+            "bytes": 18646,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/she-is-a-clever-student-who-solves-diffi.ogg",
+            "sha256": "2ecc87c9ebea7a02fbc03796b2186dd1f4f74c95d63b6d2f3ec9de2027615fa1",
+            "bytes": 14073,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/she-is-the-bravest-doctor-in-our-hospita.ogg",
+            "sha256": "ef106f77b2fafd35f30efe497a58e3e27d2c935c3ff9cb278519854bc7385a43",
+            "bytes": 11601,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/she-won-a-gold-medal-for-her-volunteer-w.ogg",
+            "sha256": "c3ae71d53eebbe3b87a41a347c1246d5b2f896032c37792190150c2579d3bd3d",
+            "bytes": 12348,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/the-brave-firefighter-rescued-the-cat.ogg",
+            "sha256": "7dfdea9c7adacd086f419be15787355f954cb1b18c94516711f89ae1d46b3caa",
+            "bytes": 11202,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/they-could-fix-the-old-radio-by-listenin.ogg",
+            "sha256": "4587bc45c3a506d48401ae6ad60c8fb326ae5bcdcdf312a4452638d7b2ae9ad3",
+            "bytes": 13363,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/this-is-the-most-inspiring-story-i-ever.ogg",
+            "sha256": "6c75b9bc7b07d24ae5868e43f1d02356b1d709e76d802e9671d2ed17a342ceb3",
+            "bytes": 13488,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/sentences/when-he-was-six-he-could-swim-across-the.ogg",
+            "sha256": "7b01ebc0983fc96930f7a33ef3df5286283bfe5936aca3491ffda46c003e7aa7",
+            "bytes": 13105,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/stories/page_1.ogg",
+            "sha256": "d13ba0d43d516601ea92e32e104d3c657a105594aa024a33377e19509e8a2d8c",
+            "bytes": 41412,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/stories/page_2.ogg",
+            "sha256": "915ee001b2e400dd143d568fd127bf14545473a2118c128409ef2bfe2c76d941",
+            "bytes": 41260,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/stories/page_3.ogg",
+            "sha256": "463c18cd80b412f5196834d504059d4560ad45d0f86d51c1193772aeff3b2e80",
+            "bytes": 45529,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/blind.ogg",
+            "sha256": "055cc4634aa8110a0ac51ab36e92284c9110711b0ba373fc95ee8a037fdfc839",
+            "bytes": 5683,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/brave.ogg",
+            "sha256": "decaaa983697e4479b1c17baeea85a2e6c64809b5d1fc9f563cfb44c15016084",
+            "bytes": 5630,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/charity.ogg",
+            "sha256": "9dc3c5d2ae421e32c9670f4fb016f7bddb909192ca93ab38c3852d840789a7ea",
+            "bytes": 5918,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/clever.ogg",
+            "sha256": "c10f4ab89377baa1ca6f85d244f2057503b594ebadcf046754866f5d654e204e",
+            "bytes": 5643,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/degree.ogg",
+            "sha256": "060ac7bbf9614c8eb172b2407ec2b4f836fd6f1f8fc57fc0d8bcea1ef32c6098",
+            "bytes": 5697,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/determination.ogg",
+            "sha256": "5ddea6543f35ece0c8013462fe7dc9ba22f973544738867b928f29e3d45cdb09",
+            "bytes": 6397,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/fingers.ogg",
+            "sha256": "5561d5a6e99ec864159e7eed1f56a2e726774a5fda914c859c37b4effd2fe442",
+            "bytes": 5874,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/generous.ogg",
+            "sha256": "34293f2723c878b7066c331fc0a79b1a5a253fd3c822f47f2c248f465561ffb5",
+            "bytes": 6000,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/inspiring.ogg",
+            "sha256": "44334abf9399a16d0c220dae971817dd73964b6357ee7363a602a54e4d7c9851",
+            "bytes": 6281,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/institute.ogg",
+            "sha256": "bec81afa3b7f80f9ae1d5863b06359039582bc2e7dede773bde0ff9531a57173",
+            "bytes": 6215,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/leader.ogg",
+            "sha256": "8a8ed8ee43137a14d67d9d61c8ca722926481e60cefdaaf9591f586e6ee1d920",
+            "bytes": 5722,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/medal.ogg",
+            "sha256": "f643c2b9da3c5fb897f8fade7466a680ed8b05ff9d4a3ba04ee97973d2677851",
+            "bytes": 5571,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/obstacle.ogg",
+            "sha256": "549b3349874852c3d236e2a78fdfb146a9ff0da590db7cf27bdfc0dd58fcf132",
+            "bytes": 6032,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/patient.ogg",
+            "sha256": "d374f1428bcc8919e6076d3dd46be15b2c6e59245a011143f38ee19124897798",
+            "bytes": 5803,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/role-model.ogg",
+            "sha256": "d541a40e729f7c821cfc128c81f000eab1aba6e8c9a31e1354230667f10e0676",
+            "bytes": 6158,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/sharp.ogg",
+            "sha256": "e07bcb7d500e55b37b9f80f68868f7f8e7d9cdc2c8f2922c4a6227003a824903",
+            "bytes": 5531,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/sight.ogg",
+            "sha256": "d45db91b573daa013d9c2e49fbdc4397f72af7b5f8dcf9a61d7ea41a1d69182c",
+            "bytes": 5618,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u5/vocab/touch.ogg",
+            "sha256": "a4dd81392c766241164d54229419888321507bcafd2f97e73896dfa3de40a150",
+            "bytes": 5507,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/full_dialogue.ogg",
+            "sha256": "39c9ced026d8ecc72caae5a79dc1b27edd4cbafdd558e485be0217b4a0082464",
+            "bytes": 105140,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_1_adil.ogg",
+            "sha256": "8ba4257c474612fed62b8aefd53465558e102ee6b7b5cf6298efccc4b4cc57ad",
+            "bytes": 21379,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_2_tariq.ogg",
+            "sha256": "0042c831df80c14b7e26ad8b59c56c15c781717a0e073f8c3ea3ea3c22cb63b2",
+            "bytes": 17169,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_3_adil.ogg",
+            "sha256": "efa663e8783192f53847e3da1206b50cf1cb9a410e794d051596daae57a482fc",
+            "bytes": 8560,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_4_tariq.ogg",
+            "sha256": "78a7df4fd159d2f3ff3fb6a98820d0c5329cc013cdf70eac4919602350c75005",
+            "bytes": 12342,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_5_adil.ogg",
+            "sha256": "5425a6688f4552384333c80c82f8bca29483349989782c6ad8a7926372077c8e",
+            "bytes": 14798,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/dialogues/line_6_tariq.ogg",
+            "sha256": "004105c75f5fd8d24f593b779a1f54d57c105f104590cd908723e018d48d21fe",
+            "bytes": 15583,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/listening/calligraphy.ogg",
+            "sha256": "10aaf6e63df6765bc9a06f2f0e038a65a95ee34de724422c0d5656087d5799cc",
+            "bytes": 6067,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/listening/rhythmic-music.ogg",
+            "sha256": "3c8be950b76f49602fce50a7e613bb70175f5bdeaf5c47d6e601a27ab3bcd5f8",
+            "bytes": 6682,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/listening/tamboor-instrument.ogg",
+            "sha256": "779b939d0c76291cdb99365927a8ce3f081f3247d2c71cf79086e2e2c1af635b",
+            "bytes": 7285,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/listening/the-artist-used-black-and-gold-ink.ogg",
+            "sha256": "fc9a36142a36994120f95182caf46bfd246d628638284c28e45920ed6ca36918",
+            "bytes": 10926,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/listening/traditional-drum.ogg",
+            "sha256": "7ef9aa66c93e3f6849b4c002b6e72e9a032b9180f9fad801149e475f25b5cafe",
+            "bytes": 6758,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/arabic-calligraphy-is-a-refined-sudanese.ogg",
+            "sha256": "9431220a321d01ad0a8af882e38c62703b374cb780e1f45b596f082a3ba97e56",
+            "bytes": 13841,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/finally-the-potter-placed-the-painted-ja.ogg",
+            "sha256": "cb7dcdfe926d55da664c9fffd239c6da39a31ca69a2edc6176c8d7cef8849450",
+            "bytes": 14472,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/markets-in-omdurman-are-famous-for-handi.ogg",
+            "sha256": "0fbe81390e50b60a5883bca58d67619a31d4493248690badba2567bddfaf5352",
+            "bytes": 14516,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/once-upon-a-time-an-old-potter-lived-nea.ogg",
+            "sha256": "5da46016ff957f299ff3beb161e838d35e384d9090dfc3ba52fb2f0c27469b9a",
+            "bytes": 14318,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/pottery-is-one-of-the-oldest-human-arts.ogg",
+            "sha256": "9d32f2ae94d6508c33602976a8e59df6660519fe71fb85049c1ec1eb3ca5de5c",
+            "bytes": 11972,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/she-painted-the-nile-sunset-on-a-canvas.ogg",
+            "sha256": "a29cb5a14b56a8d112308363d6ccd84cbcbf8f1042248993047cf02d45ed08b4",
+            "bytes": 11986,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/sudan-has-a-rich-heritage-of-classical-p.ogg",
+            "sha256": "3b99530b988f8a82ae03032e3a75c325bf38133cecff3c0b8733bc2146d4ae29",
+            "bytes": 13780,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/suddenly-the-wind-blew-through-the-works.ogg",
+            "sha256": "2631bd080fd3f3bb88e77d2f54090e66465f25b5fbb621f9aa9ba201dc4b059c",
+            "bytes": 14337,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-artist-dipped-the-paintbrush-into-bl.ogg",
+            "sha256": "0fe83ccfad04bc8f7ef41b20eb8bc520b78df0b297fc5a6f4b92f76f5549054b",
+            "bytes": 12585,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-artist-painted-a-picture-of-jebel-ba.ogg",
+            "sha256": "cc853903fa96a4011eedf0073290966b6f84c26b72d816c7a161a01902b9f7f1",
+            "bytes": 12822,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-poet-recited-an-emotional-verse-abou.ogg",
+            "sha256": "0a4f8e4fe769ddcc119b23410161c7dfd6781104aad4de1491ba6ff3f3f73798",
+            "bytes": 14300,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-poet-wrote-a-famous-poem-about-the-n.ogg",
+            "sha256": "eb7c726aa14ed5cd620d11969be27908543f7f3d9529641ef35f5f2b02251c12",
+            "bytes": 11822,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-potter-shaped-the-soft-wet-clay.ogg",
+            "sha256": "243b030c4f22bda79816ab24e6183c9adc9441f700a1c601fc48926474e43204",
+            "bytes": 9685,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/the-potter-spins-the-wheel-with-his-foot.ogg",
+            "sha256": "bca07b27e5882a12c3da50872bfaf8c3b61897cc636eb61de752bddee3d23ad5",
+            "bytes": 9775,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/sentences/they-made-beautiful-clay-bowls-yesterday.ogg",
+            "sha256": "a23fa925bf7ed2b76e461b7669a3f3f55add8464ea562e790842b3244c78e906",
+            "bytes": 11772,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/stories/page_1.ogg",
+            "sha256": "03e710ad7ef058ab5e1475ee9f9973ee77206708a96a9e1f48c0924c13307d5c",
+            "bytes": 41454,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/stories/page_2.ogg",
+            "sha256": "4b37e1760614ef672ff9cc6addef8058fd22439c02cc9b2924a627e562238903",
+            "bytes": 41904,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/stories/page_3.ogg",
+            "sha256": "433913173816f91e518ae1deaaaa9e26c549a1e60ea142d084c62c2b16e67456",
+            "bytes": 37330,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/bowl.ogg",
+            "sha256": "87889bf59016599bcfff036389e0d451f4d5fef1b1f07a1bc30601f2deb03ab6",
+            "bytes": 5377,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/calligraphy.ogg",
+            "sha256": "4a2a83cfc961043fada1e54f1b0e5d9576e5b7c6c9fceac59e4e5495955bfc70",
+            "bytes": 6123,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/canvas.ogg",
+            "sha256": "86b2672ef3ba59dd1dfb9dad630ff6d2ce1815090b4fb0f0889f00af6e09d689",
+            "bytes": 5876,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/clay.ogg",
+            "sha256": "98a774d7498a9f05d49d768ebd6b5703138d037d8f3edda6ddadac8195335fb3",
+            "bytes": 5485,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/dyed.ogg",
+            "sha256": "bc48fa6201bd72c59a226f89d587bc2aa0a7cd0ce4dc903b44b46f81e55cc4da",
+            "bytes": 6548,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/handicrafts.ogg",
+            "sha256": "43611de8c5d225106a674a51d3025f9138f226ca841aeda02d43042bc263a4fc",
+            "bytes": 6474,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/paintbrush.ogg",
+            "sha256": "e9658f7f14b3ccbb5de85889f0976448085041c381c7844be192530adcd2f3f8",
+            "bytes": 6134,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/palm.ogg",
+            "sha256": "279db233595a208f691986dcafff0f16496071c6a44d6c18c6afeb1fe54987b7",
+            "bytes": 5513,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/patterns.ogg",
+            "sha256": "4d9307c976a7f0457ea382d3ebd177bcbdc68d1e69f8ab4553202069f6f62eac",
+            "bytes": 5871,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/poet.ogg",
+            "sha256": "d5d5b242b91ec2e7e1ca87b05e2e53bafb1af1285e1cb77f2d9f5f7bd0a1e64e",
+            "bytes": 5700,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/poetry.ogg",
+            "sha256": "29027b7da7e101cd895e462d32dfac024d66924588ce31313b8e894039a34f9b",
+            "bytes": 5896,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/potter.ogg",
+            "sha256": "6884b91c97bb3b1252fd3428faa1f783611d132892e47a4df7f63f50c9a92fd8",
+            "bytes": 5529,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/pottery.ogg",
+            "sha256": "6ea5c60e3165c21e32eedd07b361bb099d26377c7ef124a50c594f89c6c99080",
+            "bytes": 5773,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/protect.ogg",
+            "sha256": "4e1f9aa259775a3a88c3fafb3fee7592bd7f9b4d3aa278fbf2da1c88c81f14ac",
+            "bytes": 6663,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/radiant.ogg",
+            "sha256": "39477f1b3a7c055aa600f711b8b9c64075cf5ff3127491febf8a28fc2e6eaeeb",
+            "bytes": 5954,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/spiral.ogg",
+            "sha256": "cd9b0828abe104509d8e35bcf9d0e9d2d5b0318dc214835df9d8b8aed9862fbd",
+            "bytes": 5953,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/steady.ogg",
+            "sha256": "a5e22027a660e2d988417396ec6dcf6cc72c4ebee46c8b7a7cdc8d552f9a5ec6",
+            "bytes": 5810,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u6/vocab/verandah.ogg",
+            "sha256": "93e1bc8697cd074d9fb2e9f15613b31ae934e0b4c60216c3f14ad47a760a9ee3",
+            "bytes": 5947,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/full_dialogue.ogg",
+            "sha256": "848ad62df357621b4fffc4a43aca9f66421ea78beef1fee96764516c88fd21d0",
+            "bytes": 120817,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_1_zainab.ogg",
+            "sha256": "2b19a7822547529fe83fd3c984396581105ec9aa98556759a7c8e0b3f211a635",
+            "bytes": 14487,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_2_halima.ogg",
+            "sha256": "ce7079d05d07fd8ad5b4f91589230f56333ec48b4a5cb796fc47d6d1cc690ca5",
+            "bytes": 22696,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_3_zainab.ogg",
+            "sha256": "b20cb2c123c65d557aba344292d6c598e0d807d9e734897f8b30a3f3534d3379",
+            "bytes": 17619,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_4_halima.ogg",
+            "sha256": "04309e1d380574879f323e1fb7c7aa94eadf5da628b0332be73e0e4bb92fdc4b",
+            "bytes": 21157,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_5_zainab.ogg",
+            "sha256": "5876a906443e72c48894d413fbf0afbdac7eab4baf47c69ae6ce3ef453bdccbd",
+            "bytes": 12093,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/dialogues/line_6_halima.ogg",
+            "sha256": "6ae54f2589bbd8ef5e7d8ef1809f4ad2bd29bdafbf8d0f03a4c69bbe17bec8e3",
+            "bytes": 17315,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/listening/gold-medal-winner.ogg",
+            "sha256": "7558e6f57a286d14f1865b513c26ec65d1dee3cc1e6c9674cf277be92b9b45d7",
+            "bytes": 6849,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/listening/sports-day-parade.ogg",
+            "sha256": "1c222b9cb9bdc1cdc8b4ba68e04490746bfd3d240a253124a26fa05d55b02915",
+            "bytes": 7107,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/listening/the-jertiq-is-such-a-colourful-tradition.ogg",
+            "sha256": "244bec921bb006c7f300c2968380799f82935655bc3cd58bcbdd85ac96543757",
+            "bytes": 11820,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/listening/three-legged-race.ogg",
+            "sha256": "79167c21b478f9ada2c6a186d80193a83014365106dd842b658d0b4a3968da78",
+            "bytes": 6935,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/listening/wedding-celebration.ogg",
+            "sha256": "fb3741bd1b92ea4f8b1c4b0400e38a4de42fde8ab7ecfa607e733b78d3f2fee8",
+            "bytes": 7488,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/ahmed-came-first-in-the-running-race.ogg",
+            "sha256": "c20934b39af48d31fc92da3441824749196c7e600e6085f629ebf5693069a1b8",
+            "bytes": 11079,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/children-receive-sweet-presents-and-new.ogg",
+            "sha256": "96d085c29e70bc2439c623bde82178f6225d76f6d0ccfca586763fcfe21c9f1f",
+            "bytes": 14746,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/congratulations-on-passing-your-exams.ogg",
+            "sha256": "34eea10866193eab790d8197362b5a21052f4781d65c91c8e2421d6fa264f6f4",
+            "bytes": 13034,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/eid-is-a-blessed-celebration-for-muslims.ogg",
+            "sha256": "f8de31bc88b5a392943cc731315bb3ef159917dbc3dc7a324408f6994c0f637a",
+            "bytes": 11419,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/eid-mubarak-to-you-and-your-family.ogg",
+            "sha256": "5a6b8eb60e3bc41bd0a8a754d365cb4ae47fd0299eebee467964ce2bff10dd96",
+            "bytes": 10336,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/muslims-observe-fasting-during-the-holy.ogg",
+            "sha256": "dd920d5c07e635c2ec729732f0d5b8a3df8ba5a21794dff018e4fa3ab88ea943",
+            "bytes": 15921,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/students-marched-proudly-in-the-national.ogg",
+            "sha256": "b285a0580799bcdf49f3f9d52ce95119821695c01f1c8e18083edaa0cd220ba4",
+            "bytes": 13239,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/sudan-celebrates-independence-day-on-the.ogg",
+            "sha256": "45f4b47cd22b89860fd2ca81c11c76d15db27ea9647d0336b9b42d951e7b6759",
+            "bytes": 15695,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/sudan-gained-independence-on-january-1st.ogg",
+            "sha256": "0186938ef709be46827a5bc96d07900ad1fbb80e03691c1c4b2a2b662018c36f",
+            "bytes": 19272,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/the-bride-wore-a-magnificent-red-and-gol.ogg",
+            "sha256": "a7a6251f7f41ba9cd2a25a18dc504e877658d23184a029408c206aaab3151353",
+            "bytes": 12526,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/the-groom-smiled-proudly-in-his-white-ja.ogg",
+            "sha256": "3a1fe5f6ffbe391e61103268e0f98e866111fe474b335fbef0b3752daff55d4f",
+            "bytes": 13271,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/the-national-flag-has-four-beautiful-col.ogg",
+            "sha256": "123c0c76659b155db2bcaac24582cb6bf70be3c51efce8c39d277aa42d94dbd4",
+            "bytes": 11960,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/the-school-sports-day-is-on-the-tenth-of.ogg",
+            "sha256": "f7d8783ae8c94be009bc1204855c6c437e652ca46c8b6980d37190b16f599f78",
+            "bytes": 13397,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/we-attended-our-cousins-wedding-last-thu.ogg",
+            "sha256": "343aff78e294ce691b8760441da10e9e5f624378f3088998f1c4203c072b6989",
+            "bytes": 12785,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/sentences/you-are-invited-to-our-sports-day-celebr.ogg",
+            "sha256": "56f0b2794171dfd8c195d3c733dbf7881b5019b6848732e4b86bbc6527463bc8",
+            "bytes": 12891,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/stories/page_1.ogg",
+            "sha256": "1754a2af317bf4a39584cd0ecc12628f850f30e7b2961566c52f1b23a32f48a2",
+            "bytes": 46982,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/stories/page_2.ogg",
+            "sha256": "306b880d0c500bebe03468ab326416e61fad0f1838891e45de2b019a04268047",
+            "bytes": 50997,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/stories/page_3.ogg",
+            "sha256": "7a180b0b5c00f6469cb380c84514b450588cbfea88b4b6a542ea2dbc483ae368",
+            "bytes": 45317,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/bride.ogg",
+            "sha256": "a44fe530cbf6ee43c455845d02f9b477c9352dc03748c811aaf2d89611d19487",
+            "bytes": 5613,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/celebration.ogg",
+            "sha256": "e0cc39487a66fe559ec709752532109dc18155ca7dbb198d1908540a601916c0",
+            "bytes": 6401,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/dates.ogg",
+            "sha256": "2161b9bc7eb9eb8d5013fddb3275b0a9d1f42b4450cc74016a25d5bee75bdac5",
+            "bytes": 5557,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/deeds.ogg",
+            "sha256": "0b853aab668b2701025ce7c5a3526c5b73e2e4701b7a2118eaa714ca370eb8cc",
+            "bytes": 5596,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/embraced.ogg",
+            "sha256": "6ab186bff0d8b0e6e64a721b8f9aeb38bfa7fa39c407f280980ae3f222c30b0f",
+            "bytes": 5971,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/fasting.ogg",
+            "sha256": "25d48a0a01239e7c31257dbac9e752a513418aab14ae1fd3acb4c4e62c7ae200",
+            "bytes": 5968,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/flag.ogg",
+            "sha256": "64ad0eea10d84b076aa11bac1041967919bfdacb8a282848d37182cc08a68d36",
+            "bytes": 5619,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/groom.ogg",
+            "sha256": "bde6ab4e361f74561d4674eb4736a84bb6b451a2f3308c0a79d7d30f2dcafa01",
+            "bytes": 5548,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/independence.ogg",
+            "sha256": "3e55ef9933441926db5b79a1920bdf6a8dfd418821d05a16da29b458aa34e014",
+            "bytes": 6497,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/joyful.ogg",
+            "sha256": "2cd2e120e899e709ac9df72e3bf79689ee23e317694e9581adb647eafe97b6cf",
+            "bytes": 5771,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/laughter.ogg",
+            "sha256": "bdda7285f6ed4edd794b35fe26f60f6ffac417a96f701e042aab3a941d29be59",
+            "bytes": 5824,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/melodic.ogg",
+            "sha256": "fdc0eece092eba229d65694e19cbef16ec61b0a4b0c826ba6e28dd877cbed24f",
+            "bytes": 4680,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/minaret.ogg",
+            "sha256": "804661b6046c812942abf7995286e6b34b1bfe4ad72d2a310233dd681e6e836c",
+            "bytes": 5898,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/parade.ogg",
+            "sha256": "f15a251623c9a91aa3eecf58cd2522483a3ec9e7b82214043d8de18a6c65f5a1",
+            "bytes": 5692,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/prayer.ogg",
+            "sha256": "e5d79b554ac6e7cb69ee84a5fa898ee78e71dea5eb0532472ca9ec8604d8c733",
+            "bytes": 5629,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/presents.ogg",
+            "sha256": "f552957d0a3f72df310c1201e395e0ba3fa61fd4797551e4f3e474ad9c584fa1",
+            "bytes": 5927,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/trays.ogg",
+            "sha256": "1492dd678b591f43379b4af809a9a2400cf5368df9bb7f965a048ba6ea25feba",
+            "bytes": 5713,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u7/vocab/wedding.ogg",
+            "sha256": "460c5ad42a28789a9863757dd6ace20fb748f3c1a90a11d66406a5fc76d98ead",
+            "bytes": 5677,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/full_dialogue.ogg",
+            "sha256": "25ebb4a495274b995e757b32babdb9332e2a31b73a422ca283a7322684c41d28",
+            "bytes": 107352,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_1_traveler.ogg",
+            "sha256": "4a89040a96094360b7d85e4ecc791195f0f6e59b9912102922f62b4b8b2a91ed",
+            "bytes": 17818,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_2_clerk.ogg",
+            "sha256": "ea7104c11547ae5a1b57482a425abcab0ce570a9d5b9311f72645dcbbb76cc03",
+            "bytes": 12913,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_3_traveler.ogg",
+            "sha256": "cace467529bf3fc55d4e636cfa14cf559aa84ba51f96a844ef4fd8512f8c4f5c",
+            "bytes": 17914,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_4_clerk.ogg",
+            "sha256": "384638015794ac2deab083517a9ba932ea013d739bb2a06b587fea7a53905e9a",
+            "bytes": 15449,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_5_traveler.ogg",
+            "sha256": "1223b6c40d0921a7bdc15eb0718b83b971864d06f33ffe83a1d08b48d74b14b0",
+            "bytes": 10534,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/dialogues/line_6_clerk.ogg",
+            "sha256": "8b19d37cf7f409beac65e207884381c0ad0bc97d1e600929260e87e1086a47a7",
+            "bytes": 17849,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/listening/passenger.ogg",
+            "sha256": "3eb50d0975f35a2269902fbe327d694705124adec1f53d1e51ef909288fa7b41",
+            "bytes": 5953,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/listening/scenic-landscape.ogg",
+            "sha256": "e25b518c95a67a5797359ee07915c1bcc3a9b4cff4c2e09666c3efccd98905ec",
+            "bytes": 7056,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/listening/single-or-return-journey.ogg",
+            "sha256": "a8e3b9c24acce110e1757dd04a90ff089f6b37ca1281cf4482dda1165350d78f",
+            "bytes": 8971,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/listening/the-airplane-is-faster-than-the-bus.ogg",
+            "sha256": "9e0d12982ace8dd6d6b32496501052b74ca53deabd34006ae9a096df3eb9824b",
+            "bytes": 10817,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/listening/the-train-is-more-comfortable-than-the-r.ogg",
+            "sha256": "a94ad46bb679b6f2a0943a4ec9216238790b2f2b9a80c79c4625f4e1eacc0a50",
+            "bytes": 12122,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/dear-omar-greetings-from-sunny-port-suda.ogg",
+            "sha256": "ccf4da65fa1427135fd9092cc79a92d48e420dbf83cb21cdb30d2c3a88b08c37",
+            "bytes": 14066,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/every-passenger-must-carry-a-valid-ticke.ogg",
+            "sha256": "481c4b21a1e1662e0931a3127117f5db744d7dd790d772e50573ff054cb7a9aa",
+            "bytes": 11327,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/graceful-gazelles-run-across-the-savanna.ogg",
+            "sha256": "5459ba9a7693d9db85b7ff90519b5d1e9f2c7c3796ca3775c8e5a6847f2177a9",
+            "bytes": 11560,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/halima-is-going-to-travel-by-train.ogg",
+            "sha256": "0234012226550c7d7cef8262d9ed0220af722ee1c9579f0e18e5d816feb4ecb5",
+            "bytes": 11415,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/he-bought-a-train-ticket-to-atbara.ogg",
+            "sha256": "b9882d82b0cf1f93aef3c943f728eea19288caf3e69cd9f099e05538f0dddeb0",
+            "bytes": 9782,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/i-am-going-to-visit-port-sudan-next-holi.ogg",
+            "sha256": "2ea205f1cfc493e021b523482c438fcdcd30f5a42cfa0dba05d9c23b3fb86e61",
+            "bytes": 12570,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/our-journey-along-the-nile-was-unforgett.ogg",
+            "sha256": "26e37b8a3f6db612003f7e0f62d4af676f7c63a0c44dcc398097ac7f11046c3f",
+            "bytes": 11870,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/radom-national-park-protects-sudanese-wi.ogg",
+            "sha256": "f8059fcf8b7d900024271a94cedddbc75b79d48533028ee5204e3d85b391753e",
+            "bytes": 14680,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/she-packed-her-clothes-into-a-green-suit.ogg",
+            "sha256": "eaa118d8622e4aadd86485150bf8bb86937c338e374eb3aa0a97ad5a32b457b2",
+            "bytes": 12720,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/the-modern-express-train-connects-kharto.ogg",
+            "sha256": "16b1e7f4a4698f5079b81af7f3ee22eedc7627c610d0399f4aa762cb48d9fac2",
+            "bytes": 15643,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/the-nature-reserve-has-tall-green-grassl.ogg",
+            "sha256": "a5c81d9e5a76aef971abfd7a1bddb3aba2ff7ee0f2828da4c588e9a9bb3eef8c",
+            "bytes": 13058,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/the-red-sea-water-is-warm-and-clear.ogg",
+            "sha256": "01a39019e04b33ce35773462dce5cf01a535594b328126a38313c74c60d74874",
+            "bytes": 11122,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/they-are-going-to-explore-the-meroe-pyra.ogg",
+            "sha256": "03bc6c9b128e35d90af4f95369be31a4216f8c65ec74b065dff18a3005776892",
+            "bytes": 11650,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/tomorrow-we-are-going-on-a-boat-ride-to.ogg",
+            "sha256": "5694ab1ef8beac8ea502eff1cab2d44595e4e491956f8591ed5005ee4c3c51ce",
+            "bytes": 15220,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/sentences/you-need-a-passport-to-travel-abroad.ogg",
+            "sha256": "90d9d050d2fb7def847d475ec61f62e1a4de22315b81d21103df9d6b8bd869c1",
+            "bytes": 10630,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/stories/page_1.ogg",
+            "sha256": "b83d9a8f4812c385eea6c720c2a282033f0c6b826a14a0c9c45401baf532ab7e",
+            "bytes": 46836,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/stories/page_2.ogg",
+            "sha256": "4e0bf96aed0b0bfda83bc3622f0944cb764e334a00bd03ee30843ab35c138707",
+            "bytes": 42670,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/stories/page_3.ogg",
+            "sha256": "c1d012bd3c6751559e77ee72ba847e401142e62bb0441275c6ddd529330ec8cf",
+            "bytes": 47599,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/bushes.ogg",
+            "sha256": "61764396115e9b8e65bfcd9f776a8e2ef8a2e6ae7ec5bb21fd8b5b5d3a6727c5",
+            "bytes": 5695,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/bustling.ogg",
+            "sha256": "4470bd2b52d32ef67269630789130dee402881f6cc429e156e7b1b6bbebdddd8",
+            "bytes": 5797,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/civilization.ogg",
+            "sha256": "7f58bff1dc5d386178be479cc860d54aab33cf971df4ced4864a83902459ea11",
+            "bytes": 6572,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/gazelle.ogg",
+            "sha256": "480b1624154486804505bd0f48112eb901c01fef1585a97e2dd08dce747a3b9a",
+            "bytes": 5707,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/grazing.ogg",
+            "sha256": "3d77b4dadeb2ebc9a30b27498fe8aed27707d30f06b9b8ea99c657f387454d69",
+            "bytes": 5854,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/horizon.ogg",
+            "sha256": "2bd5f4f8a636508d24f1d7b1c665fd36a7b1f668bea3e344d2d5e2e2e39e256c",
+            "bytes": 6062,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/journey.ogg",
+            "sha256": "9b7316cb88e1be63a1034838165b23fcc548ffea40808dc169b1fa7236dfcee2",
+            "bytes": 5619,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/passenger.ogg",
+            "sha256": "e9ab24257f370b3a64dcb4255139c4d3aab671ec3660603dafdf802dcfb7ac8d",
+            "bytes": 5969,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/passport.ogg",
+            "sha256": "d484aa79315fb8c6052f1db5125d753f7b639be87fcba12455e6c21e07caf6da",
+            "bytes": 6043,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/pyramids.ogg",
+            "sha256": "f95c987dd53d35898cad7e4385e8d3fe658743f5578294d1fc3d649f8c6964e1",
+            "bytes": 6044,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/railway.ogg",
+            "sha256": "da1d820335f686345778ed7cd6eab7bf44bc27a3173c98f02ee516fac144e2f0",
+            "bytes": 5918,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/reserve.ogg",
+            "sha256": "64f34b17c06cc78d688f06345cab8719c99ac98e221e8951ac7604fe95e0ff1d",
+            "bytes": 5989,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/sand-dunes.ogg",
+            "sha256": "915bf240d93b63ac6cbab61c153ba6e6bb609f9ef5d9e0540bb7d0759b82173f",
+            "bytes": 6569,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/suitcase.ogg",
+            "sha256": "d8c3a062ff2c15b4ca7c94752d8d80fb078765a430c349a7a24de91f5a190228",
+            "bytes": 6239,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/ticket.ogg",
+            "sha256": "12b32fb5fb7d7e9d8802e20cfe39be6a4c70789f025bb198cf5b8d3adcc820d6",
+            "bytes": 6606,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/train.ogg",
+            "sha256": "9296b0e2e0f69ffecd1518ca72ffcd9a99a5d1a9ce1c98a4f7efbd39aee4d441",
+            "bytes": 5614,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/whistled.ogg",
+            "sha256": "224e682d1e5f9874093af5fb98cbd7c4919540bc634f5fe00b18bfeb29516a25",
+            "bytes": 5782,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "audio/u8/vocab/wildlife.ogg",
+            "sha256": "6c16ecebb3be33f610bc0a8e1bac976898cc9ad43ca15579dc4cd09dd08e52f8",
+            "bytes": 6313,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "book.json",
+            "sha256": "230ba86a30407900cef37edb9cf2c748802c7c12c335bfcf413958a6bbf9a2df",
+            "bytes": 46701,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/asking-directions.webp",
+            "sha256": "cbc3a56813ea4e66fe76d2ec79d3900af0dc09193da53fda9afbcf88c8f62a23",
+            "bytes": 3904,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/atta-gift.webp",
+            "sha256": "0498a95d5e1905c464a3a1e2d8b55ddaec66cbdf819ac3fe439e6972e5ef548d",
+            "bytes": 2756,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/atta-radio.webp",
+            "sha256": "2ee2ab505ce74da96241f7c85fbaf8d7476849aa58977a9ad502e8f1520fb67f",
+            "bytes": 2500,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/atta-teacher.webp",
+            "sha256": "4fd825709c9755f21d1881b9e0d9e4e7ec467378514f56f491a0019e8752aff1",
+            "bytes": 3084,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/battery.webp",
+            "sha256": "669ebb3a3b031ce10c4ae0bbfbd30c82c86ab68f9d4f8abef77e9878449dad01",
+            "bytes": 2040,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/brave.webp",
+            "sha256": "054f0f86b90133dca329d51ac3e1629ff08aab5f03c2d4d301dd663ea1fd912d",
+            "bytes": 2586,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/brick.webp",
+            "sha256": "c4ee977fb4d26608af4fee6b926a19b81b599ec3715e55f9388d8860b9407ffb",
+            "bytes": 4458,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/bride.webp",
+            "sha256": "f061d2cf265f9e1de3a9f99eb4e8d83848ea3cf87cad989e67206cd9d771dc19",
+            "bytes": 4210,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/call-connect.webp",
+            "sha256": "7378d0d93dbe65b329d39a1bfa3baf4c87cd1cc678b14dcedc56bf056703cffb",
+            "bytes": 3064,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/call-face.webp",
+            "sha256": "ebdd0453e0cd0e6f4626f4634468fc7f30116e6a8e9d06e83be2d47462bbc032",
+            "bytes": 3696,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/call-tablet.webp",
+            "sha256": "df475cb0bb0ac2f1a269d005007eaa464f5a9e4f35ea1542ac191404637919a4",
+            "bytes": 3536,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/calligraphy.webp",
+            "sha256": "46867a086dc888c2624f8c7d380e873af3d4940100ee98857612ed964f3e8245",
+            "bytes": 4720,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/canvas.webp",
+            "sha256": "3fbbd1296f5942925377b2207413bd130b3ca31f2b0dd07730adab9e356bb2d9",
+            "bytes": 4316,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/celebration.webp",
+            "sha256": "af740a9a4414399230c7adbf4c9cbc43d8edbe3630a67588236bb8bcbb896e70",
+            "bytes": 4306,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/charger.webp",
+            "sha256": "823762ac71de25ac40c7754d9847a04721b6a01f7c56f1d32a9ab9fe6fa597f9",
+            "bytes": 1904,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/charity-box.webp",
+            "sha256": "c975994e6240447c87ebd0f28da5fffa66a6c9cfe5b34dd9d3daf8e39f1e0479",
+            "bytes": 1766,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/charity.webp",
+            "sha256": "bc98555fb4420eceaa5aa7538a276ab399c8829a92081969381c2d6120a9e8f1",
+            "bytes": 4260,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/chess.webp",
+            "sha256": "19b9f284984711b0ece1e2966d6ce619c181a979abb87fc753c3597d5fff8c65",
+            "bytes": 2778,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/clay.webp",
+            "sha256": "cc60357f99e1bc7eaf260deca27501eb93cfd0de6f3c8239c7f6a69a73ffd2ab",
+            "bytes": 4414,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/clever.webp",
+            "sha256": "4501feedc9cffcae63636c688000ae97b5b8021f485a2d2af067694ceeb092c1",
+            "bytes": 3008,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/comfortable.webp",
+            "sha256": "a365411b38608da6f89692f2a82a5fda1d1b6e70c4e0d88173c55b9fd4a10210",
+            "bytes": 2678,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/cousin.webp",
+            "sha256": "131d9663c8812231a474a4b90ddff7a0aac96179e945009c0c76757f8c287348",
+            "bytes": 4748,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/eid-greeting.webp",
+            "sha256": "33223b7617de6e33d14ec146a3a8e57873039b160924aeac7668c83f657fa10f",
+            "bytes": 2546,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/eid-prayer.webp",
+            "sha256": "cb8c9cc6f84d5e94b557721c95acff27a63ecc8af0956443712184357b2a29ab",
+            "bytes": 7638,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/eid-sweets.webp",
+            "sha256": "65bbfe3bda1e519773240d24ed560486213c06ab09392bfe54810e7dcfa0821a",
+            "bytes": 8572,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/experiment.webp",
+            "sha256": "a44493dbb7d6acd9e03b85692dd43b24603ed12225d1e466d775a43dcbb027fb",
+            "bytes": 1548,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/fasting.webp",
+            "sha256": "10c442d2941efdb7ea8cecaf3518ac38fa814207b62013642d5df687f3a00ad7",
+            "bytes": 4136,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/flag.webp",
+            "sha256": "5a7ddeeddfc22c71571bf7ee9795ce1a19188256570700821eed8f4612ffa1b4",
+            "bytes": 1914,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/gallery-talk.webp",
+            "sha256": "308a420ee6eac0014f1b87068c566d8e0bd1f3365436ef072a13d50395db9a09",
+            "bytes": 2076,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/gazelle.webp",
+            "sha256": "1688a874308b497771436c5ed708869fff5a3506f8e5f037a4202b171d4f173d",
+            "bytes": 4698,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/generous.webp",
+            "sha256": "675d548a167e8aa1ca33de2429e662b4211289e2b3d10432db6dee28a624005e",
+            "bytes": 3298,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/geography.webp",
+            "sha256": "e800f0011696b0efaeb5791775179ff8fda594763fac1e7689e9475fd3a6b96d",
+            "bytes": 9496,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/grandchild.webp",
+            "sha256": "42fbbd7bf6b0bb92ae438d00e316396e4ef0a8d278bf7c2cdb3f74b728e4afb5",
+            "bytes": 4130,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/grandfather.webp",
+            "sha256": "6de6c93d753dd3bcd03ac534cf264656baaa8cdba0da7b0d3a38baee255cf667",
+            "bytes": 3194,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/grandmother.webp",
+            "sha256": "fdf9bd7e8ee3003bb25a098e8e3b334f0640f472e2deef317b3592bb864a9419",
+            "bytes": 2706,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/groom.webp",
+            "sha256": "3ce438c54c9a5d9d36518da98e1baade21d47e4dc0d748a4d57fd3c2a31f70a7",
+            "bytes": 11924,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/handicrafts.webp",
+            "sha256": "ed65afea1505c7d66ae4d168f4af9c8321f280621df24b135a01427c311b7aa9",
+            "bytes": 8560,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/headphones.webp",
+            "sha256": "09a67ad8617405820033b27c0bdc8ae2e15f6455a9b9dc81632ec35404831c84",
+            "bytes": 3164,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/helpful.webp",
+            "sha256": "cd862c4cc902161370a62307a5f4a0e5f107de1d95f6537343f582575fedf0b6",
+            "bytes": 4938,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/history.webp",
+            "sha256": "d33457e48191b992da6d035a3b9c1ea29fa2d0246755dd7430d09ffe4739ee56",
+            "bytes": 4314,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/independence.webp",
+            "sha256": "e018c865d8f561db91b14306dbaacb49f189e8a3238132949a7e39fc5bbee1a7",
+            "bytes": 1554,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/inspiring.webp",
+            "sha256": "ef5ec80f770ea7fc1604d9eb4481f9863d50a15140445709ab1fddac193d0e04",
+            "bytes": 7100,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/journey.webp",
+            "sha256": "9812a93df16f922f60a939841d987754385b4ad36a26d077c54b701c23c8a877",
+            "bytes": 2618,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/khalwa-board.webp",
+            "sha256": "10b66ea022e6716f31ec39b2ae17ac283cda37b70aaad12aa68311228b5b2653",
+            "bytes": 3686,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/khalwa-ink.webp",
+            "sha256": "3a89ae64353560041bd73c6104f6e771d7c912b68cb5d552d4c4d2a33657836c",
+            "bytes": 4136,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/khalwa-recite.webp",
+            "sha256": "246b9ac01249136f32494742d5e8d9b1181b322cdf60f854d6c6dc66b4042fcf",
+            "bytes": 6522,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/laptop.webp",
+            "sha256": "b219c7b76e0474d68cd366b9411aa4ab843fab00310a171136503b7346bca0bd",
+            "bytes": 1750,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/leader.webp",
+            "sha256": "78785c2923c9d213d33865766f62029298fa6cd79193f14a95904a3b8bee2968",
+            "bytes": 3742,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/litter.webp",
+            "sha256": "d903cbc6b25cdc80f71b38654468d1e0976aa424eccaf40c7a35f7999247db7e",
+            "bytes": 3500,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/maths.webp",
+            "sha256": "06ce9456a3613c7db5fae2cc7018c4fd280058d515b7212202e3ac3085141908",
+            "bytes": 4218,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/medal.webp",
+            "sha256": "182518006baf7240900786f7382db69c793ae61b8f9edca00046ddecfdd5116f",
+            "bytes": 4442,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/mud.webp",
+            "sha256": "f9eb66f512e7dcd03722ce375f8251496af183be5f3514913877f9a1fe8d9194",
+            "bytes": 3558,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/neighbour.webp",
+            "sha256": "4de1a808711e72c79ceee6a2e9aa4dbf18ece9283ef87d31aca5154d02c334a0",
+            "bytes": 3036,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/paintbrush.webp",
+            "sha256": "3c1730d11e68a1f4a25b492740fa02378e14327ce27b7bf4fc297ea1772c85ea",
+            "bytes": 7678,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/parade.webp",
+            "sha256": "a5ba6ce59f99c1ab261f6104598a0206f7277988b0b5be1c53c90b84e6a8d688",
+            "bytes": 3450,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/passenger.webp",
+            "sha256": "479f16f77f5afbadaf92d6189831318c3fbad32d5f5c108b2eec72c67d3c8cfa",
+            "bytes": 4286,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/passport.webp",
+            "sha256": "20fbb753e710898c8824cf2067f3561d33eaab2ba327048b315a5bd39b16fb2e",
+            "bytes": 2896,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/patient.webp",
+            "sha256": "809d087e86ae8dc078ad256d3a4804904202b258b4c477df2306303beebff95a",
+            "bytes": 3312,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/poet.webp",
+            "sha256": "8d5bee3df2766bb24ff1ff79feaec206d4f61ee8ce734a9733b3f555ed7f6d03",
+            "bytes": 3378,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/poetry.webp",
+            "sha256": "2f78697c884ce67a62f49f562fcb7d7a3ba73e76b3f7f0f59103bf4e6add685c",
+            "bytes": 3172,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/potter.webp",
+            "sha256": "6182cb7a13d4282a165bbcafa06972e4bfec516a0718231d37fe389b0496bffa",
+            "bytes": 3130,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/pottery.webp",
+            "sha256": "1d18588b08b9baec59173a4cd9b5deaf0deee6e52d9ac5f391e116f4525c6daa",
+            "bytes": 4970,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/presents.webp",
+            "sha256": "389411509e8c42c5f6f5405f0df84cf67a3b0dc7e85932fbd6171c479c5dde33",
+            "bytes": 1684,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/relatives.webp",
+            "sha256": "64bd752027c77f01428eb9855160c1397344bd52d619b27e63ab0292d2c37aa7",
+            "bytes": 5142,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/reserve.webp",
+            "sha256": "ea78fa319ac20a61428096273946b62ceae3c056230d201e268760fa6b9c28bf",
+            "bytes": 2950,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/role-model.webp",
+            "sha256": "eb2153470a6b36998b7c905a1cd976056948498087339145b044add2243479fd",
+            "bytes": 3652,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/role-talk.webp",
+            "sha256": "d5776bccea0a4b6e7d248ccc3d94bb59e439bd20ec9a94f3cd97287787ebc0be",
+            "bytes": 2714,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "img/roof.webp",
+            "sha256": "492bae1664a8e2040dc32a7281248b3ef567902b183f12e7a1b294cf662f7ab0",
+            "bytes": 4470,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/school-greeting.webp",
+            "sha256": "807a1fe6207ceb4cf3586ebef431f8d104f64468ed1bf5d0ee04e619b90bb00f",
+            "bytes": 3670,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/school-timetable.webp",
+            "sha256": "be4674700f0a7f0c6b6cd1f1b6404e8a7666833471b6a249510fc2c4caaf80fe",
+            "bytes": 2452,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/science.webp",
+            "sha256": "84569856519ad71d6550459b27839971e7221dab3d080155d5f13708ff68ed92",
+            "bytes": 4788,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/smartphone.webp",
+            "sha256": "00a3cc3259234a66a6021036c54306698e6e010309b34acb917b24f791fddbe8",
+            "bytes": 942,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/suitcase.webp",
+            "sha256": "970f27ec8270e576b22a3c030ac7db9cab0cfdc0ab5662600d4df9a5fb4372f9",
+            "bytes": 1586,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/sundial-craft.webp",
+            "sha256": "6275684561182807552848e986a0cdf61dc05e1700dbd011b836f24875164fe4",
+            "bytes": 3344,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/sundial-story.webp",
+            "sha256": "dae719896fdd23070262f327a36010cffe01295ecff0ae3d115f4e53ff07018a",
+            "bytes": 4066,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/sundial-time.webp",
+            "sha256": "c10fa769b120b6d10545416e899e38b29a26274f5e771718bd29eef35ec67fe1",
+            "bytes": 3314,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "img/tabaq-finished.webp",
+            "sha256": "b514206fadc30d3f09cc377de047b767c987637f25f133e3735447e0bb3e2a8c",
+            "bytes": 6992,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/tabaq-leaves.webp",
+            "sha256": "a888bdadef3d4e6619f394356ea836618500b785822c2c6ec42eef5d2292da97",
+            "bytes": 12078,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/tabaq-weave.webp",
+            "sha256": "2e349351b51b2f59cdb3e592d30bb4ec26c10243c896148f448abe8cfc78b444",
+            "bytes": 8298,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "img/tablet.webp",
+            "sha256": "063583735f5235b4f64ffd2852969cf4f0583a21b22371d6faa8cd332fa5c458",
+            "bytes": 1398,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/tech-shop.webp",
+            "sha256": "62a54673d40e69cbc3b4450cf2da633a85995582f95a8e9f04667b9ea42e1c87",
+            "bytes": 2422,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "img/tent.webp",
+            "sha256": "3303530a4df88221ed96fd9906535d7e2cbf5699999d2b68a597608f9321afc2",
+            "bytes": 5122,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/ticket-counter.webp",
+            "sha256": "a4614f860cdb9b53a78e150c73c241eac6f2f39fce2eb1275e06da538539cda7",
+            "bytes": 2322,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/ticket.webp",
+            "sha256": "2a3aed841f8cdf11721d795a50c5339bbb9bec506af7613e89b584b8730fb238",
+            "bytes": 1632,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/tidy.webp",
+            "sha256": "27310d9a0484ab95311e2231d47dba83b84bea13422a4e07e02fa43b66d1bd0a",
+            "bytes": 2512,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/timetable.webp",
+            "sha256": "21d3ab63e11da674b3e3e8066ecc6dc1f821b75be973d0afc426900f918fb0d5",
+            "bytes": 2276,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/train-desert.webp",
+            "sha256": "17bbda5cac2ff271b146a4a842cb85f3f9c97acfc78d4e731cdf7419ecde69c1",
+            "bytes": 1720,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/train-meroe.webp",
+            "sha256": "7a278ba13917b4185e17efd6cb8ce5a61e66ef68cdd76cdbc3cfd92d779129d3",
+            "bytes": 3962,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/train-station.webp",
+            "sha256": "512a15656bdcc1ba0d133e082b627cd04247cd42080b6ac9e5466e893d66a638",
+            "bytes": 1136,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/train.webp",
+            "sha256": "ae1dfcd334653cc6271bd08f385547423164573bdd4d31609be61fac6b4d06a3",
+            "bytes": 2294,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/u1-welcome.webp",
+            "sha256": "9880dacce47fef9ff04dd8ccce1c05f8b4f204e5d29c9ba62187c00c3666fe0b",
+            "bytes": 126628,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u2-home.webp",
+            "sha256": "e980d57f1a15ba7b15f1049fae09527c7095e18bc4a3a3c7210dc608168de4df",
+            "bytes": 7998,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u3-school.webp",
+            "sha256": "df684aaf0cadce342680ac9e8511c67edacd0bbabdeaba2a43beb517b5572f0f",
+            "bytes": 6236,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u4-tech.webp",
+            "sha256": "17cc90e46682a87587ae3a355ee4e3163dc340d459d286860c07d26d21658a4e",
+            "bytes": 4194,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u5-people.webp",
+            "sha256": "24751dab24ce93b3a474ed3fd2cfda383f2f0350cce5e1c8dfc00021a1c97206",
+            "bytes": 13848,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u6-arts.webp",
+            "sha256": "b33e76562d43ee02a234e106768e0ab24527a32afde3d2a57ed8b6e891df5bb2",
+            "bytes": 11980,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u7-celebrate.webp",
+            "sha256": "8fe56c3578f94abbbb4fd0a8e035225cc4a9becbc4a7b238190b152fc8be7b7d",
+            "bytes": 14252,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/u8-travel.webp",
+            "sha256": "8381b23c6f444231b72af0d5d5765f157a8877c008cfaf0c48073fbcac82223b",
+            "bytes": 7150,
+            "unit": null,
+            "enc": false
+        },
+        {
+            "path": "img/uniform.webp",
+            "sha256": "dbc1fbf23403b43d808f6d420959a9f2deb916f509d1fe2b93895a12829bbf7f",
+            "bytes": 3806,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "img/wedding-talk.webp",
+            "sha256": "52173c00fc5addf24396e0501ce2f456dd5ce9fea7dc8ccce51ea7bf8639f326",
+            "bytes": 2700,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/wedding.webp",
+            "sha256": "972bb5780f51c624b5e723fc526188e5412a00e39b3ee3789323249ed8f8d494",
+            "bytes": 3556,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "img/wildlife.webp",
+            "sha256": "4c494a8ada800d938ac26538cdd2587c4ae26ce57dde089cb53c18afedee84aa",
+            "bytes": 2168,
+            "unit": "u8",
+            "enc": true
+        },
+        {
+            "path": "img/wood.webp",
+            "sha256": "4e13d9bd8db71890ddd71841b17f7dee8ce3fd0a69f538d85bcdd13c404f0082",
+            "bytes": 1856,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/zeer-clay.webp",
+            "sha256": "b5c5571296b8f51df91a44ed26b3577f767facffdc4bd9daaebee024e6ff6247",
+            "bytes": 6126,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/zeer-courtyard.webp",
+            "sha256": "10a3274f3fe2fbc2c7e1e5f90dccdbab06089d0e88d6c2e7d935572e61b5dace",
+            "bytes": 3940,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "img/zeer-drink.webp",
+            "sha256": "a121fc9f734d8ad27e346f7e048585269769883b093caf1eab820adaba2fa924",
+            "bytes": 4574,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "units/u1.json",
+            "sha256": "277e5c66ff4d319c9ac9203b698cafa55a544ccc529f2b21729fcf8e4216288b",
+            "bytes": 13577,
+            "unit": "u1",
+            "enc": false
+        },
+        {
+            "path": "units/u2.json",
+            "sha256": "e8ec9cf152290f86f79cdeaf6d45f129f1f5b4d4280d689b5ba6d1ab5f9df217",
+            "bytes": 13943,
+            "unit": "u2",
+            "enc": true
+        },
+        {
+            "path": "units/u3.json",
+            "sha256": "7eee35699d7eb128d159dadacb64ce8119636528714b1d16a55888bf5b5ace9f",
+            "bytes": 14482,
+            "unit": "u3",
+            "enc": true
+        },
+        {
+            "path": "units/u4.json",
+            "sha256": "16a7c62e9e278c140fe27f246d4c45dda8e1f270e8e6eba5fd7f8faf3d2d26aa",
+            "bytes": 14379,
+            "unit": "u4",
+            "enc": true
+        },
+        {
+            "path": "units/u5.json",
+            "sha256": "d092066c06619856caf463355b60518d0d7581ab8484cb8b4f8f3fff2d05ba26",
+            "bytes": 15476,
+            "unit": "u5",
+            "enc": true
+        },
+        {
+            "path": "units/u6.json",
+            "sha256": "40b35465a288c160d1e9fefc374fb459e4315aab65b779f9ee24cd0fbcb671bd",
+            "bytes": 15533,
+            "unit": "u6",
+            "enc": true
+        },
+        {
+            "path": "units/u7.json",
+            "sha256": "add8d08ccf60e3b2125496c3c690cfe8026da451ad7ee8819db3bb29b3a6693c",
+            "bytes": 15885,
+            "unit": "u7",
+            "enc": true
+        },
+        {
+            "path": "units/u8.json",
+            "sha256": "a5ee8aff7467cd93f336a2184bad3f4f711461316c7d2d35358830e28d8bfe3e",
+            "bytes": 15902,
+            "unit": "u8",
+            "enc": true
+        }
+    ],
+    "total_bytes": 5738182
+}

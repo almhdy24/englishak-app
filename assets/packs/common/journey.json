@@ -1,0 +1,237 @@
+{
+  "$note": "DRAFT — needs teacher/geography check. Stop names, facts and positions are illustrative and NOT verified. Do not present as verified facts until 'reviewed_by' is filled.",
+  "status": "needs_review",
+  "reviewed_by": null,
+  "map": {
+    "lon0": 21.5,
+    "lat0": 22.4,
+    "sx": 21,
+    "sy": 27,
+    "w": 370,
+    "h": 380
+  },
+  "books": {
+    "smile1": [
+      {
+        "unit": "u1",
+        "name_en": "Khartoum",
+        "name_ar": "الخرطوم",
+        "lon": 32.53,
+        "lat": 15.59,
+        "fact_ar": "الخرطوم عاصمة السودان، وفيها يلتقي النيل الأزرق بالنيل الأبيض.",
+        "motif": "nile"
+      },
+      {
+        "unit": "u2",
+        "name_en": "Omdurman",
+        "name_ar": "أم درمان",
+        "lon": 32.3,
+        "lat": 15.8,
+        "fact_ar": "أم درمان من أكبر مدن السودان، وسوقها من أشهر الأسواق الشعبية.",
+        "motif": "jebena"
+      },
+      {
+        "unit": "u3",
+        "name_en": "Wad Madani",
+        "name_ar": "ود مدني",
+        "lon": 33.52,
+        "lat": 14.4,
+        "fact_ar": "ود مدني عاصمة ولاية الجزيرة، قرب مشروع الجزيرة الزراعي.",
+        "motif": "tree"
+      },
+      {
+        "unit": "u4",
+        "name_en": "Kassala",
+        "name_ar": "كسلا",
+        "lon": 36.4,
+        "lat": 15.45,
+        "fact_ar": "كسلا تشتهر بجبال التاكا وبساتين الفاكهة.",
+        "motif": "mountain"
+      },
+      {
+        "unit": "u5",
+        "name_en": "Port Sudan",
+        "name_ar": "بورتسودان",
+        "lon": 37.22,
+        "lat": 19.62,
+        "fact_ar": "بورتسودان الميناء الرئيسي للسودان على البحر الأحمر.",
+        "motif": "boat"
+      },
+      {
+        "unit": "u6",
+        "name_en": "Atbara",
+        "name_ar": "عطبرة",
+        "lon": 33.98,
+        "lat": 17.7,
+        "fact_ar": "عطبرة مدينة السكة حديد، وعندها يلتقي نهر عطبرة بالنيل.",
+        "motif": "train"
+      },
+      {
+        "unit": "u7",
+        "name_en": "Karima (Jebel Barkal)",
+        "name_ar": "كريمة (جبل البركل)",
+        "lon": 31.85,
+        "lat": 18.55,
+        "fact_ar": "جبل البركل قرب كريمة موقع أثري مسجّل في التراث العالمي.",
+        "motif": "mountain"
+      },
+      {
+        "unit": "u8",
+        "name_en": "Dongola",
+        "name_ar": "دنقلا",
+        "lon": 30.48,
+        "lat": 19.17,
+        "fact_ar": "دنقلا مدينة نوبية على النيل في الولاية الشمالية، تشتهر بالنخيل.",
+        "motif": "palm"
+      }
+    ],
+    "smile2": [
+      {
+        "unit": "u1",
+        "name_en": "El Obeid",
+        "name_ar": "الأبيض",
+        "lon": 30.22,
+        "lat": 13.18,
+        "fact_ar": "الأبيض عاصمة شمال كردفان، ومن أكبر أسواق الصمغ العربي.",
+        "motif": "tree"
+      },
+      {
+        "unit": "u2",
+        "name_en": "Kosti",
+        "name_ar": "كوستي",
+        "lon": 32.66,
+        "lat": 13.16,
+        "fact_ar": "كوستي مدينة على النيل الأبيض، فيها ميناء نهري.",
+        "motif": "boat"
+      },
+      {
+        "unit": "u3",
+        "name_en": "Dinder National Park",
+        "name_ar": "حظيرة الدندر",
+        "lon": 35.0,
+        "lat": 12.4,
+        "fact_ar": "حظيرة الدندر من أكبر المحميات الطبيعية في السودان.",
+        "motif": "camel"
+      },
+      {
+        "unit": "u4",
+        "name_en": "Ed Damazin",
+        "name_ar": "الدمازين",
+        "lon": 34.36,
+        "lat": 11.79,
+        "fact_ar": "الدمازين قرب خزان الروصيرص على النيل الأزرق.",
+        "motif": "nile"
+      },
+      {
+        "unit": "u5",
+        "name_en": "Gedaref",
+        "name_ar": "القضارف",
+        "lon": 35.38,
+        "lat": 14.03,
+        "fact_ar": "القضارف من أكبر مناطق زراعة الذرة والسمسم.",
+        "motif": "tree"
+      },
+      {
+        "unit": "u6",
+        "name_en": "Sennar",
+        "name_ar": "سنار",
+        "lon": 33.62,
+        "lat": 13.55,
+        "fact_ar": "سنار فيها خزان سنار، وكانت عاصمة السلطنة الزرقاء.",
+        "motif": "book"
+      },
+      {
+        "unit": "u7",
+        "name_en": "Suakin",
+        "name_ar": "سواكن",
+        "lon": 37.33,
+        "lat": 19.1,
+        "fact_ar": "سواكن ميناء تاريخي قديم مبانيه من حجر المرجان.",
+        "motif": "fish"
+      },
+      {
+        "unit": "u8",
+        "name_en": "Tuti Island",
+        "name_ar": "جزيرة توتي",
+        "lon": 32.52,
+        "lat": 15.62,
+        "fact_ar": "جزيرة توتي عند ملتقى النيلين في الخرطوم.",
+        "motif": "nile"
+      }
+    ],
+    "smile3": [
+      {
+        "unit": "u1",
+        "name_en": "Meroe Pyramids",
+        "name_ar": "أهرامات مروي",
+        "lon": 33.75,
+        "lat": 16.94,
+        "fact_ar": "أهرامات مروي (البجراوية) قرب شندي من أشهر آثار السودان.",
+        "motif": "pyramid"
+      },
+      {
+        "unit": "u2",
+        "name_en": "Nyala",
+        "name_ar": "نيالا",
+        "lon": 24.88,
+        "lat": 12.05,
+        "fact_ar": "نيالا عاصمة جنوب دارفور.",
+        "motif": "camel"
+      },
+      {
+        "unit": "u3",
+        "name_en": "Jebel Marra",
+        "name_ar": "جبل مرة",
+        "lon": 24.27,
+        "lat": 12.95,
+        "fact_ar": "جبل مرة في دارفور، من أعلى قمم السودان، ومناخه معتدل.",
+        "motif": "mountain"
+      },
+      {
+        "unit": "u4",
+        "name_en": "El Fasher",
+        "name_ar": "الفاشر",
+        "lon": 25.35,
+        "lat": 13.63,
+        "fact_ar": "الفاشر عاصمة شمال دارفور، وكانت عاصمة سلطنة دارفور.",
+        "motif": "book"
+      },
+      {
+        "unit": "u5",
+        "name_en": "Kadugli",
+        "name_ar": "كادقلي",
+        "lon": 29.72,
+        "lat": 11.01,
+        "fact_ar": "كادقلي عاصمة جنوب كردفان بين جبال النوبة.",
+        "motif": "mountain"
+      },
+      {
+        "unit": "u6",
+        "name_en": "Merowe Dam",
+        "name_ar": "سد مروي",
+        "lon": 32.05,
+        "lat": 18.67,
+        "fact_ar": "سد مروي من أكبر السدود على نهر النيل.",
+        "motif": "nile"
+      },
+      {
+        "unit": "u7",
+        "name_en": "Wadi Halfa",
+        "name_ar": "وادي حلفا",
+        "lon": 31.35,
+        "lat": 21.8,
+        "fact_ar": "وادي حلفا في أقصى شمال السودان على بحيرة النوبة.",
+        "motif": "boat"
+      },
+      {
+        "unit": "u8",
+        "name_en": "Al-Mogran",
+        "name_ar": "المقرن",
+        "lon": 32.5,
+        "lat": 15.61,
+        "fact_ar": "المقرن في الخرطوم حيث يلتقي النيلان: نهاية رحلتك وبداية رحلة جديدة.",
+        "motif": "star"
+      }
+    ]
+  }
+}
