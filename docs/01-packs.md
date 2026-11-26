@@ -26,4 +26,4 @@ Flutter engine + plugins add roughly 8–12 MB per ABI split; the owner chooses 
 
 ## Downloadable packs (books 2 and 3)
 
-Upload `build/app-packs/smile2-<version>.zip`, `smile3-<version>.zip` and a top-level `app-packs/index.json` (written by the exporter? no — see docs/04-updates.md) to `public/app-packs/` on the web host. The app downloads with HTTP Range (resumable), checks each file's sha256 against the signed manifest, and swaps atomically.
+Upload the whole `build/app-packs/` output except `.cache/` and the unpacked folders (i.e. `index.json`, `index.sig`, and every `<book>-<version>.zip`) to `public/app-packs/` on the web host. The app downloads with HTTP Range (resumable), checks each file's sha256 against the signed manifest, and swaps atomically.

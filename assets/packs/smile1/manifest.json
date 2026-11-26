@@ -2,7 +2,7 @@
     "format": 1,
     "book": "smile1",
     "version": "9c7b1e58d124",
-    "generated_at": "2026-11-25T23:56:44+00:00",
+    "generated_at": "2026-11-26T00:03:50+00:00",
     "cipher": "aes-256-ctr;key=hmac-sha256(ck,\"eak-pack:\"+book);iv=sha256(version|path)[0:16]",
     "encrypted_units": [
         "u2",
