@@ -24,20 +24,25 @@ class AppDb {
     // 2: ['ALTER TABLE ...'],  ← add new versions here; never edit an old one.
   };
 
-  static Future<AppDb> open(String path) async {
-    final db = await openDatabase(path, version: version, onCreate: (d, v) async {
-      for (var i = 1; i <= v; i++) {
-        for (final sql in _migrations[i]!) {
-          await d.execute(sql);
-        }
-      }
-    }, onUpgrade: (d, from, to) async {
-      for (var i = from + 1; i <= to; i++) {
-        for (final sql in _migrations[i] ?? const <String>[]) {
-          await d.execute(sql);
-        }
-      }
-    });
+  /// [factory] lets tests use sqflite_common_ffi; the app uses the default factory.
+  static Future<AppDb> open(String path, {DatabaseFactory? factory}) async {
+    final db = await (factory ?? databaseFactory).openDatabase(path,
+        options: OpenDatabaseOptions(
+            version: version,
+            onCreate: (d, v) async {
+              for (var i = 1; i <= v; i++) {
+                for (final sql in _migrations[i]!) {
+                  await d.execute(sql);
+                }
+              }
+            },
+            onUpgrade: (d, from, to) async {
+              for (var i = from + 1; i <= to; i++) {
+                for (final sql in _migrations[i] ?? const <String>[]) {
+                  await d.execute(sql);
+                }
+              }
+            }));
     return AppDb(db);
   }
 

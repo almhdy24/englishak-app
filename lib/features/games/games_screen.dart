@@ -146,8 +146,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             'spelling' => p.words.length >= 3,
             _ => p.words.length >= 4
           };
-          if (!need)
+          if (!need) {
             return const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('ما في كلمات كافية لهذه اللعبة في وحدتك الحالية. جرّب لعبة ثانية.')));
+          }
           return Column(children: [
             Semantics(
               liveRegion: true,
