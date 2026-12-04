@@ -1,0 +1,90 @@
+name: android
+
+# Builds happen here, never on the developer's phone.
+# Tag v1.2.3 → direct APKs (per ABI), all-books APK, play AAB as artifacts.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}          # e.g. https://example.com (Settings → Variables); empty = downloads hidden
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate missing platform files (never overwrites tracked files)
+        run: |
+          flutter create --platforms=android --org com.elmahdi --project-name englishak .
+          # flutter create adds a template widget test that does not match this app
+          git ls-files --error-unmatch test/widget_test.dart 2>/dev/null || rm -f test/widget_test.dart
+          git status --porcelain
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Core engine tests (pure Dart)
+        working-directory: packages/englishak_core
+        run: |
+          dart pub get
+          dart analyze
+          dart test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test
+
+      - name: Signing key (from secrets; skipped when not configured)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No signing secrets: release builds are signed with the debug key (not for distribution)."
+          fi
+
+      - name: Build
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          DEFINES="--dart-define=SITE_URL=$SITE_URL --dart-define=APP_BUILD=${{ github.run_number }}"
+          flutter build apk --release --flavor direct --split-per-abi $DEFINES
+          flutter build apk --release --flavor all --split-per-abi $DEFINES
+          flutter build appbundle --release --flavor play $DEFINES
+          ls -la build/app/outputs/flutter-apk build/app/outputs/bundle/playRelease
+
+      - name: Check merged manifest (no AD_ID, no unexpected permissions)
+        run: |
+          M=$(find build/app/intermediates -path '*playRelease*' -name AndroidManifest.xml | head -1)
+          echo "$M"; grep -o 'uses-permission[^>]*' "$M" | sort -u
+          ! grep -q 'AD_ID' "$M"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: englishak-${{ github.ref_name }}
+          path: |
+            build/app/outputs/flutter-apk/*-release.apk
+            build/app/outputs/bundle/playRelease/*.aab
+          if-no-files-found: error

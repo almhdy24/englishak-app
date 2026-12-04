@@ -71,15 +71,16 @@ ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme(
     brightness: b,
     primary: dark ? DarkTokens.primary : LightTokens.primary,
-    onPrimary: dark ? DarkTokens.onPrimary : LightTokens.onPrimary,
+    // dark mode: white on the lighter dark-mode primary is 3.57:1 → use the dark background colour (5.17:1)
+    onPrimary: dark ? DarkTokens.bg : LightTokens.onPrimary,
     primaryContainer: dark ? DarkTokens.primaryC : LightTokens.primaryC,
     onPrimaryContainer: dark ? DarkTokens.onPrimaryC : LightTokens.onPrimaryC,
     secondary: dark ? DarkTokens.success : LightTokens.success,
-    onSecondary: Colors.white,
+    onSecondary: dark ? DarkTokens.bg : Colors.white, // dark: 6.57:1 (white was 2.81:1)
     tertiary: dark ? DarkTokens.reward : LightTokens.reward,
-    onTertiary: Colors.white,
-    error: dark ? DarkTokens.error : LightTokens.error,
-    onError: Colors.white,
+    onTertiary: dark ? DarkTokens.bg : LightTokens.text, // white on gold would be < 3:1
+    error: dark ? DarkTokens.onErrorC : LightTokens.error, // dark: error text 9.54:1 on surface (was 4.11:1)
+    onError: dark ? DarkTokens.bg : Colors.white,
     surface: dark ? DarkTokens.surface : LightTokens.surface,
     onSurface: dark ? DarkTokens.text : LightTokens.text,
     onSurfaceVariant: dark ? DarkTokens.text2 : LightTokens.text2,

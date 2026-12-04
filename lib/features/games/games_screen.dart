@@ -54,9 +54,9 @@ class GamesScreen extends ConsumerWidget {
                       CommonImage('icons/${g.value.$4}.webp', size: 64),
                       Text(g.value.$1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
                       Text(g.value.$2, textDirection: TextDirection.ltr, style: en(context, size: 13).copyWith(color: context.c.text2)),
-                      Text(g.value.$3, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: context.c.text2)),
+                      Text(g.value.$3, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: context.c.text2)),
                       if (snap.data?[g.key] != null)
-                        Text('لعبت ${arNum(snap.data![g.key]!.plays)} مرة', style: TextStyle(fontSize: 13, color: context.c.success)),
+                        Text('لعبت ${arNum(snap.data![g.key]!.plays)} مرة', style: TextStyle(fontSize: 15, color: context.c.success)),
                     ]),
                   ),
                 ),
@@ -380,7 +380,7 @@ class _MemoryState extends State<_Memory> {
                 context,
                 up.contains(i) || done.contains(i)
                     ? (cards[i].$2 ? _face(cards[i].$1, size: 64) : Text(cards[i].$1.en, style: en(context, size: 18)))
-                    : const Text('?', style: TextStyle(fontSize: 28, color: Colors.white)),
+                    : Text('?', style: TextStyle(fontSize: 28, color: Theme.of(context).colorScheme.onPrimary)),
                 () => _flip(i),
                 color: done.contains(i) ? context.c.successC : (up.contains(i) ? null : Theme.of(context).colorScheme.primary),
               ),

@@ -600,7 +600,7 @@ class _RecorderButtonState extends State<RecorderButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (_denied) return Text('ما قدرنا نستخدم المايكروفون. تقدر تكمّل بدونه.', style: TextStyle(color: context.c.text2, fontSize: 14));
+    if (_denied) return Text('ما قدرنا نستخدم المايكروفون. تقدر تكمّل بدونه.', style: TextStyle(color: context.c.text2, fontSize: 15));
     return Consumer(builder: (context, ref, _) {
       return Column(children: [
         Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
@@ -612,7 +612,7 @@ class _RecorderButtonState extends State<RecorderButton> {
             OutlinedButton.icon(
                 onPressed: () => ref.read(servicesProvider).audio.playFile(_path!), icon: const Icon(Icons.hearing_rounded), label: const Text('استمع لنفسك')),
         ]),
-        Text('التسجيل يبقى في جهازك فقط', style: TextStyle(color: context.c.text2, fontSize: 13)),
+        Text('التسجيل يبقى في جهازك فقط', style: TextStyle(color: context.c.text2, fontSize: 15)),
       ]);
     });
   }

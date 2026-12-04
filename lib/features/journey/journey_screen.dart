@@ -134,7 +134,7 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
                 }),
               ),
             ),
-            Text('خريطة توضيحية مبسّطة، ليست خريطة رسمية.', style: TextStyle(color: context.c.text2, fontSize: 14)),
+            Text('خريطة توضيحية مبسّطة، ليست خريطة رسمية.', style: TextStyle(color: context.c.text2, fontSize: 15)),
             const SizedBox(height: 12),
             for (var i = 0; i < stops.length; i++) _stopCard(context, b, i, stops[i], stamps['$b-${stops[i]['unit']}'], verified),
           ]);
@@ -228,7 +228,7 @@ class _MapPainter extends CustomPainter {
             ..color = primary
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2);
-      final tp = TextPainter(text: TextSpan(text: '${i + 1}', style: TextStyle(fontSize: 11, color: c.text2)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '${i + 1}', style: TextStyle(fontSize: 15, color: c.text2)), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, o + Offset(-tp.width / 2, 12));
     }
   }

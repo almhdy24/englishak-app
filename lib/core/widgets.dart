@@ -100,7 +100,7 @@ class DraftFlag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         decoration: BoxDecoration(color: context.c.rewardC, borderRadius: BorderRadius.circular(99), border: Border.all(color: context.c.reward)),
-        child: Text(text, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.onRewardC)),
+        child: Text(text, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.c.onRewardC)),
       );
 }
 

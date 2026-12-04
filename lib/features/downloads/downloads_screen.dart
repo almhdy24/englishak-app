@@ -75,7 +75,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
             if (index![b] != null) _row(context, index![b]!),
         if (error != null) Container(margin: const EdgeInsets.only(top: 12), padding: const EdgeInsets.all(12), color: context.c.errorC, child: Text(error!)),
         const SizedBox(height: 16),
-        Text('الكتب المحمّلة تعمل بدون إنترنت. التحديث لا يمس تقدمك أبداً.', style: TextStyle(color: context.c.text2, fontSize: 14)),
+        Text('الكتب المحمّلة تعمل بدون إنترنت. التحديث لا يمس تقدمك أبداً.', style: TextStyle(color: context.c.text2, fontSize: 15)),
       ]),
     );
   }

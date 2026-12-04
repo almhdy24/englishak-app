@@ -13,12 +13,12 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 | 2 | Flutter app: core services, sqflite store (no UPSERT), tokens generator, fonts | done |
 | 2 | Screens: home, lesson runner (all modes), items, challenge, exam, games ×6, journey, tips, recorder, summary, settings, activation, downloads | done |
 | 2 | Flutter tests: packs_test (6 pass locally), store_test (2 pass locally with Termux SQLite) | done |
-| 3 | Android project files: flavors play/direct/all, signing from env, manifest permissions | todo |
-| 3 | Web: license endpoint for students + admin action | todo |
-| 3 | docs/03-licensing.md, docs/play-policy-notes.md | todo |
-| 4 | Downloads/updates (code in lib/core/downloads.dart) + docs/04-updates.md; optional sync design (not wired) | todo |
-| 5 | A11y/quality pass, web privacy.php update for the app | todo |
-| 6 | CI workflow, release checklist, icon/splash | todo |
+| 3 | Android project files: flavors play/direct/all, signing from env/key.properties, manifest (no AD_ID, no backup), icon + splash | done |
+| 3 | Web: app-key.php (students), key appended to approve/extend WhatsApp, Khartoum-time fix, bin/test-app-license.php (8 pass), privacy.php app section | done |
+| 3 | docs/03-licensing.md, docs/play-policy-notes.md | done |
+| 4 | Downloads/updates (lib/core/downloads.dart) + docs/04-updates.md; sync designed in 03-licensing.md, not wired | done |
+| 5 | A11y (≥15 sp, contrast AA light+dark fixed, semantics), image LRU, docs/05-quality.md | done |
+| 6 | .github/workflows/android.yml, docs/release-checklist.md, README | done |
 | 7 | Final double-check + report | todo |
 
 ## Decisions
@@ -30,11 +30,14 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 - Audio Opus 32 kbps mono; all three books = 15.2 MB. Flavors: play, direct (book 1 bundled, 2–3 downloadable), all (3 books bundled).
 - Fonts: the web's "Noto Sans/Kufi Arabic" files are actually Noto Naskh Arabic (Kufi is a duplicate); app uses family "Naskh" + Andika Latin subset.
 - Web fix carried to the app: ar_plural used the last digit; 25 → "٢٥ نجمة" now (web bin/unit-test.php updated).
+- QR scanning dropped (ML Kit telemetry vs no-trackers rule); paste-only activation.
+- Update checks only when the student opens 'الكتب والتحديثات' (no background network).
+- Same applicationId for all flavors (one install per device).
 - SITE_URL via --dart-define (domain unknown = open question); empty → downloads/updates hidden.
 
 ## Files touched
 - Web repo: bin/app-keygen.php, bin/export-app-pack.php, bin/verify-app-pack.php, bin/make-app-test-fixtures.php, src/learning.php (app_* helpers, app_license_issue), src/lang.php, bin/unit-test.php, .gitignore (build/)
-- App: pubspec.yaml, analysis_options.yaml, tool/gen_assets.py, tool/gen_tokens.dart, assets/{keys,packs,packs_extra,fonts}, lib/**, packages/englishak_core/**, test/**, docs/00-plan.md, docs/01-packs.md
+- App: android/**, .github/workflows/android.yml, README.md, docs/03..05, play-policy-notes.md, release-checklist.md, pubspec.yaml, analysis_options.yaml, tool/gen_assets.py, tool/gen_tokens.dart, assets/{keys,packs,packs_extra,fonts}, lib/**, packages/englishak_core/**, test/**, docs/00-plan.md, docs/01-packs.md
 
 ## Next step
-Phase 3: android/ project files with flavors and signing.
+Phase 7: final double-check (re-run every check from scratch) and report.

@@ -41,7 +41,9 @@ class SummaryScreen extends ConsumerWidget {
                       margin: const EdgeInsets.all(2),
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(color: on ? context.c.success : context.c.surface2, borderRadius: BorderRadius.circular(8)),
-                      child: Text(_days[i], textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: on ? Colors.white : context.c.text2)),
+                      child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(_days[i], textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: on ? Theme.of(context).colorScheme.onSecondary : context.c.text2))),
                     );
                   }),
                 ),
@@ -60,7 +62,7 @@ class SummaryScreen extends ConsumerWidget {
               const SizedBox(height: 10),
               const Text('يحتاج مراجعة', style: TextStyle(fontWeight: FontWeight.w700)),
               for (final t in sum.weak) Text('${t.titleAr} (${t.unitAr}) · ${arNum(t.accuracy)}٪'),
-              Text('الأسئلة الصعبة تظهر تلقائياً في «مراجعة اليوم» و«دفتر الأخطاء».', style: TextStyle(color: context.c.text2, fontSize: 14)),
+              Text('الأسئلة الصعبة تظهر تلقائياً في «مراجعة اليوم» و«دفتر الأخطاء».', style: TextStyle(color: context.c.text2, fontSize: 15)),
             ],
             if (sum.strong.isEmpty && sum.weak.isEmpty)
               Text('لا توجد إجابات كافية هذا الأسبوع لتحديد نقاط القوة والضعف.', style: TextStyle(color: context.c.text2)),

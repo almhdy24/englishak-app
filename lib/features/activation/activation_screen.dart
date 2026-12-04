@@ -67,7 +67,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
           textDirection: TextDirection.ltr,
           autocorrect: false,
           enableSuggestions: false,
-          style: const TextStyle(fontFamily: 'Andika', fontSize: 14),
+          style: const TextStyle(fontFamily: 'Andika', fontSize: 15),
           decoration: const InputDecoration(border: OutlineInputBorder(), hintText: 'EAK1....'),
         ),
         const SizedBox(height: 10),
@@ -111,7 +111,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
         ] else
           Text('التفعيل يتم من موقع إنجليزك. إذا عندك مفتاح، الصقه هنا.', style: TextStyle(color: context.c.text2)),
         const SizedBox(height: 16),
-        Text('المفتاح يُتحقق منه داخل الجهاز بدون إنترنت. الوحدة الأولى من كل كتاب مجانية دائماً.', style: TextStyle(color: context.c.text2, fontSize: 14)),
+        Text('المفتاح يُتحقق منه داخل الجهاز بدون إنترنت. الوحدة الأولى من كل كتاب مجانية دائماً.', style: TextStyle(color: context.c.text2, fontSize: 15)),
       ]),
     );
   }

@@ -252,7 +252,7 @@ class _Mini extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
                 child: Column(children: [
                   Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                  Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: context.c.text2)),
+                  Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: context.c.text2)),
                 ]),
               ),
             ),

@@ -428,7 +428,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child:
-                  Text('تلميح: الإجابة الصحيحة بعده لا تُرقّي الكلمة في المراجعة، لكنها تُحسب صحيحة.', style: TextStyle(color: context.c.text2, fontSize: 14))),
+                  Text('تلميح: الإجابة الصحيحة بعده لا تُرقّي الكلمة في المراجعة، لكنها تُحسب صحيحة.', style: TextStyle(color: context.c.text2, fontSize: 15))),
         Row(children: [
           if (!checked && _phase == _Phase.answer && it['t'] != 'match') ...[
             OutlinedButton(onPressed: _skip, child: const Text('تخطي')),

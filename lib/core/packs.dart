@@ -63,6 +63,7 @@ class PackService {
 
   /// (Re)loads every available book. [ck] = content key from a valid license, or null.
   Future<void> load(Uint8List? ck) async {
+    _imgCache.clear();
     sources.clear();
     bookMeta.clear();
     content = ContentIndex();
@@ -92,13 +93,25 @@ class PackService {
     return s.bundled ? _asset('${s.assetDir}/$path') : File(p.join(s.fileDir!, path)).readAsBytes();
   }
 
+  // Small LRU for images: widgets rebuild often; avoid re-reading/decrypting (low-end phones).
+  final _imgCache = <String, Uint8List>{};
+  static const _imgCacheMax = 80;
+
   /// Bytes of a pack file, decrypted when needed. null when missing or locked.
   Future<Uint8List?> readFile(String book, String path, Uint8List? ck) async {
     final s = sources[book];
     final f = s?.files[path];
     if (s == null || f == null) return null;
+    final cacheKey = '$book/${s.manifest.version}/$path/${f.enc && ck != null}';
+    final hit = _imgCache.remove(cacheKey);
+    if (hit != null) return _imgCache[cacheKey] = hit; // move to most-recent
     try {
-      return openPackFile(s.manifest, f, await _read(s, path), ck);
+      final out = openPackFile(s.manifest, f, await _read(s, path), ck);
+      if (out != null && path.startsWith('img/')) {
+        _imgCache[cacheKey] = out;
+        if (_imgCache.length > _imgCacheMax) _imgCache.remove(_imgCache.keys.first);
+      }
+      return out;
     } catch (_) {
       return null;
     }

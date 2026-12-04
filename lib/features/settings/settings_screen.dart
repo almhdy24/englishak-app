@@ -73,13 +73,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             '• تسجيل الصوت اختياري ويبقى في الجهاز ولا يُرفع أبداً.\n'
             '• الاتصال بالإنترنت فقط عند تحميل كتاب أو تحديث تطلبه أنت.'),
         if (onlineFeaturesConfigured)
-          Text('سياسة الخصوصية الكاملة: $siteUrl/privacy.php', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 14)),
+          Text('سياسة الخصوصية الكاملة: $siteUrl/privacy.php', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 15)),
         const SizedBox(height: 12),
         const SupportBlock(),
         const SizedBox(height: 12),
         const CreditBlock(),
         const SizedBox(height: 8),
-        Center(child: Text('الإصدار $appBuild · ${flavor.name}', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 13))),
+        Center(child: Text('الإصدار $appBuild · ${flavor.name}', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 15))),
       ]),
     );
   }
