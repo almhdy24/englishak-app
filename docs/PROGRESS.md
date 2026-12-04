@@ -1,26 +1,40 @@
 # ENGLISHAK app — PROGRESS (resume from the first non-done item)
 
 Shell note (Termux): `find`/`grep` are broken shell functions; use `command find` / `command grep`.
-Memory: ~700 MB free. Never run flutter build/gradle locally. Pure logic lives in `packages/englishak_core` (tested with `dart test`).
+Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs that work here: `dart test` (core),
+`dart analyze lib test`, `flutter test -j 1 <file>`. store_test needs Termux's SQLite: temporarily append
+`hooks: user_defines: sqlite3: {source: system, name: /data/data/com.termux/files/usr/lib/libsqlite3.so}` to pubspec.yaml, run, then `git checkout pubspec.yaml`.
 
 | Phase | Task | Status |
 |---|---|---|
 | 0 | Read web project, docs/00-plan.md | done |
-| 1 | bin/export-app-pack.php (web repo), run, sizes → docs/01-packs.md | todo |
-| 2 | Flutter skeleton, tokens generator, fonts | todo |
-| 2 | englishak_core: scoring, answers, leitner, review, sessions, week, arabic, games logic + tests | todo |
-| 2 | App DB (sqflite) + repositories | todo |
-| 2 | Screens: home, lesson runner, review, notebook, challenge, exam, games, journey, tips, recorder, parent summary, settings/about | todo |
-| 3 | Licensing (RSA verify, clock guard, AES content), web endpoint + admin action, flavors, play-policy notes | todo |
-| 4 | Pack downloads/updates (signed manifest, resumable, atomic), optional sync | todo |
-| 5 | A11y/quality pass, privacy.php update | todo |
+| 1 | bin/export-app-pack.php + verify + keygen (web repo), packs exported, sizes → docs/01-packs.md | done |
+| 2 | englishak_core (pure Dart): engine port + 32 tests incl. PHP cross-fixtures | done |
+| 2 | Flutter app: core services, sqflite store (no UPSERT), tokens generator, fonts | done |
+| 2 | Screens: home, lesson runner (all modes), items, challenge, exam, games ×6, journey, tips, recorder, summary, settings, activation, downloads | done |
+| 2 | Flutter tests: packs_test (6 pass locally), store_test (2 pass locally with Termux SQLite) | done |
+| 3 | Android project files: flavors play/direct/all, signing from env, manifest permissions | todo |
+| 3 | Web: license endpoint for students + admin action | todo |
+| 3 | docs/03-licensing.md, docs/play-policy-notes.md | todo |
+| 4 | Downloads/updates (code in lib/core/downloads.dart) + docs/04-updates.md; optional sync design (not wired) | todo |
+| 5 | A11y/quality pass, web privacy.php update for the app | todo |
 | 6 | CI workflow, release checklist, icon/splash | todo |
+| 7 | Final double-check + report | todo |
 
 ## Decisions
-- sqflite (no codegen), Riverpod? → see Phase 2 decision.
+- Pure Dart core package (`packages/englishak_core`) so logic is tested with `dart test` on the phone.
+- sqflite (no codegen) and Riverpod 2 (no codegen). UPSERT replaced by update-then-insert (Android 8–10 ship SQLite < 3.24).
+- One RSA-2048 key (web `data/keys/`, git-ignored) signs licenses and pack manifests; app embeds only `assets/keys/app.pub.pem`.
+- License: `EAK1.<b64url payload>.<b64url sig>`; payload {v, lid, iat, exp=paid_until, scope:"all-books", dh?, ck}. ck = content key → per-book AES-256-CTR key HMAC(ck,"eak-pack:"+book), IV sha256(version|path)[0:16].
+- Paid unit lesson text (units/uN.json) is encrypted too (the web never sends locked items either).
+- Audio Opus 32 kbps mono; all three books = 15.2 MB. Flavors: play, direct (book 1 bundled, 2–3 downloadable), all (3 books bundled).
+- Fonts: the web's "Noto Sans/Kufi Arabic" files are actually Noto Naskh Arabic (Kufi is a duplicate); app uses family "Naskh" + Andika Latin subset.
+- Web fix carried to the app: ar_plural used the last digit; 25 → "٢٥ نجمة" now (web bin/unit-test.php updated).
+- SITE_URL via --dart-define (domain unknown = open question); empty → downloads/updates hidden.
 
 ## Files touched
-- docs/00-plan.md, docs/PROGRESS.md, .gitignore
+- Web repo: bin/app-keygen.php, bin/export-app-pack.php, bin/verify-app-pack.php, bin/make-app-test-fixtures.php, src/learning.php (app_* helpers, app_license_issue), src/lang.php, bin/unit-test.php, .gitignore (build/)
+- App: pubspec.yaml, analysis_options.yaml, tool/gen_assets.py, tool/gen_tokens.dart, assets/{keys,packs,packs_extra,fonts}, lib/**, packages/englishak_core/**, test/**, docs/00-plan.md, docs/01-packs.md
 
 ## Next step
-Phase 1: bin/export-app-pack.php in the web repo.
+Phase 3: android/ project files with flavors and signing.

@@ -25,7 +25,6 @@ dependencies:
   url_launcher: ^6.3.0          # WhatsApp support link
   http: ^1.2.2                  # optional pack downloads / updates (Range requests)
   archive: ^3.6.1               # unzip downloaded packs
-  mobile_scanner: ^5.2.3        # scan the license QR (optional; paste works too)
 
 dev_dependencies:
   flutter_test:

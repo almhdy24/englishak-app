@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- From the web tokens (app.css): primary, bg, dark bg -->
+    <color name="brand_primary">#1A4A6B</color>
+    <color name="splash_bg">#F7F4EF</color>
+    <color name="splash_bg_dark">#0B1329</color>
+</resources>

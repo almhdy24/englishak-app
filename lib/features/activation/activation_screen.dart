@@ -2,7 +2,6 @@ import 'package:englishak_core/englishak_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config.dart';
@@ -10,7 +9,8 @@ import '../../core/services.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
-/// "عندي مفتاح تفعيل": paste or scan the key issued on the website after an approved transfer.
+/// "عندي مفتاح تفعيل": paste the key issued on the website after an approved transfer.
+/// (QR scanning was left out: the ML Kit scanner ships Google telemetry, against the no-trackers rule.)
 /// The `play` flavor shows NO payment or purchase UI — only a neutral note.
 class ActivationScreen extends ConsumerStatefulWidget {
   const ActivationScreen({super.key});
@@ -36,14 +36,6 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
     });
   }
 
-  Future<void> _scan() async {
-    final code = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) => const _ScanPage()));
-    if (code != null && code.isNotEmpty) {
-      _ctrl.text = code;
-      await _activate(code);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(servicesProvider);
@@ -66,7 +58,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               }),
             ),
           ),
-        const Text('الصق مفتاح التفعيل كما وصلك (يبدأ بـ EAK1) أو امسح رمز QR.'),
+        const Text('الصق مفتاح التفعيل كما وصلك على واتساب أو من موقع إنجليزك (يبدأ بـ EAK1).'),
         const SizedBox(height: 10),
         TextField(
           controller: _ctrl,
@@ -90,8 +82,6 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               label: const Text('لصق'),
             ),
           ),
-          const SizedBox(width: 8),
-          Expanded(child: OutlinedButton.icon(onPressed: _scan, icon: const Icon(Icons.qr_code_scanner_rounded), label: const Text('مسح QR'))),
         ]),
         const SizedBox(height: 10),
         FilledButton(onPressed: _busy ? null : () => _activate(_ctrl.text), child: Text(_busy ? 'جاري التحقق...' : 'تفعيل')),
@@ -125,29 +115,4 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
       ]),
     );
   }
-}
-
-class _ScanPage extends StatefulWidget {
-  const _ScanPage();
-  @override
-  State<_ScanPage> createState() => _ScanPageState();
-}
-
-class _ScanPageState extends State<_ScanPage> {
-  bool _done = false;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('مسح رمز QR')),
-        body: MobileScanner(
-          errorBuilder: (c, e, child) =>
-              const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('ما قدرنا نفتح الكاميرا. الصق المفتاح بدلاً من ذلك.'))),
-          onDetect: (cap) {
-            final v = cap.barcodes.map((b) => b.rawValue).whereType<String>().firstWhere((x) => x.startsWith('EAK1.'), orElse: () => '');
-            if (v.isNotEmpty && !_done) {
-              _done = true;
-              Navigator.of(context).pop(v);
-            }
-          },
-        ),
-      );
 }

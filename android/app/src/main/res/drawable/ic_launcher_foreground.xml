@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground from design/brand/app-icon.svg (solid colours, no gradients). 108dp canvas, content inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.84375" android:scaleY="0.84375">
+        <group android:translateX="24" android:translateY="22" android:scaleX="0.62" android:scaleY="0.62">
+            <path android:fillColor="#F7F4EF" android:pathData="M38,8 L90,8 A30,30 0 0 1 120,38 L120,78 A30,30 0 0 1 90,108 L38,108 A30,30 0 0 1 8,78 L8,38 A30,30 0 0 1 38,8 Z" />
+            <path android:fillColor="#F7F4EF" android:strokeColor="#F7F4EF" android:strokeWidth="6" android:strokeLineJoin="round" android:pathData="M30,98 L22,124 L58,106 Z" />
+            <path android:fillColor="#1A4A6B" android:pathData="M43,34H48V86H43A5,5 0 0 1 38,81V39A5,5 0 0 1 43,34Z" />
+            <path android:fillColor="#1A4A6B" android:pathData="M48,34H63a5,5 0 0 1 0,10H48Z" />
+            <path android:fillColor="#3A7A52" android:pathData="M48,55H75a5,5 0 0 1 0,10H48Z" />
+            <path android:fillColor="#C4974A" android:pathData="M48,76H87a5,5 0 0 1 0,10H48Z" />
+        </group>
+    </group>
+</vector>
