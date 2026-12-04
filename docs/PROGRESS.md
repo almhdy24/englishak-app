@@ -19,7 +19,7 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 | 4 | Downloads/updates (lib/core/downloads.dart) + docs/04-updates.md; sync designed in 03-licensing.md, not wired | done |
 | 5 | A11y (≥15 sp, contrast AA light+dark fixed, semantics), image LRU, docs/05-quality.md | done |
 | 6 | .github/workflows/android.yml, docs/release-checklist.md, README | done |
-| 7 | Final double-check + report | todo |
+| 7 | Final double-check (all checks re-run from scratch 2026-12-04) + report | done |
 
 ## Decisions
 - Pure Dart core package (`packages/englishak_core`) so logic is tested with `dart test` on the phone.
@@ -40,4 +40,4 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 - App: android/**, .github/workflows/android.yml, README.md, docs/03..05, play-policy-notes.md, release-checklist.md, pubspec.yaml, analysis_options.yaml, tool/gen_assets.py, tool/gen_tokens.dart, assets/{keys,packs,packs_extra,fonts}, lib/**, packages/englishak_core/**, test/**, docs/00-plan.md, docs/01-packs.md
 
 ## Next step
-Phase 7: final double-check (re-run every check from scratch) and report.
+Owner decisions (see final report): SITE_URL, Play flavor strategy, bundle-all vs downloads, key backup/server copy, QR, teacher sign-offs. Then tag v1.0.0 to build in CI.

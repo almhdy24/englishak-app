@@ -13,7 +13,7 @@ Arabic-first English practice for Sudanese intermediate students (Smile 1–3). 
 
 ## Light local checks (no builds on the phone)
 ```bash
-(cd packages/englishak_core && dart test && dart analyze)
+(cd packages/englishak_core && dart pub get && dart test && dart analyze)   # pub get first: the app-level pub get can disturb its resolution
 dart analyze lib test
 flutter test -j 1 test/packs_test.dart
 ```

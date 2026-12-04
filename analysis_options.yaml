@@ -3,6 +3,7 @@ analyzer:
   exclude:
     - packages/**
     - build/**
+    - android/**
 linter:
   rules:
     prefer_single_quotes: true

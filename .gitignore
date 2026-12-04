@@ -22,3 +22,7 @@ data/
 *.sqlite
 *.db
 tmp/
+# Flutter-generated
+**/GeneratedPluginRegistrant.*
+android/.gradle/
+android/app/.cxx/
