@@ -26,3 +26,5 @@ tmp/
 **/GeneratedPluginRegistrant.*
 android/.gradle/
 android/app/.cxx/
+# public test key used by cross-language fixtures (not secret)
+!packages/englishak_core/test/fixtures/test_public.pem
