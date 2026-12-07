@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'config.dart';
 import 'services.dart';
 import 'theme.dart';
 
@@ -92,18 +93,6 @@ class Stars extends StatelessWidget {
       );
 }
 
-/// "قيد مراجعة الأساتذة" — shown on journey facts and pronunciation tips until a teacher signs off.
-class DraftFlag extends StatelessWidget {
-  final String text;
-  const DraftFlag({super.key, this.text = 'قيد مراجعة الأساتذة'});
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-        decoration: BoxDecoration(color: context.c.rewardC, borderRadius: BorderRadius.circular(99), border: Border.all(color: context.c.reward)),
-        child: Text(text, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.c.onRewardC)),
-      );
-}
-
 /// Prominent credit block (same text as the web footer).
 class CreditBlock extends ConsumerWidget {
   const CreditBlock({super.key});
@@ -111,10 +100,11 @@ class CreditBlock extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(servicesProvider).strings;
     return Semantics(
-      button: true,
+      button: !isPlay,
       label: '${s.creditLabel} ${s.creditName}',
       child: InkWell(
-        onTap: () => launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication),
+        // play flavor: credit shown as text only (no outbound link)
+        onTap: isPlay ? null : () => launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication),
         borderRadius: BorderRadius.circular(12),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),

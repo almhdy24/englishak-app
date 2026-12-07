@@ -514,6 +514,7 @@ class _TipCardState extends ConsumerState<TipCard> {
     _picked = true;
     final db = ref.read(servicesProvider).db;
     for (final t in ((data['tips'] as List?) ?? const []).cast<Json>()) {
+      if (t['approved'] != true) continue; // only teacher-approved tips are ever shown
       if ((t['kind'] == 'grammar') != widget.grammar) continue;
       final seen = int.tryParse(await db.get('tip:${t['id']}') ?? '0') ?? 0;
       if (seen >= 3) continue;
@@ -536,7 +537,6 @@ class _TipCardState extends ConsumerState<TipCard> {
     if (data != null && !_picked) _pick(data);
     final t = _tip;
     if (t == null) return const SizedBox.shrink();
-    final reviewed = data?['reviewed_by'] != null;
     return Card(
       color: context.c.rewardC,
       margin: const EdgeInsets.only(top: 12),
@@ -548,8 +548,6 @@ class _TipCardState extends ConsumerState<TipCard> {
           Text(t['tip_ar'].toString()),
           for (final p in ((t['pairs'] as List?) ?? const []).cast<List>())
             Text('${p[0]}  ·  ${p[1]}', textDirection: TextDirection.ltr, style: en(context, size: 16)),
-          const SizedBox(height: 6),
-          if (!reviewed) const DraftFlag(),
         ],
       ),
     );

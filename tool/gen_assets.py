@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Regenerates the `assets:` list in pubspec.yaml from assets/ (Flutter does not recurse into folders).
-assets/packs/*        → every flavor
-assets/packs_extra/*  → only the `all` flavor (all books bundled)
+assets/packs/*  → every flavor (all three books are bundled: the app must work fully offline)
 Run after copying new packs:  python3 tool/gen_assets.py"""
 import os, re
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +12,6 @@ def dirs(base):
     return out
 lines = ['  assets:', '    - assets/keys/']
 lines += [f'    - {d}' for d in dirs('assets/packs')]
-lines += [f'    - path: {d}\n      flavors: [all]' for d in dirs('assets/packs_extra')]
 p = os.path.join(root, 'pubspec.yaml')
 s = open(p, encoding='utf-8').read()
 s = re.sub(r'  assets:\n(?:    .*\n|      .*\n)+', '\n'.join(lines) + '\n', s, count=1)

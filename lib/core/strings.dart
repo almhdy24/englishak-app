@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 
+import 'config.dart';
+
 /// Microcopy, claims and public config exported from the web (src/microcopy.php, src/claims.php).
 class Strings {
   final Map<String, dynamic> mc, claims, config;
@@ -18,6 +20,9 @@ class Strings {
     final l = (mc['MC_ANSWER_OK'] as List?)?.cast<String>() ?? const ['صح!'];
     return l[r.nextInt(l.length)];
   }
+
+  /// Locked-unit text. The play flavor must not hint at purchasing: key entry only.
+  String get lockedUnit => isPlay ? 'أدخل مفتاح التفعيل لفتح هذه الوحدة.' : s('MC_LOCKED_UNIT');
 
   int get freeUnits => (config['free_units'] as num?)?.toInt() ?? 1;
   int get priceSdg => (config['price_sdg'] as num?)?.toInt() ?? 15000;

@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:pointycastle/export.dart' show RSAPublicKey;
 
-import 'config.dart';
 
 /// Where a pack lives: bundled Flutter asset folder, or a verified download in app documents.
 class PackSource {
@@ -67,16 +66,19 @@ class PackService {
     sources.clear();
     bookMeta.clear();
     content = ContentIndex();
+    // common pack (journey, tips, strings, stamps): a verified download (e.g. newly approved tips) wins
+    final common = await _openDownloaded('common') ?? await _openAsset('common', 'assets/packs/common');
+    if (common != null) sources['common'] = common;
     for (final book in ContentIndex.bookIds) {
-      // a newer downloaded version wins over the bundled one
+      // a newer verified download (content update) wins over the bundled pack
       final dl = await _openDownloaded(book);
-      final asset = dl == null
-          ? (book == 'smile1' ? await _openAsset(book, 'assets/packs/smile1') : (allBooksBundled ? await _openAsset(book, 'assets/packs_extra/$book') : null))
-          : null;
+      final asset = dl == null ? await _openAsset(book, 'assets/packs/$book') : null;
       final src = dl ?? asset;
       if (src == null) continue;
       sources[book] = src;
       final meta = jsonDecode(utf8.decode(await _read(src, 'book.json'))) as Map<String, dynamic>;
+      meta['audio_map'] = Map<String, dynamic>.of((meta['audio_map'] as Map?)?.cast<String, dynamic>() ?? {});
+      meta['images'] = Map<String, dynamic>.of((meta['images'] as Map?)?.cast<String, dynamic>() ?? {});
       bookMeta[book] = meta;
       content.addBook(meta);
       for (final u in (meta['units'] as List).cast<Map<String, dynamic>>()) {
@@ -84,6 +86,11 @@ class PackService {
         if (bytes == null) continue; // locked: no license
         final j = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
         content.addUnitItems(book, u['id'] as String, (j['lessons'] as Map).cast<String, dynamic>());
+        // paid units carry their own audio/image maps inside the encrypted file (not in the plain book.json)
+        for (final k in const ['audio_map', 'images']) {
+          final extra = (j[k] as Map?)?.cast<String, dynamic>();
+          if (extra != null && extra.isNotEmpty) (meta[k] as Map<String, dynamic>).addAll(extra);
+        }
       }
     }
   }
@@ -135,6 +142,8 @@ class PackService {
   }
 
   Future<Uint8List?> readCommon(String path) async {
+    final c = sources['common'];
+    if (c != null) return readFile('common', path, null);
     try {
       return await _asset('assets/packs/common/$path');
     } catch (_) {

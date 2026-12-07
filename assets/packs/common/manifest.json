@@ -1,8 +1,8 @@
 {
     "format": 1,
     "book": "common",
-    "version": "080a2a0a0e10",
-    "generated_at": "2026-11-26T00:03:49+00:00",
+    "version": "7dc02cb930d4",
+    "generated_at": "2026-12-04T10:20:17+00:00",
     "cipher": null,
     "encrypted_units": [],
     "files": [
@@ -85,8 +85,8 @@
         },
         {
             "path": "journey.json",
-            "sha256": "bd886e82c38cacaa32c8535ade06408410606e3a8a291cb5e21c1a3cb0eb77e9",
-            "bytes": 7411,
+            "sha256": "82719ece7fdf0d2ad92258828dbdcd52e86ec741da5bc3678b140fc8a4433f49",
+            "bytes": 8219,
             "unit": null,
             "enc": false
         },
@@ -197,8 +197,8 @@
         },
         {
             "path": "tips.json",
-            "sha256": "d1f1a535679bedd44c773ffafc9b0f2ca46ea94cebfd1a934438e1e164ef0db6",
-            "bytes": 6113,
+            "sha256": "49ceac587af8d2c70fe67ab0c0f8589358253243b459ae7fd6c21df9198fd81e",
+            "bytes": 6523,
             "unit": null,
             "enc": false
         },
@@ -210,5 +210,5 @@
             "enc": false
         }
     ],
-    "total_bytes": 67175
+    "total_bytes": 68393
 }

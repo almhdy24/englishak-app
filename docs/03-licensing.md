@@ -17,13 +17,13 @@ payload = {"v":1, "lid":"u<user id>-<random>", "iat":<unix>, "exp":<unix = paid_
 
 | Step | Code |
 |---|---|
-| One-time key pair + content key | `php bin/app-keygen.php` → `data/keys/` (git-ignored, outside the web root, chmod 600). Paths can be overridden in `config.local.php` (`app_private_key_file`, `app_content_key_file`). |
+| One-time key pair + content key | `php bin/app-keygen.php` (done 2026-11-26; do NOT regenerate). On the server the keys live in the account home **above the web root**, configured via `app_private_key_file` / `app_content_key_file` in `config.local.php`; the code refuses keys inside `public/` or `DOCUMENT_ROOT`. Steps and encrypted-backup procedure: web repo `docs/app-keys-custody.md`. |
 | Issue | `app_license_issue()` in `src/learning.php` |
 | Admin approves a transfer or extends | the ready WhatsApp message now ends with the key (`app_key_message()`) |
 | Student self-service | `app-key.php` (logged in, active subscription, CSRF, max 10 per day) |
 | Tests | `php bin/test-app-license.php` (8 checks) and the Dart cross-fixtures (`packages/englishak_core/test/license_crypto_test.dart`) |
 
-The private key must also be copied to the production server (outside `public/`) and backed up offline. Losing it means no new keys can be issued for the current app build.
+The private key never leaves the server (plus two encrypted offline backups you make yourself); the app only has the public key. Release zips are checked with `php bin/release-guard.php <zip>`.
 
 ## Verification in the app
 
@@ -42,7 +42,7 @@ The private key must also be copied to the production server (outside `public/`)
 
 ## Content protection (honest scope)
 
-Paid units (lesson text in `units/uN.json`, audio, images) are stored encrypted inside the APK/AAB and in downloaded packs, and decrypted in memory on the fly. This **deters casual extraction only**: any valid key holder has the content key, and a determined person can pull it out of a running app. Rotating keys (`--force` keygen) means new packs, a new app build and new keys for everyone.
+Paid units (lesson text in `units/uN.json` together with their audio/image maps, audio, images) are stored encrypted inside the APK/AAB and in downloaded packs, and decrypted in memory on the fly. This **deters casual extraction only**: any valid key holder has the content key, and a determined person can pull it out of a running app. Rotating keys (`--force` keygen) means new packs, a new app build and new keys for everyone.
 
 ## Removed: QR scanning
 

@@ -4,8 +4,9 @@ Arabic-first English practice for Sudanese intermediate students (Smile 1–3). 
 
 - Flutter app: `lib/` (Riverpod, sqflite, just_audio, record).
 - Learning engine (pure Dart, ported 1:1 from the web PHP/JS, tested): `packages/englishak_core/`.
-- Content packs exported from the web repo (`../englishak`, `php bin/export-app-pack.php`): `assets/packs/` (book 1 + common, every flavor), `assets/packs_extra/` (books 2–3, `all` flavor only).
-- Flavors: `play` (Google Play, no payment UI), `direct` (website APK, books 2–3 downloadable), `all` (website APK, all books bundled).
+- Content packs exported from the web repo (`../englishak`, `php bin/export-app-pack.php`): `assets/packs/` — all three books + common, bundled in every flavor (fully offline).
+- Flavors: `play` (Google Play: key entry only — no purchase flow, prices, website or WhatsApp mention), `direct` (website APK: also shows how to get a key + WhatsApp support).
+- Unreviewed journey facts and tips are hidden until `"approved": true` (web repo `docs/teacher-approval.md`).
 - Licensing: offline RSA-signed keys, see `docs/03-licensing.md`.
 
 ## Docs

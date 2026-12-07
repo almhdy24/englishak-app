@@ -1,5 +1,5 @@
 {
-  "$note": "DRAFT pronunciation and contrastive tips for Arabic speakers. Shown with the flag 'قيد مراجعة الأساتذة' until reviewed_by is set.",
+  "$note": "DRAFT pronunciation and contrastive tips for Arabic speakers. Shown with the flag 'قيد مراجعة الأساتذة' until reviewed_by is set. Each entry has \"approved\": false until a teacher signs it off; unapproved entries are never shown (web + app). Set \"approved\": true per entry to enable it.",
   "status": "draft",
   "reviewed_by": null,
   "tips": [
@@ -26,7 +26,8 @@
         "paper",
         "people",
         "pencil"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "v-f",
@@ -51,7 +52,8 @@
         "visit",
         "seven",
         "village"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "th-voiceless",
@@ -76,7 +78,8 @@
         "thank",
         "birthday",
         "healthy"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "th-voiced",
@@ -101,7 +104,8 @@
         "mother",
         "brother",
         "weather"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "short-vowels",
@@ -127,7 +131,8 @@
         "beat",
         "full",
         "fool"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "silent-letters",
@@ -152,7 +157,8 @@
         "knife",
         "listen",
         "island"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "consonant-clusters",
@@ -177,7 +183,8 @@
         "study",
         "spring",
         "train"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "word-stress",
@@ -202,7 +209,8 @@
         "important",
         "beautiful",
         "yesterday"
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "be-verb",
@@ -223,7 +231,8 @@
       "say": [
         "I am ready.",
         "It is hot."
-      ]
+      ],
+      "approved": false
     },
     {
       "id": "third-s",
@@ -244,7 +253,8 @@
       "say": [
         "She reads.",
         "It works."
-      ]
+      ],
+      "approved": false
     }
   ]
 }

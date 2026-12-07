@@ -1,7 +1,7 @@
 name: android
 
 # Builds happen here, never on the developer's phone.
-# Tag v1.2.3 → direct APKs (per ABI), all-books APK, play AAB as artifacts.
+# Tag v1.2.3 → direct APKs (per ABI) and the play AAB as artifacts. Both bundle all three books.
 on:
   push:
     tags: ['v*']
@@ -15,7 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      SITE_URL: ${{ vars.SITE_URL }}          # e.g. https://example.com (Settings → Variables); empty = downloads hidden
+      # Content-update server, no trailing slash. Repository variable SITE_URL overrides the default.
+      SITE_URL: ${{ vars.SITE_URL || 'https://englishak.almhdy24.com' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -69,9 +70,10 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          SITE_URL="${SITE_URL%/}"   # strip a trailing slash if one slipped in
+          case "$SITE_URL" in https://*) ;; *) echo "::error::SITE_URL must start with https://"; exit 1;; esac
           DEFINES="--dart-define=SITE_URL=$SITE_URL --dart-define=APP_BUILD=${{ github.run_number }}"
           flutter build apk --release --flavor direct --split-per-abi $DEFINES
-          flutter build apk --release --flavor all --split-per-abi $DEFINES
           flutter build appbundle --release --flavor play $DEFINES
           ls -la build/app/outputs/flutter-apk build/app/outputs/bundle/playRelease
 

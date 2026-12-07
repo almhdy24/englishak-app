@@ -2,6 +2,7 @@ import 'package:englishak_core/englishak_core.dart';
 import 'package:flutter/services.dart';
 import 'package:pointycastle/export.dart' show RSAPublicKey;
 
+import 'config.dart';
 import 'db.dart';
 
 /// Offline license (RSA-verified) + clock guard, persisted in the kv table.
@@ -52,7 +53,9 @@ class LicenseService {
   Future<String?> activate(String raw) async {
     final l = parseLicense(raw, publicKey);
     if (l == null) return 'المفتاح غير صحيح. انسخه كاملاً كما وصلك وجرّب مرة ثانية.';
-    if (licenseStatus(l, guard, deviceNow()) == LicenseStatus.expired) return 'هذا المفتاح منتهي. جدّد الاشتراك من الموقع ثم أدخل المفتاح الجديد.';
+    if (licenseStatus(l, guard, deviceNow()) == LicenseStatus.expired) {
+      return isPlay ? 'هذا المفتاح منتهي. أدخل مفتاحاً جديداً.' : 'هذا المفتاح منتهي. جدّد الاشتراك من الموقع ثم أدخل المفتاح الجديد.';
+    }
     if (_license != null && _license!.expiresAt > l.expiresAt) return 'عندك مفتاح أحدث من هذا ومفعّل حتى تاريخ أبعد.';
     await db.set('license', l.raw);
     _license = l;

@@ -15,15 +15,12 @@ Exporter: `php bin/export-app-pack.php` (web repo). Verifier: `php bin/verify-ap
 - Export time on this phone: 4 m 48 s (cached afterwards in `build/app-packs/.cache`).
 - `verify-app-pack.php`: signatures OK; every sha256 OK; all 1,232 encrypted files decrypt to valid Ogg/WebP/JSON; every item id identical to the web (smile1 518, smile2 520, smile3 520); every referenced audio and image present.
 
-## What is bundled
+## What is bundled (owner decision 2026-12-07)
 
-| Flavor | Bundled | APK content estimate (packs only) |
-|---|---|---|
-| `play`, `direct` | common + smile1 | ≈ 5.5 MB |
-| `all` | common + smile1 + smile2 + smile3 | ≈ 15.2 MB |
+All three books are bundled in both flavors (`play`, `direct`): ≈15.2 MB of content, fully offline. The former `all` flavor was removed.
 
-Flutter engine + plugins add roughly 8–12 MB per ABI split; the owner chooses between download packs and `all` (open question in the final report).
+Encryption check done before deciding (2026-12-07): units 2–8 (`units/uN.json`) are AES-256-CTR and do not parse as JSON; every paid audio/image file is encrypted. A leak was found and fixed: the plain `book.json` listed 433 audio-map keys of paid units (word and example-sentence slugs). Paid units now carry their audio/image maps inside their encrypted file; `book.json` keeps only unit 1, covers and lesson titles (titles are public on the website too). Guarded by `bin/verify-app-pack.php` (old packs: 525 problems, new: 0) and `test/packs_test.dart`.
 
-## Downloadable packs (books 2 and 3)
+## Content updates
 
-Upload the whole `build/app-packs/` output except `.cache/` and the unpacked folders (i.e. `index.json`, `index.sig`, and every `<book>-<version>.zip`) to `public/app-packs/` on the web host. The app downloads with HTTP Range (resumable), checks each file's sha256 against the signed manifest, and swaps atomically.
+`index.json`, `index.sig` and the zips go to `https://englishak.almhdy24.com/app-packs/` (not uploaded yet). The app only fetches when the student opens "تحديثات المحتوى"; a verified newer pack (including `common`, e.g. newly approved journey facts/tips) replaces the bundled one without an app release.

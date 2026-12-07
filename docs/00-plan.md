@@ -52,7 +52,7 @@ common/              journey.json, tips.json, stamps/*.webp, icons/*.webp (bundl
 ```
 - Units 2–8 files are AES-256-CTR encrypted (`enc: true`); key derived from the license (Phase 3). Unit 1 is never encrypted.
 - Book 1 + common are bundled as Flutter assets; books 2 and 3 are downloadable zips (`<book>-<version>.zip`) with resumable HTTP Range download, sha256 check per file, atomic swap.
-- `all` flavor variant: all three books bundled (see sizes below).
+- Update 2026-12-07: all three books are bundled in both flavors (owner decision); the `all` flavor was removed.
 
 ## 4. Licensing flow
 

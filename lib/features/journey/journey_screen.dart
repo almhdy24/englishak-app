@@ -82,6 +82,11 @@ class JourneyScreen extends ConsumerStatefulWidget {
 class _JourneyScreenState extends ConsumerState<JourneyScreen> {
   String? book;
 
+  String _unitTitle(String b, String unitId) {
+    final units = (ref.read(servicesProvider).packs.bookMeta[b]?['units'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
+    return units.firstWhere((u) => u['id'] == unitId, orElse: () => const {'title_ar': ''})['title_ar'].toString();
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.watch(refreshProvider);
@@ -96,7 +101,12 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
           final stamps = snap.data![1] as Map<String, StampRow>;
           final b = book ?? widget.book ?? (snap.data![2] as String?) ?? 'smile1';
           final stops = ((j['books'] as Map)[b] as List? ?? const []).cast<Map<String, dynamic>>();
-          final verified = j['reviewed_by'] != null;
+          // Only teacher-approved stops show a place name, fact or map position (content/journey.json "approved").
+          bool ok(int i) => stops[i]['approved'] == true;
+          final shown = [
+            for (var i = 0; i < stops.length; i++)
+              if (ok(i)) i
+          ];
           // display nudge for stops that overlap (Khartoum / Omdurman), like the web page
           final pos = <Offset>[];
           for (final st in stops) {
@@ -119,31 +129,36 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
                     onSelected: (_) => setState(() => book = id)),
             ]),
             const SizedBox(height: 8),
-            Semantics(
-              label: 'خريطة توضيحية للسودان عليها محطات الرحلة',
-              child: AspectRatio(
-                aspectRatio: 390 / 400,
-                child: LayoutBuilder(builder: (context, c) {
-                  final k = c.maxWidth / 390;
-                  return Stack(children: [
-                    Positioned.fill(child: CustomPaint(painter: _MapPainter(pos, k, nextIdx, context.c, Theme.of(context).colorScheme.primary))),
-                    for (var i = 0; i < stops.length; i++)
-                      if (stamps.containsKey('$b-${stops[i]['unit']}'))
-                        Positioned(left: pos[i].dx * k - 16, top: pos[i].dy * k - 16, child: CommonImage('stamps/stamp-${stops[i]['motif']}.webp', size: 32)),
-                  ]);
-                }),
+            if (shown.isNotEmpty) ...[
+              Semantics(
+                label: 'خريطة توضيحية للسودان عليها محطات الرحلة',
+                child: AspectRatio(
+                  aspectRatio: 390 / 400,
+                  child: LayoutBuilder(builder: (context, c) {
+                    final k = c.maxWidth / 390;
+                    return Stack(children: [
+                      Positioned.fill(
+                          child: CustomPaint(
+                              painter: _MapPainter([for (final i in shown) pos[i]], [for (final i in shown) i + 1], k, shown.indexOf(nextIdx), context.c,
+                                  Theme.of(context).colorScheme.primary))),
+                      for (final i in shown)
+                        if (stamps.containsKey('$b-${stops[i]['unit']}'))
+                          Positioned(left: pos[i].dx * k - 16, top: pos[i].dy * k - 16, child: CommonImage('stamps/stamp-${stops[i]['motif']}.webp', size: 32)),
+                    ]);
+                  }),
+                ),
               ),
-            ),
-            Text('خريطة توضيحية مبسّطة، ليست خريطة رسمية.', style: TextStyle(color: context.c.text2, fontSize: 15)),
+              Text('خريطة توضيحية مبسّطة، ليست خريطة رسمية.', style: TextStyle(color: context.c.text2, fontSize: 15)),
+            ],
             const SizedBox(height: 12),
-            for (var i = 0; i < stops.length; i++) _stopCard(context, b, i, stops[i], stamps['$b-${stops[i]['unit']}'], verified),
+            for (var i = 0; i < stops.length; i++) _stopCard(context, b, i, stops[i], stamps['$b-${stops[i]['unit']}'], ok(i)),
           ]);
         },
       ),
     );
   }
 
-  Widget _stopCard(BuildContext context, String b, int i, Map<String, dynamic> st, StampRow? stamp, bool verified) => Card(
+  Widget _stopCard(BuildContext context, String b, int i, Map<String, dynamic> st, StampRow? stamp, bool approved) => Card(
         color: stamp != null ? context.c.rewardC : null,
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -154,9 +169,12 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${st['name_ar']}  ·  ${st['name_en']}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
-                Text(st['fact_ar'].toString()),
-                if (!verified) const Padding(padding: EdgeInsets.only(top: 4), child: DraftFlag(text: 'معلومة قيد مراجعة الأساتذة')),
+                if (approved) ...[
+                  Text('${st['name_ar']}  ·  ${st['name_en']}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+                  Text(st['fact_ar'].toString()),
+                ] else
+                  Text('المحطة ${arNum(i + 1)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+                Text('الوحدة ${arNum(i + 1)}: ${_unitTitle(b, st['unit'] as String)}', style: TextStyle(color: context.c.text2)),
                 if (stamp != null)
                   Text('✓ كسبت الختم (${arNum(stamp.best)}٪)', style: TextStyle(color: context.c.success, fontWeight: FontWeight.w700))
                 else
@@ -172,12 +190,13 @@ class _JourneyScreenState extends ConsumerState<JourneyScreen> {
 }
 
 class _MapPainter extends CustomPainter {
-  final List<Offset> stops;
+  final List<Offset> stops; // approved stops only
+  final List<int> labels; // their stop numbers
   final double k;
   final int next;
   final AppColors c;
   final Color primary;
-  _MapPainter(this.stops, this.k, this.next, this.c, this.primary);
+  _MapPainter(this.stops, this.labels, this.k, this.next, this.c, this.primary);
 
   Path _poly(List<List<num>> pts, {bool close = false}) {
     final p = Path();
@@ -228,7 +247,7 @@ class _MapPainter extends CustomPainter {
             ..color = primary
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2);
-      final tp = TextPainter(text: TextSpan(text: '${i + 1}', style: TextStyle(fontSize: 15, color: c.text2)), textDirection: TextDirection.ltr)..layout();
+      final tp = TextPainter(text: TextSpan(text: '${labels[i]}', style: TextStyle(fontSize: 15, color: c.text2)), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, o + Offset(-tp.width / 2, 12));
     }
   }

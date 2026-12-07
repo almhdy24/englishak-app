@@ -367,7 +367,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       case _Phase.loading:
         return const Center(child: CircularProgressIndicator());
       case _Phase.locked:
-        return _Message(widget.mode == 'challenge' ? 'التحدي يفتح بعد اجتياز كل دروس الوحدة (٦٠٪ فأكثر).' : s.strings.s('MC_LOCKED_UNIT'));
+        return _Message(widget.mode == 'challenge' ? 'التحدي يفتح بعد اجتياز كل دروس الوحدة (٦٠٪ فأكثر).' : s.strings.lockedUnit);
       case _Phase.empty:
         return _Message(
             widget.mode == 'mistakes'

@@ -45,14 +45,13 @@ android {
         }
     }
 
-    // play   : Google Play AAB — no payment/purchase UI (lib/core/config.dart reads appFlavor)
-    // direct : website APK — pay instructions + WhatsApp support; book 1 bundled, books 2–3 downloadable
-    // all    : website APK with all three books bundled (pubspec assets with `flavors: [all]`)
+    // Both flavors bundle all three books (fully offline). lib/core/config.dart reads appFlavor.
+    // play   : Google Play AAB — consumption-only: key entry only; no purchase flow, prices, website or WhatsApp mention
+    // direct : website APK — also shows how to get a key + WhatsApp support
     flavorDimensions += "dist"
     productFlavors {
         create("play") { dimension = "dist" }
         create("direct") { dimension = "dist" }
-        create("all") { dimension = "dist" }
     }
 
     buildTypes {

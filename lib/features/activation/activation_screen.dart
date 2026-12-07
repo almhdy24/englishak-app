@@ -51,14 +51,14 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               padding: const EdgeInsets.all(14),
               child: Text(switch (st) {
                 LicenseStatus.valid => 'التفعيل ساري حتى ${arDate(lic.expires)}.',
-                LicenseStatus.expired => 'انتهى التفعيل في ${arDate(lic.expires)}. أدخل مفتاحاً جديداً بعد التجديد.',
+                LicenseStatus.expired => 'انتهى التفعيل في ${arDate(lic.expires)}. أدخل مفتاحاً جديداً.',
                 LicenseStatus.clockTampered =>
                   'تاريخ الجهاز رجع للخلف، فأوقفنا الوحدات المدفوعة مؤقتاً. صحّح التاريخ أو اتصل بالإنترنت مرة واحدة. تقدمك محفوظ.',
                 _ => '',
               }),
             ),
           ),
-        const Text('الصق مفتاح التفعيل كما وصلك على واتساب أو من موقع إنجليزك (يبدأ بـ EAK1).'),
+        Text(isPlay ? 'الصق مفتاح التفعيل (يبدأ بـ EAK1).' : 'الصق مفتاح التفعيل كما وصلك على واتساب أو من موقع إنجليزك (يبدأ بـ EAK1).'),
         const SizedBox(height: 10),
         TextField(
           controller: _ctrl,
@@ -108,9 +108,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
           Text(s.strings.s('MC_WAIT_TIME'), style: TextStyle(color: context.c.text2)),
           const SizedBox(height: 8),
           const SupportBlock(),
-        ] else
-          Text('التفعيل يتم من موقع إنجليزك. إذا عندك مفتاح، الصقه هنا.', style: TextStyle(color: context.c.text2)),
-        const SizedBox(height: 16),
+        ],
         Text('المفتاح يُتحقق منه داخل الجهاز بدون إنترنت. الوحدة الأولى من كل كتاب مجانية دائماً.', style: TextStyle(color: context.c.text2, fontSize: 15)),
       ]),
     );

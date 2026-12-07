@@ -55,9 +55,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           }),
           onTap: () => _go(const ActivationScreen()),
         ),
-        if (!allBooksBundled)
+        if (onlineFeaturesConfigured)
           ListTile(
-              minTileHeight: 56, leading: const Icon(Icons.download_rounded), title: const Text('الكتب والتحديثات'), onTap: () => _go(const DownloadsScreen())),
+              minTileHeight: 56,
+              leading: const Icon(Icons.system_update_rounded),
+              title: const Text('تحديثات المحتوى'),
+              onTap: () => _go(const DownloadsScreen())),
         ListTile(
             minTileHeight: 56,
             leading: const Icon(Icons.family_restroom_rounded),
@@ -72,10 +75,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             '• لا إعلانات، ولا أدوات تتبع، ولا معرّف إعلاني، ولا لوحة شرف عامة، ولا محادثة.\n'
             '• تسجيل الصوت اختياري ويبقى في الجهاز ولا يُرفع أبداً.\n'
             '• الاتصال بالإنترنت فقط عند تحميل كتاب أو تحديث تطلبه أنت.'),
-        if (onlineFeaturesConfigured)
+        if (onlineFeaturesConfigured && !isPlay) // play flavor: no website mention in-app; the policy URL is in the store listing
           Text('سياسة الخصوصية الكاملة: $siteUrl/privacy.php', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 15)),
         const SizedBox(height: 12),
-        const SupportBlock(),
+        if (!isPlay) const SupportBlock(),
         const SizedBox(height: 12),
         const CreditBlock(),
         const SizedBox(height: 8),

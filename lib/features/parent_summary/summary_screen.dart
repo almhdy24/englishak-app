@@ -43,7 +43,9 @@ class SummaryScreen extends ConsumerWidget {
                       decoration: BoxDecoration(color: on ? context.c.success : context.c.surface2, borderRadius: BorderRadius.circular(8)),
                       child: FittedBox(
                           fit: BoxFit.scaleDown,
-                          child: Text(_days[i], textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: on ? Theme.of(context).colorScheme.onSecondary : context.c.text2))),
+                          child: Text(_days[i],
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 15, color: on ? Theme.of(context).colorScheme.onSecondary : context.c.text2))),
                     );
                   }),
                 ),

@@ -313,7 +313,7 @@ class _UnitTile extends ConsumerWidget {
           if (!unlocked)
             ListTile(
               leading: const Icon(Icons.lock_rounded),
-              title: Text(s.strings.s('MC_LOCKED_UNIT')),
+              title: Text(s.strings.lockedUnit),
               onTap: () => open(context, const ActivationScreen(), ref),
             )
           else ...[

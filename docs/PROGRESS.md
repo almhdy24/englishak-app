@@ -39,5 +39,16 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 - Web repo: bin/app-keygen.php, bin/export-app-pack.php, bin/verify-app-pack.php, bin/make-app-test-fixtures.php, src/learning.php (app_* helpers, app_license_issue), src/lang.php, bin/unit-test.php, .gitignore (build/)
 - App: android/**, .github/workflows/android.yml, README.md, docs/03..05, play-policy-notes.md, release-checklist.md, pubspec.yaml, analysis_options.yaml, tool/gen_assets.py, tool/gen_tokens.dart, assets/{keys,packs,packs_extra,fonts}, lib/**, packages/englishak_core/**, test/**, docs/00-plan.md, docs/01-packs.md
 
+## Owner decisions applied (2026-12-07)
+| Task | Status |
+|---|---|
+| SITE_URL https://englishak.almhdy24.com as default in config.dart + workflow (repo variable can override; build fails if not https) | done |
+| Play = consumption-only: key entry only, no price/website/WhatsApp/support/privacy URL/credit link in `play` | done |
+| Bundle all three books in both flavors; `all` flavor removed; encryption verified; book.json audio-map leak fixed (web exporter + verifier + app merge + test) | done |
+| Key custody: keys refused inside web root, config entries, data/keys/.htaccess, release-guard.php, docs/app-keys-custody.md (web) | done |
+| Approval flags: journey stops + tips hidden until "approved": true (web journey.php/tips + app); DraftFlag removed; common pack updatable | done |
+| QR: stays paste-only | done |
+| Live site check: HTTPS ok; /privacy.php 404 (site not deployed); directory listing on and a production zip publicly downloadable in the current web root → owner to delete + `Options -Indexes` | reported |
+
 ## Next step
 Owner decisions (see final report): SITE_URL, Play flavor strategy, bundle-all vs downloads, key backup/server copy, QR, teacher sign-offs. Then tag v1.0.0 to build in CI.

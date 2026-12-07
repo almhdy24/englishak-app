@@ -2,21 +2,24 @@
 
 This is a checklist, not legal advice and not a prediction of what Google will decide. Policies change; read the current versions in Play Console and the Policy Center before each submission.
 
-## 1. Payments policy (most important)
+## 1. Payments: consumption-only (owner decision 2026-12-07)
 
-- The `play` flavor contains **no** payment or purchase UI, no prices, no link to the payment page, and no "buy" wording. It only has "عندي مفتاح تفعيل" and a neutral note that activation is done on the website.
-- Check: the current Payments policy on whether an app may unlock **digital content** (lessons) with a key bought outside Google Play billing, and whether the neutral note counts as "steering". Rules differ by country and change over time. If it isn't allowed, options are: Play Billing for the `play` flavor, a free `play` flavor with unit 1 of each book only, or distributing the `direct` APK from the website only.
-- Check the rules on "consumption-only" / "reader" style apps and whether they apply to an education app.
-- The `direct` and `all` APKs (website) show the bank-transfer instructions and WhatsApp support; they are not uploaded to Play.
+Same model as Waraqatak: one Play build (`play` flavor), sales live on the website only.
+- In the `play` build: **key entry only**. No purchase flow, no prices, no "subscribe/buy" wording, and no mention of where to get a key — no website, no WhatsApp, no support block, no privacy URL, no outbound credit link (the credit is plain text). Locked units say only "أدخل مفتاح التفعيل لفتح هذه الوحدة."
+- Code guards: `isPlay` in `lib/core/config.dart`; `showPaymentUi` is false for `play`; `Strings.lockedUnit`; Settings hide `SupportBlock` and the privacy URL; the expired-key message has no website mention.
+- Still verify against the current Payments policy text before each submission: whether unlocking digital content with a key sold elsewhere is acceptable for your country and app category. Do not mention the website in the store listing either if the policy requires it.
+- The `direct` APK (website only) keeps the pay instructions and WhatsApp support.
 
-## 2. Families / children
+## 2. Families policy — pre-release review (kids' app)
 
-- Audience is 12–15 years old. In Play Console "Target audience and content" the age groups will likely include 13–15 (and 9–12 if Grade 7 students can be 12). Selecting under-13 ages brings in the **Families policy** and the **Designed for Families** requirements. Check:
-  - Ads: none (no SDK). ✔
-  - Data collection from children: none sent off the device. ✔ Confirm no plugin collects identifiers.
-  - Permissions: `RECORD_AUDIO` (optional, used only for local playback). Families rules on sensitive permissions should be read; be ready to explain the purpose.
-  - APIs/SDKs: only Flutter, sqflite, just_audio (ExoPlayer), record, share_plus, url_launcher, path_provider, http, archive, pointycastle/crypto. No analytics, no ads, no ML Kit.
-  - Teacher Approved / "Kids" tag: optional programmes with their own reviews.
+Check each item in Play Console before submitting (target audience will include ages under 13 if Grade 7 students are 12):
+- **Ads:** none. No ad SDK in `pubspec.lock`; AD_ID permission removed (CI fails if it appears in the merged manifest).
+- **Data collection:** none leaves the device. No analytics, crash reporting or tracking SDK. Optional content updates download public files only and send no user data.
+- **Google login disclosure:** the app has **no Google sign-in** and no account at all. (The website uses Google sign-in; that is outside the app and covered by the website privacy policy.) Answer "no account / no login" in the questionnaires; if sign-in is ever added, the Families rules on authentication and the data-safety form must be updated first.
+- **Permissions:** only `INTERNET` (updates) and `RECORD_AUDIO` (optional, asked at first tap; recording kept locally and deleted). Be ready to justify the microphone use in the Families declaration.
+- **SDKs:** Flutter, sqflite, just_audio, record, share_plus, url_launcher, path_provider, http, archive, pointycastle, crypto. Re-check each against Google's "Families self-certified SDKs" expectations; none is an ads/analytics SDK.
+- **Content:** no chat, no user-generated content, no public leaderboards, no external links in the `play` build except the share sheet (user-initiated) and WhatsApp share of the parent summary (user-initiated).
+- **Privacy policy:** required URL in the listing → `https://englishak.almhdy24.com/privacy.php` (or `/public/privacy.php` depending on the final web root). It currently returns 404 at the root because the site is not deployed yet — it must be live before submission.
 
 ## 3. Data safety form (draft answers to verify)
 
