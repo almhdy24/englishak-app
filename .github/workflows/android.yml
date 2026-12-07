@@ -62,7 +62,8 @@ jobs:
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
           else
-            echo "::warning::No signing secrets: release builds are signed with the debug key (not for distribution)."
+            echo "::error::Signing secrets missing: refusing to build release artifacts with the debug key."
+            exit 1
           fi
 
       - name: Build
@@ -83,6 +84,24 @@ jobs:
           M=$(find build/app/intermediates -path '*playRelease*' -name AndroidManifest.xml | head -1)
           echo "$M"; grep -o 'uses-permission[^>]*' "$M" | sort -u
           ! grep -q 'AD_ID' "$M"
+
+      - name: Verify release signatures (must be the upload key)
+        env:
+          EXPECTED: ${{ vars.UPLOAD_CERT_SHA256 }}
+        run: |
+          set -e
+          want=$(echo "$EXPECTED" | tr -d ':' | tr 'A-F' 'a-f')
+          test -n "$want"
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          for f in build/app/outputs/flutter-apk/*-release.apk; do
+            got=$("$APKSIGNER" verify --print-certs "$f" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+            echo "$f $got"; [ "$got" = "$want" ]
+          done
+          for f in build/app/outputs/bundle/playRelease/*.aab; do
+            jarsigner -verify "$f" | grep -q "jar verified"
+            got=$(keytool -printcert -jarfile "$f" | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
+            echo "$f $got"; [ "$got" = "$want" ]
+          done
 
       - uses: actions/upload-artifact@v4
         with:
