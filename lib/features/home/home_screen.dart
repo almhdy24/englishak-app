@@ -84,6 +84,8 @@ class HomeScreen extends ConsumerWidget {
               _Notice(
                   'يبدو أن تاريخ الجهاز رجع للخلف. صحّح التاريخ والوقت من إعدادات الجهاز، أو اتصل بالإنترنت مرة واحدة ليتأكد التطبيق من الوقت. تقدمك محفوظ.',
                   color: context.c.rewardC),
+            if (s.license.promoActive && !s.license.ownActive)
+              _Notice('بمناسبة الإطلاق: إنجليزك مجاني بالكامل حتى ${arDate(s.license.promoUntil!)}. كل الوحدات مفتوحة.', color: context.c.successC),
             // اليوم: ثلاث بطاقات كبيرة فقط
             _TodayCard(
               icon: 'icons/ic-review.webp',

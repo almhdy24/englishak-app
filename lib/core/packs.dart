@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:pointycastle/export.dart' show RSAPublicKey;
 
-
 /// Where a pack lives: bundled Flutter asset folder, or a verified download in app documents.
 class PackSource {
   final String book;

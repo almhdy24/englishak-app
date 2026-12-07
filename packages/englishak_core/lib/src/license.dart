@@ -44,6 +44,9 @@ class License {
   const License(this.raw, this.id, this.issuedAt, this.expiresAt, this.scope, this.deviceHint, this.contentKey);
 
   DateTime get expires => DateTime.fromMillisecondsSinceEpoch(expiresAt * 1000, isUtc: true);
+
+  /// Launch-period key published by the website (lid "promo-…"); applied automatically, never pasted.
+  bool get isPromo => id.startsWith('promo-');
 }
 
 /// Returns null when the key is malformed or the signature does not verify.

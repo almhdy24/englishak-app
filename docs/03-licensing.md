@@ -56,3 +56,12 @@ Not wired in v1: the app is fully usable without any account. The intended proto
 - Merge: last-write-wins per item by `last_seen` / `last_at`; best scores take the max.
 - Server: a new authenticated endpoint storing the same tables keyed by user id (the web already has them).
 This needs an OAuth client for Android and a privacy-policy update before it can ship.
+
+## Launch month (free for everyone)
+
+The website can make everything free for a period (`docs/launch-promo.md` in the web repo). The app receives a signed **promo key** (`lid` starts with `promo-`, expiry = end of the period) from `<SITE_URL>/api/app-promo.php`:
+- checked on start/resume at most every 12 hours, only when online; the request carries no user data; its `Date` header also feeds the clock guard;
+- verified with the same public key; stored separately from the student's own key (`promo_license`), never accepted in the paste box;
+- access = own key valid OR promo valid; the content key comes from the own key first;
+- the promo ends at its expiry even offline, immediately when the website reports the offer off, and is disabled by the clock guard like any key;
+- tests: `packages/englishak_core/test/license_crypto_test.dart` (PHP-signed promo fixture), `test/promo_test.dart`.

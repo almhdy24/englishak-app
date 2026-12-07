@@ -14,7 +14,7 @@ Same model as Waraqatak: one Play build (`play` flavor), sales live on the websi
 
 Check each item in Play Console before submitting (target audience will include ages under 13 if Grade 7 students are 12):
 - **Ads:** none. No ad SDK in `pubspec.lock`; AD_ID permission removed (CI fails if it appears in the merged manifest).
-- **Data collection:** none leaves the device. No analytics, crash reporting or tracking SDK. Optional content updates download public files only and send no user data.
+- **Data collection:** none leaves the device. (Network: launch-offer check ≤ every 12 h and user-started updates; standard HTTP only, no identifiers.) No analytics, crash reporting or tracking SDK. Optional content updates download public files only and send no user data.
 - **Google login disclosure:** the app has **no Google sign-in** and no account at all. (The website uses Google sign-in; that is outside the app and covered by the website privacy policy.) Answer "no account / no login" in the questionnaires; if sign-in is ever added, the Families rules on authentication and the data-safety form must be updated first.
 - **Permissions:** only `INTERNET` (updates) and `RECORD_AUDIO` (optional, asked at first tap; recording kept locally and deleted). Be ready to justify the microphone use in the Families declaration.
 - **SDKs:** Flutter, sqflite, just_audio, record, share_plus, url_launcher, path_provider, http, archive, pointycastle, crypto. Re-check each against Google's "Families self-certified SDKs" expectations; none is an ads/analytics SDK.
@@ -25,7 +25,7 @@ Check each item in Play Console before submitting (target audience will include 
 
 | Question | Draft answer | Why |
 |---|---|---|
-| Does the app collect or share user data? | No | Progress stays on the device. Optional downloads send only standard HTTP requests for public files. |
+| Does the app collect or share user data? | No | Progress stays on the device. The app makes two kinds of requests to the website, neither carrying user data: the launch-offer check (at most every 12 h, online only) and user-started content updates. |
 | Is data encrypted in transit? | Yes (downloads over HTTPS, if SITE_URL is https) | |
 | Can users request deletion? | Not applicable (nothing stored by us from the app); uninstalling deletes local data | Web accounts are covered by the website policy |
 | Audio | Not collected | Recording stays local and is deleted; never uploaded |

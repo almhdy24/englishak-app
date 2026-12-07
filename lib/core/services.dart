@@ -1,18 +1,24 @@
 import 'dart:math';
 
+import 'dart:convert';
+import 'dart:io' show HttpDate;
+
 import 'package:englishak_core/englishak_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
+import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import 'audio.dart';
+import 'config.dart';
 import 'db.dart';
 import 'license_service.dart';
 import 'packs.dart';
 import 'strings.dart';
 
-/// Everything the UI needs, created once at startup (all local, no network).
+/// Everything the UI needs, created once at startup. All local; the only network use is the
+/// optional promo check and user-started content updates.
 class AppServices {
   final AppDb db;
   final SqliteStore store;
@@ -51,6 +57,33 @@ class AppServices {
   Future<void> reloadContent() async {
     await packs.load(license.contentKey);
     _buildEngine();
+  }
+
+  /// Launch-period check: at most every 12 hours, only when online, no user data sent.
+  /// Returns true when access changed (screens should refresh).
+  Future<bool> checkPromo({bool force = false}) async {
+    if (!onlineFeaturesConfigured) return false;
+    final now = DateTime.now().toUtc().millisecondsSinceEpoch ~/ 1000;
+    final last = int.tryParse(await db.get('promo_checked_at') ?? '') ?? 0;
+    if (!force && now - last < 12 * 3600 && now >= last) return false;
+    try {
+      final r = await http.get(Uri.parse('$siteUrl/api/app-promo.php')).timeout(const Duration(seconds: 8));
+      if (r.statusCode != 200) return false;
+      final date = r.headers['date'];
+      if (date != null) {
+        try {
+          await license.trustServerTime(HttpDate.parse(date));
+        } catch (_) {}
+      }
+      final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+      if (j['ok'] != true) return false;
+      await db.set('promo_checked_at', '$now');
+      final changed = await license.applyPromo(j['active'] == true ? j['key'] as String? : null);
+      if (changed) await reloadContent();
+      return changed;
+    } catch (_) {
+      return false; // offline or server down: keep the current state (a stored promo still ends at its expiry)
+    }
   }
 
   Future<String> learnerName() async => (await db.get('learner_name')) ?? '';

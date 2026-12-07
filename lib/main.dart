@@ -23,6 +23,12 @@ class _EnglishakAppState extends ConsumerState<EnglishakApp> with WidgetsBinding
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _promo();
+  }
+
+  /// Launch-period check in the background; never blocks the (offline) app.
+  Future<void> _promo() async {
+    if (await ref.read(servicesProvider).checkPromo()) bumpRefresh(ref);
   }
 
   @override
@@ -35,7 +41,10 @@ class _EnglishakAppState extends ConsumerState<EnglishakApp> with WidgetsBinding
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       // clock guard: a backwards jump while the app was in the background is detected here
-      ref.read(servicesProvider).license.observeClock().then((_) => bumpRefresh(ref));
+      ref.read(servicesProvider).license.observeClock().then((_) {
+        bumpRefresh(ref);
+        _promo();
+      });
     }
   }
 

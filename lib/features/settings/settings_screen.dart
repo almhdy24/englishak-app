@@ -51,7 +51,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             LicenseStatus.valid => 'ساري حتى ${arDate(lic!.expires)}',
             LicenseStatus.expired => 'منتهي',
             LicenseStatus.clockTampered => 'متوقف مؤقتاً: تاريخ الجهاز غير صحيح',
-            _ => 'الوحدة الأولى مجانية · أدخل مفتاحاً لفتح الباقي',
+            _ =>
+              s.license.promoActive ? 'مجاني بالكامل حتى ${arDate(s.license.promoUntil!)} (فترة الإطلاق)' : 'الوحدة الأولى مجانية · أدخل مفتاحاً لفتح الباقي',
           }),
           onTap: () => _go(const ActivationScreen()),
         ),

@@ -50,5 +50,11 @@ Memory: ~700 MB–1 GB free. Never run flutter build/gradle locally. Light runs 
 | QR: stays paste-only | done |
 | Live site check: HTTPS ok; /privacy.php 404 (site not deployed); directory listing on and a production zip publicly downloadable in the current web root → owner to delete + `Options -Indexes` | reported |
 
+## Launch month (2026-12-07)
+| Task | Status |
+|---|---|
+| Web: settings table, promo_set/promo_active, has_access during promo, admin card on/off, auto end, banner, app-promo.php (signed promo key), privacy note, bin/test-promo.php (13 pass), docs/launch-promo.md | done |
+| App: promo key stored separately, access = own OR promo, 12 h online check on start/resume, home + settings notice, test/promo_test.dart (4 pass), core fixture test | done |
+
 ## Next step
 Owner decisions (see final report): SITE_URL, Play flavor strategy, bundle-all vs downloads, key backup/server copy, QR, teacher sign-offs. Then tag v1.0.0 to build in CI.

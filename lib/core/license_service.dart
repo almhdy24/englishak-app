@@ -9,7 +9,8 @@ import 'db.dart';
 class LicenseService {
   final AppDb db;
   final RSAPublicKey publicKey;
-  License? _license;
+  License? _license; // the student's own key (pasted)
+  License? _promo; // launch-period key published by the website (applied automatically)
   ClockGuard guard = ClockGuard();
 
   LicenseService(this.db, this.publicKey);
@@ -23,6 +24,9 @@ class LicenseService {
     if (g != null) guard = ClockGuard.fromJson(g);
     final raw = await db.get('license');
     _license = raw == null ? null : parseLicense(raw, publicKey);
+    final promo = await db.get('promo_license');
+    _promo = promo == null ? null : parseLicense(promo, publicKey);
+    if (_promo != null && !_promo!.isPromo) _promo = null;
     await observeClock();
   }
 
@@ -39,11 +43,36 @@ class LicenseService {
   }
 
   License? get license => _license;
-  LicenseStatus get status => licenseStatus(_license, guard, deviceNow());
-  bool get active => status == LicenseStatus.valid;
 
-  /// Content key only while the license is valid (paid units stay encrypted otherwise).
-  Uint8List? get contentKey => active ? _license!.contentKey : null;
+  /// Status of the student's own key (what Settings/Activation describe).
+  LicenseStatus get status => licenseStatus(_license, guard, deviceNow());
+  bool get ownActive => status == LicenseStatus.valid;
+
+  /// Launch period: free full access while the website's signed promo key is valid
+  /// (ends by itself at its expiry even offline; removed early when the website stops the offer).
+  bool get promoActive => licenseStatus(_promo, guard, deviceNow()) == LicenseStatus.valid;
+  DateTime? get promoUntil => promoActive ? _promo!.expires : null;
+
+  /// Paid units open: own key or the launch period.
+  bool get active => ownActive || promoActive;
+
+  /// Content key only while access is valid (paid units stay encrypted otherwise).
+  Uint8List? get contentKey => ownActive ? _license!.contentKey : (promoActive ? _promo!.contentKey : null);
+
+  /// Applies the website's promo state: a signed promo key, or null when the offer is off.
+  /// Returns true when access changed.
+  Future<bool> applyPromo(String? raw) async {
+    final before = active;
+    final l = raw == null ? null : parseLicense(raw, publicKey);
+    if (l != null && l.isPromo) {
+      await db.set('promo_license', l.raw);
+      _promo = l;
+    } else {
+      await db.remove('promo_license');
+      _promo = null;
+    }
+    return before != active;
+  }
 
   /// Time used by the learning engine (never earlier than anything seen before).
   int now() => guard.effectiveNow(deviceNow());
@@ -53,6 +82,7 @@ class LicenseService {
   Future<String?> activate(String raw) async {
     final l = parseLicense(raw, publicKey);
     if (l == null) return 'المفتاح غير صحيح. انسخه كاملاً كما وصلك وجرّب مرة ثانية.';
+    if (l.isPromo) return 'هذا مفتاح الفترة المجانية، ويُفعّل تلقائياً عند الاتصال بالإنترنت.';
     if (licenseStatus(l, guard, deviceNow()) == LicenseStatus.expired) {
       return isPlay ? 'هذا المفتاح منتهي. أدخل مفتاحاً جديداً.' : 'هذا المفتاح منتهي. جدّد الاشتراك من الموقع ثم أدخل المفتاح الجديد.';
     }

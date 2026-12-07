@@ -39,6 +39,14 @@ void main() {
       expect(parseLicense('garbage', pub), isNull);
       expect(parseLicense('', pub), isNull);
     });
+    test('launch promo key (PHP app_sign_license) verifies and is recognised', () {
+      final l = parseLicense(fx['license_promo'] as String, pub)!;
+      expect(l.isPromo, isTrue);
+      expect(l.expiresAt - now, closeTo(30 * 86400, 120));
+      expect(licenseStatus(l, ClockGuard(), now), LicenseStatus.valid);
+      expect(licenseStatus(l, ClockGuard(), now + 31 * 86400), LicenseStatus.expired, reason: 'ends by itself offline');
+      expect(parseLicense(fx['license_valid'] as String, pub)!.isPromo, isFalse);
+    });
     test('expired license', () {
       final l = parseLicense(fx['license_expired'] as String, pub)!;
       expect(licenseStatus(l, ClockGuard(), now), LicenseStatus.expired);
