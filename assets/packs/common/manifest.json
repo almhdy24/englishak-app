@@ -1,8 +1,8 @@
 {
     "format": 1,
     "book": "common",
-    "version": "7dc02cb930d4",
-    "generated_at": "2026-12-04T10:20:17+00:00",
+    "version": "559a9481fbd1",
+    "generated_at": "2026-12-07T13:46:56+00:00",
     "cipher": null,
     "encrypted_units": [],
     "files": [
@@ -190,8 +190,8 @@
         },
         {
             "path": "strings.json",
-            "sha256": "1284ea8c2d2251d3a48147930b5ac549917c9858a134e22831f43e57f0283852",
-            "bytes": 3578,
+            "sha256": "0ce413f0c36e6bb9177173cd4554054a77cc4f80e8517b1fde24d12bb55dc706",
+            "bytes": 3648,
             "unit": null,
             "enc": false
         },
@@ -210,5 +210,5 @@
             "enc": false
         }
     ],
-    "total_bytes": 68393
+    "total_bytes": 68463
 }

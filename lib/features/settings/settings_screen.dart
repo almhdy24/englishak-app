@@ -81,9 +81,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         const SizedBox(height: 12),
         if (!isPlay) const SupportBlock(),
         const SizedBox(height: 12),
-        const CreditBlock(),
-        const SizedBox(height: 8),
         Center(child: Text('الإصدار $appBuild · ${flavor.name}', textDirection: TextDirection.ltr, style: TextStyle(color: context.c.text2, fontSize: 15))),
+        const CreditBlock(),
       ]),
     );
   }

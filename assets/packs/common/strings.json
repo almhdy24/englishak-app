@@ -30,9 +30,10 @@
         "MC_DUP_REF": "هذا الرقم أو الإشعار سبق استخدامه؛ تحقق منه أو تواصل معنا.",
         "MC_SUPPORT_PROMPT": "لو اتأخرنا في الرد، راسلنا أو اتصل بنا على واتساب:",
         "MC_WAIT_TIME": "تُراجع الطلبات وتُفعّل غالباً في نفس اليوم.",
-        "MC_CREDIT_LABEL": "تصميم وبرمجة",
-        "MC_CREDIT_NAME": "ELMAHDI DEV",
+        "MC_CREDIT_LABEL": "Powered & made by",
+        "MC_CREDIT_NAME": "Elmahdi Dev",
         "MC_CREDIT_URL": "https:\/\/almhdy24.com",
+        "MC_CREDIT_PROMO": "تحتاج موقعاً أو تطبيقاً؟",
         "MC_ERR_GENERIC": "حصلت مشكلة، جرّب مرة ثانية بعد قليل. تقدمك محفوظ.",
         "MC_ERR_SESSION": "انتهت الجلسة، يرجى تسجيل الدخول مرة أخرى.",
         "MC_ERR_RATE_LIMIT": "عدد المحاولات تجاوز الحد، انتظر دقيقة وجرّب مرة ثانية."

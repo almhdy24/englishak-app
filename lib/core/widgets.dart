@@ -93,28 +93,27 @@ class Stars extends StatelessWidget {
       );
 }
 
-/// Prominent credit block (same text as the web footer).
+/// Credit: one quiet line at the very bottom + a small promo (the product comes first).
+/// Play flavor: plain text, no outbound link.
 class CreditBlock extends ConsumerWidget {
   const CreditBlock({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(servicesProvider).strings;
-    return Semantics(
-      button: !isPlay,
-      label: '${s.creditLabel} ${s.creditName}',
-      child: InkWell(
-        // play flavor: credit shown as text only (no outbound link)
-        onTap: isPlay ? null : () => launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication),
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-          decoration: BoxDecoration(color: context.c.primaryC, borderRadius: BorderRadius.circular(12)),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text(s.creditLabel, style: TextStyle(color: context.c.onPrimaryC)),
-            const SizedBox(width: 8),
-            Text(s.creditName,
-                textDirection: TextDirection.ltr,
-                style: TextStyle(fontFamily: 'Andika', fontWeight: FontWeight.w700, fontSize: 18, color: context.c.onPrimaryC)),
+    final muted = TextStyle(fontSize: 15, color: context.c.text2, height: 1.4);
+    void open() => launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication);
+    return Padding(
+      padding: const EdgeInsets.only(top: 24, bottom: 8),
+      child: Semantics(
+        button: !isPlay,
+        label: '${s.creditLabel} ${s.creditName}',
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: isPlay ? null : open,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text('${s.creditLabel} ${s.creditName}',
+                textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: muted.copyWith(fontFamily: 'Andika')),
+            if (s.s('MC_CREDIT_PROMO').isNotEmpty) Text(s.s('MC_CREDIT_PROMO'), textAlign: TextAlign.center, style: muted),
           ]),
         ),
       ),
