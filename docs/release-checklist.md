@@ -1,5 +1,10 @@
 # Release checklist
 
+## Current setup (2026-12-07)
+- Repo: `almhdy24/englishak-app` (private). Secrets set: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`, `ANDROID_KEY_ALIAS`. Variables: `SITE_URL=https://englishak.almhdy24.com`, `UPLOAD_CERT_SHA256`.
+- Upload keystore: `~/englishak-signing/englishak-upload.jks` on the development phone (PKCS12, alias `englishak`, RSA 4096, valid to 2054; owner `CN=Elmahdi Abdallh, OU=Elmahdi Dev, O=Elmahdi Dev, L=Khartoum, C=SD`). Passwords in `~/englishak-signing/credentials.txt` (chmod 600). **Make two encrypted offline backups** (same method as web `docs/app-keys-custody.md`); losing it means you cannot update the website APK, and you must ask Google to reset the Play upload key.
+- Certificate SHA-256: `2F:44:57:33:BA:C9:D8:43:7F:A3:94:B9:73:85:9B:F5:41:EA:E1:15:B5:86:8A:9E:5B:FF:4D:38:3C:4E:1D:58`. CI refuses to build without the secrets and fails if any APK/AAB is not signed with this certificate.
+
 ## One-time setup
 
 ### Signing key (never commit it)
