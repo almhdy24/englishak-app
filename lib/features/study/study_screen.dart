@@ -286,7 +286,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                 color: correct ? colors.successC : colors.errorC,
                 borderRadius: BorderRadius.circular(12)),
             child: Text(
-              "${correct ? 'ممتاز! إجابتك صحيحة.' : 'محاولة كويسة. شوف الشرح وجرّب تاني.'} ${question['why']}",
+              "${correct ? 'ممتاز! إجابتك صحيحة.' : 'محاولة كويسة. شوف الشرح وجرّب تاني.'} ${_mixed(question['why'] as String)}",
               style: TextStyle(
                   color: correct ? colors.onSuccessC : colors.onErrorC),
             ),
@@ -307,6 +307,11 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
             'أفضل نتيجة على الجهاز دا: ${arNum(_best)} من ${arNum(_questions.length)}.'),
     ]);
   }
+
+  String _mixed(String text) => text.replaceAllMapped(
+        RegExp(r"[A-Za-z][A-Za-z0-9]*(?:[ '’-]+[A-Za-z0-9]+)*[.!?…]?"),
+        (match) => '\u2066${match[0]}\u2069',
+      );
 
   Widget _english(String value, {double size = 18}) => Align(
         alignment: Alignment.centerLeft,
@@ -566,16 +571,16 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                               child: Text(_dictationFeedback!)),
                       ],
                     ),
-                    Text(_lesson['speak'] as String),
+                    Text(_mixed(_lesson['speak'] as String)),
                     const SizedBox(height: 8),
                     Text('لاحظ القاعدة',
                         style: Theme.of(context).textTheme.titleMedium),
-                    Text(_lesson['grammar'] as String),
+                    Text(_mixed(_lesson['grammar'] as String)),
                   ]),
                 if (_step == 2 && !_units) _practice(),
                 if (_step == 2 && !_units && _score != null)
                   _section('جرّب الكتابة', [
-                    Text(_lesson['speak'] as String),
+                    Text(_mixed(_lesson['speak'] as String)),
                     TextField(
                       controller: _draft,
                       textDirection: TextDirection.ltr,

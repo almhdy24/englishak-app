@@ -162,6 +162,11 @@ ThemeData buildTheme(Brightness b) {
       height: 68,
       indicatorColor: scheme.primaryContainer,
       backgroundColor: scheme.surface,
+      iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? scheme.onPrimaryContainer
+                : scheme.onSurfaceVariant,
+          )),
     ),
     cardTheme: CardThemeData(
         elevation: 0,

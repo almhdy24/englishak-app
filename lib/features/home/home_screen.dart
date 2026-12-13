@@ -799,7 +799,7 @@ class _TodayCard extends StatelessWidget {
                           ],
                         ]),
                   ),
-                  Icon(Icons.chevron_left_rounded, color: foreground),
+                  Icon(Icons.arrow_forward_rounded, color: foreground),
                 ]),
               ),
             ),
@@ -984,7 +984,7 @@ class _BookChoice extends StatelessWidget {
                     Expanded(child: label),
                     Icon(
                         available
-                            ? Icons.chevron_left_rounded
+                            ? Icons.arrow_forward_rounded
                             : Icons.download_outlined,
                         color: color)
                   ])

@@ -101,6 +101,9 @@ void main() {
           font.addFont(Future.value(ByteData.sublistView(File('assets/fonts/EnglishakArabic-$weight.ttf').readAsBytesSync())));
         }
         await font.load();
+        await (FontLoader('Andika')
+              ..addFont(Future.value(ByteData.sublistView(File('assets/fonts/Andika-Regular.ttf').readAsBytesSync()))))
+            .load();
         final icons = File('build/unit_test_assets/fonts/MaterialIcons-Regular.otf');
         if (icons.existsSync()) {
           await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())))).load();
@@ -160,7 +163,9 @@ void main() {
     expect(find.text('اختبار البداية'), findsOneWidget);
     await tester.tap(find.text('تقدّمي'));
     await flush();
-    expect(find.text('ملخص الأسبوع لولي الأمر'), findsOneWidget);
+    final report = find.text('ملخص الأسبوع لولي الأمر');
+    await tester.scrollUntilVisible(report, 180, scrollable: find.byType(Scrollable).first);
+    expect(report, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('student completes an offline lesson and recovers a first-attempt mistake', (tester) async {

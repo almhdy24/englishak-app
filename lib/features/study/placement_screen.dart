@@ -49,7 +49,7 @@ class _PlacementScreenState extends State<PlacementScreen> {
                     for (final skill in _skills.entries)
                       ListTile(
                         title: Text(skill.value),
-                        trailing: Text('${arNum(_correct[skill.key]!)} من ٢'),
+                        trailing: Text('${arNum(_correct[skill.key]!)} من ${arNum(questions.where((question) => question['skill'] == skill.key).length)}'),
                       ),
                     FilledButton(
                       onPressed: () {
@@ -71,7 +71,7 @@ class _PlacementScreenState extends State<PlacementScreen> {
                     ),
                   ] else ...[
                     Text('السؤال ${arNum(_step + 1)} من ${arNum(questions.length)}'),
-                    LinearProgressIndicator(value: _step / questions.length),
+                    LinearProgressIndicator(value: (_step + (_checked ? 1 : 0)) / questions.length, semanticsLabel: 'الأسئلة المكتملة'),
                     const SizedBox(height: 20),
                     if (question!['passage'] is String)
                       Container(
