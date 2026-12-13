@@ -1,7 +1,7 @@
 name: android
 
 # Builds happen here, never on the developer's phone.
-# Tag v1.2.3 → direct APKs (per ABI) and the play AAB as artifacts. Both bundle all three books.
+# Build the universal direct APK, per-ABI APKs and Play AAB. Only stable tags publish.
 on:
   push:
     tags: ['v*']
@@ -75,38 +75,78 @@ jobs:
           SITE_URL="${SITE_URL%/}"   # strip a trailing slash if one slipped in
           case "$SITE_URL" in https://*) ;; *) echo "::error::SITE_URL must start with https://"; exit 1;; esac
           DEFINES="--dart-define=SITE_URL=$SITE_URL --dart-define=APP_BUILD=${{ github.run_number }}"
+          mkdir -p dist
+          flutter build apk --release --flavor direct $DEFINES
+          cp build/app/outputs/flutter-apk/app-direct-release.apk dist/englishak-android.apk
           flutter build apk --release --flavor direct --split-per-abi $DEFINES
           flutter build appbundle --release --flavor play $DEFINES
-          ls -la build/app/outputs/flutter-apk build/app/outputs/bundle/playRelease
+          cp build/app/outputs/flutter-apk/app-*-direct-release.apk dist/
+          cp build/app/outputs/bundle/playRelease/*.aab dist/
+          for abi in armeabi-v7a arm64-v8a x86_64; do test -s "dist/app-$abi-direct-release.apk"; done
 
       - name: Check merged manifest (no AD_ID, no unexpected permissions)
         run: |
-          M=$(find build/app/intermediates -path '*playRelease*' -name AndroidManifest.xml | head -1)
-          echo "$M"; grep -o 'uses-permission[^>]*' "$M" | sort -u
-          ! grep -q 'AD_ID' "$M"
+          mapfile -t manifests < <(find build/app/intermediates -path '*playRelease*' -name AndroidManifest.xml)
+          test "${#manifests[@]}" -gt 0
+          if grep -q 'com.google.android.gms.permission.AD_ID' "${manifests[@]}"; then exit 1; fi
 
       - name: Verify release signatures (must be the upload key)
         env:
           EXPECTED: ${{ vars.UPLOAD_CERT_SHA256 }}
         run: |
-          set -e
+          set -euo pipefail
           want=$(echo "$EXPECTED" | tr -d ':' | tr 'A-F' 'a-f')
-          test -n "$want"
+          test "$want" = "2f445733bac9d8437fa394b973859bf541eae115b5868a9e5bff4d383c4e1d58"
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          for f in build/app/outputs/flutter-apk/*-release.apk; do
-            got=$("$APKSIGNER" verify --print-certs "$f" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
-            echo "$f $got"; [ "$got" = "$want" ]
+          for f in dist/*.apk; do
+            verification=$("$APKSIGNER" verify --verbose --print-certs "$f")
+            got=$(sed -nE 's/^(Signer #[0-9]+|V[0-9]+(\.[0-9]+)? Signer):? certificate SHA-256 digest: ([a-fA-F0-9]{64})$/\3/p' <<< "$verification" | tr 'A-F' 'a-f' | sort -u)
+            printf '%s %s\n' "$f" "$got"
+            test "$got" = "$want"
           done
-          for f in build/app/outputs/bundle/playRelease/*.aab; do
-            jarsigner -verify "$f" | grep -q "jar verified"
-            got=$(keytool -printcert -jarfile "$f" | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
-            echo "$f $got"; [ "$got" = "$want" ]
+          for f in dist/*.aab; do
+            verification=$(jarsigner -verify "$f")
+            grep -Fiq "jar verified" <<< "$verification"
+            got=$(keytool -printcert -jarfile "$f" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f' | sort -u)
+            printf '%s %s\n' "$f" "$got"
+            test "$got" = "$want"
           done
+
+          python3 tool/release_metadata.py "$(dirname "$APKSIGNER")/aapt2"
+          (cd dist && sha256sum *.apk *.aab release.json > SHA256SUMS)
 
       - uses: actions/upload-artifact@v4
         with:
           name: englishak-${{ github.ref_name }}
-          path: |
-            build/app/outputs/flutter-apk/*-release.apk
-            build/app/outputs/bundle/playRelease/*.aab
+          path: dist/
           if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.repository == 'almhdy24/englishak-app' && github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: englishak-${{ github.ref_name }}
+          path: dist
+      - name: Publish verified stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+          test "$GITHUB_REF_NAME" = "v$(jq -r .versionName dist/release.json)"
+          (
+            cd dist
+            sha256sum -c SHA256SUMS
+            sha256sum englishak-android.apk release.json > SHA256SUMS
+          )
+          gh release create "$GITHUB_REF_NAME" dist/englishak-android.apk dist/release.json dist/SHA256SUMS \
+            --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

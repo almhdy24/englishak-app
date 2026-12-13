@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services.dart';
+import '../../core/feedback.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
@@ -14,7 +15,7 @@ const games = {
   'memory': ('بطاقات الذاكرة', 'Memory Cards', 'اقلب البطاقات واجمع الصورة مع كلمتها', 'game-memory'),
   'spelling': ('بنّاء الكلمات', 'Spelling Builder', 'اسمع الكلمة وركّبها حرفاً حرفاً', 'game-spell'),
   'train': ('قطار الجمل', 'Sentence Train', 'رتّب عربات القطار لتكوين جملة صحيحة', 'game-train'),
-  'listen': ('اسمع واختار', 'Listen and Tap', 'اسمع الكلمة واضغط على صورتها', 'game-listen'),
+  'listen': ('اسمع واختر', 'Listen and Tap', 'اسمع الكلمة واضغط على صورتها', 'game-listen'),
   'fix': ('صحّح الجملة', 'Fix the Sentence', 'اكتشف الخطأ الشائع وصحّحه', 'game-fix'),
 };
 
@@ -88,6 +89,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
   final sw = Stopwatch()..start();
 
   void mark(String id, bool ok) {
+    ref.read(feedbackProvider).play(ok ? (['match-race', 'memory'].contains(widget.game) ? Cue.match : Cue.correct) : Cue.incorrect);
     if (answers.containsKey(id)) return;
     answers[id] = ok ? 1 : 0;
     total++;
@@ -108,6 +110,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       });
 
   Future<void> finish(int pts) async {
+    ref.read(feedbackProvider).play(Cue.results);
     sw.stop();
     await s.engine.finishSession('game', '', [for (final e in answers.entries) (e.key, e.value)], game: widget.game, points: pts);
     final scores = await s.store.gameScores();
@@ -147,7 +150,8 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             _ => p.words.length >= 4
           };
           if (!need) {
-            return const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('ما في كلمات كافية لهذه اللعبة في وحدتك الحالية. جرّب لعبة ثانية.')));
+            return const Center(
+                child: Padding(padding: EdgeInsets.all(24), child: Text('لا توجد كلمات كافية لهذه اللعبة في وحدتك الحالية. جرّب لعبة ثانية.')));
           }
           return Column(children: [
             Semantics(
@@ -184,7 +188,9 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           Text(stars == 3 ? 'ممتاز!' : (stars == 2 ? 'أحسنت!' : 'كل لعبة تقوّيك أكثر'), style: Theme.of(context).textTheme.headlineSmall),
           Text('صح: ${arNum(correct)} من ${arNum(total)}'),
           if (best != null)
-            Text(widget.game == 'match-race' ? 'أفضل وقت لك: ${((1000 - best!.best) / 5).toStringAsFixed(1)} ثانية' : 'أفضل نتيجة لك: ${arNum(best!.best)}'),
+            Text(widget.game == 'match-race'
+                ? 'أفضل وقت لك: ${((1000 - best!.best) / 5).toStringAsFixed(1)} ثانية'
+                : 'أفضل نتيجة لك: ${arNum(best!.best)}'),
           const SizedBox(height: 16),
           FilledButton(
               onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => GameScreen(game: widget.game))),
@@ -213,7 +219,8 @@ Widget _bigButton(BuildContext c, Widget child, VoidCallback? onTap, {Color? col
             onTap: onTap,
             borderRadius: BorderRadius.circular(12),
             child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 64, minWidth: 56), child: Center(child: Padding(padding: const EdgeInsets.all(6), child: child)))),
+                constraints: const BoxConstraints(minHeight: 64, minWidth: 56),
+                child: Center(child: Padding(padding: const EdgeInsets.all(6), child: child)))),
       ),
     );
 
@@ -242,7 +249,7 @@ class _MatchRaceState extends State<_MatchRace> {
     rounds = [_pick(src, 4, widget.g.s.rng), _pick(src, 4, widget.g.s.rng)];
     _round();
     t = Timer.periodic(const Duration(milliseconds: 200), (_) => mounted ? setState(() {}) : null);
-    widget.g.sayLater('اضغط صورة ثم كلمتها');
+    widget.g.sayLater('طابق الكلمة مع صورتها أو معناها');
   }
 
   void _round() {
@@ -301,7 +308,8 @@ class _MatchRaceState extends State<_MatchRace> {
             for (final w in right)
               Opacity(
                   opacity: gone.contains(w.id) ? .25 : 1,
-                  child: _bigButton(context, Text(w.en, style: en(context, size: 19)), () => _tap(false, w), color: selR == w.id ? context.c.primaryC : null)),
+                  child: _bigButton(context, Text(w.en, style: en(context, size: 19)), () => _tap(false, w),
+                      color: selR == w.id ? context.c.primaryC : null)),
           ])),
         ]),
       ]);
@@ -459,7 +467,9 @@ class _SpellingState extends State<_Spelling> {
                 margin: const EdgeInsets.all(3),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                    color: locked ? (built.map((x) => tiles[x]).join() == w.en.toLowerCase() ? context.c.successC : context.c.rewardC) : context.c.surface2,
+                    color: locked
+                        ? (built.map((x) => tiles[x]).join() == w.en.toLowerCase() ? context.c.successC : context.c.rewardC)
+                        : context.c.surface2,
                     borderRadius: BorderRadius.circular(10)),
                 child: Text(k < built.length ? tiles[built[k]] : '', style: en(context, size: 24, weight: FontWeight.w700)),
               ),

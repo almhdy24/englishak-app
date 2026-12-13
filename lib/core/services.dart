@@ -43,7 +43,9 @@ class AppServices {
     final strings = await Strings.load(rootBundle);
     final packs = PackService(rootBundle, pub, docs.path);
     await packs.load(license.contentKey);
-    return AppServices._(db, SqliteStore(db.db), license, packs, strings);
+    final services = AppServices._(db, SqliteStore(db.db), license, packs, strings);
+    await services.audio.setSpeed(double.tryParse(await db.get('audio_speed') ?? '') ?? 1);
+    return services;
   }
 
   void _buildEngine() {
@@ -84,6 +86,11 @@ class AppServices {
     } catch (_) {
       return false; // offline or server down: keep the current state (a stored promo still ends at its expiry)
     }
+  }
+
+  Future<void> setAudioSpeed(double speed) async {
+    await audio.setSpeed(speed);
+    await db.set('audio_speed', speed.toString());
   }
 
   Future<String> learnerName() async => (await db.get('learner_name')) ?? '';

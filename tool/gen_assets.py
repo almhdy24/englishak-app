@@ -3,6 +3,7 @@
 assets/packs/*  → every flavor (all three books are bundled: the app must work fully offline)
 Run after copying new packs:  python3 tool/gen_assets.py"""
 import os, re
+from pathlib import Path
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def dirs(base):
     out = []
@@ -10,7 +11,15 @@ def dirs(base):
         sub.sort()
         if files: out.append(os.path.relpath(d, root).replace(os.sep, '/') + '/')
     return out
-lines = ['  assets:', '    - assets/keys/']
+catalog = Path(root).parent / 'englishak/public/assets/studio/activities.json'
+if catalog.is_file():
+    (Path(root) / 'assets/studio/activities.json').write_bytes(catalog.read_bytes())
+shared = Path(root).parent / 'englishak/public/assets/effects'
+if shared.is_dir():
+    for file in shared.iterdir():
+        if file.is_file():
+            (Path(root) / 'assets/effects' / file.name).write_bytes(file.read_bytes())
+lines = ['  assets:', '    - assets/keys/', '    - assets/field/', '    - assets/studio/', '    - assets/effects/']
 lines += [f'    - {d}' for d in dirs('assets/packs')]
 p = os.path.join(root, 'pubspec.yaml')
 s = open(p, encoding='utf-8').read()

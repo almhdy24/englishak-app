@@ -1,8 +1,8 @@
 {
     "format": 1,
     "book": "common",
-    "version": "559a9481fbd1",
-    "generated_at": "2026-12-07T13:46:56+00:00",
+    "version": "0e449710882e",
+    "generated_at": "2026-12-12T01:52:08+00:00",
     "cipher": null,
     "encrypted_units": [],
     "files": [
@@ -50,36 +50,36 @@
         },
         {
             "path": "icons/ic-lesson.webp",
-            "sha256": "f97151c597ae94ed0c862f2721aa17b5a61f30ee7d99f8ffbf771b96fb3b2157",
-            "bytes": 1904,
+            "sha256": "b2b96edcf42fd61f24b5e625520535695f257d6c3516b13dfcebfe6c1177b6aa",
+            "bytes": 1882,
             "unit": null,
             "enc": false
         },
         {
             "path": "icons/ic-map.webp",
-            "sha256": "16c5a55a49555a3a406aa942b301d45e72757497e6d864ae5b275c1dd61fb868",
-            "bytes": 2112,
+            "sha256": "9586df5458f1f321ad9391385ffe4dd9989eb67104188ac2ec27c8de1a750d9e",
+            "bytes": 1562,
             "unit": null,
             "enc": false
         },
         {
             "path": "icons/ic-notebook.webp",
-            "sha256": "011a700c1c52742bf63518e59cb734d9e03ed0fb8c1aebb5504e952111957168",
-            "bytes": 1564,
+            "sha256": "eca77e07a8d8aeb92cfc7ba320d042ac1402bb054166cac0d0808345f8ac8aa4",
+            "bytes": 1490,
             "unit": null,
             "enc": false
         },
         {
             "path": "icons/ic-play.webp",
-            "sha256": "e4c0d421a7ff2fe114ad98b43689cec05559cb9f63142b8f250c8f15cffc86e7",
-            "bytes": 1788,
+            "sha256": "26890174ddf8e5aa995219a9b5c93913056b844153b8ab6d1c17258822b01a64",
+            "bytes": 1048,
             "unit": null,
             "enc": false
         },
         {
             "path": "icons/ic-review.webp",
-            "sha256": "63593bae4b38eab9d32031c9c61356443e39ee1c204865f098e409baa500e30b",
-            "bytes": 2172,
+            "sha256": "6aa0f43d17429f54ff8fe27f37af097ca3bd9a7342bce53ca63f51397601b972",
+            "bytes": 1548,
             "unit": null,
             "enc": false
         },
@@ -190,8 +190,8 @@
         },
         {
             "path": "strings.json",
-            "sha256": "0ce413f0c36e6bb9177173cd4554054a77cc4f80e8517b1fde24d12bb55dc706",
-            "bytes": 3648,
+            "sha256": "260fd5021887670180e06b5e281a0e7a7b63d026b1375e4959f2779d7e32d040",
+            "bytes": 3689,
             "unit": null,
             "enc": false
         },
@@ -204,11 +204,11 @@
         },
         {
             "path": "tokens.json",
-            "sha256": "71f80b5e2a285efd5306671ec704d2569eef430e03704f485173fd170c717644",
+            "sha256": "f394e704cb5c70cfb016d63fa1ce7403238413ba35bccd8c7ee366f5d8e9ec36",
             "bytes": 11403,
             "unit": null,
             "enc": false
         }
     ],
-    "total_bytes": 68463
+    "total_bytes": 66494
 }

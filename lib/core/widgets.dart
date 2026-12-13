@@ -68,14 +68,44 @@ class HearButton extends ConsumerWidget {
     if (path == null) return const SizedBox.shrink();
     final s = ref.watch(servicesProvider);
     final d = big ? 72.0 : 48.0;
-    return Semantics(
-      button: true,
-      label: 'استمع',
-      child: SizedBox(
-        width: d,
-        height: d,
-        child: IconButton.filled(onPressed: () => s.audio.play(book, path), icon: Icon(Icons.volume_up_rounded, size: big ? 36 : 24), tooltip: 'استمع'),
-      ),
+    return ValueListenableBuilder<String?>(
+      valueListenable: s.audio.currentTrack,
+      builder: (context, track, _) {
+        final playing = track == '$book/$path';
+        return SizedBox(
+          width: d,
+          height: d,
+          child: IconButton.filled(
+            onPressed: () async {
+              if (playing) {
+                await s.audio.stop();
+              } else {
+                await s.audio.play(book, path);
+              }
+            },
+            icon: Icon(playing ? Icons.stop_rounded : Icons.volume_up_rounded, size: big ? 36 : 24),
+            tooltip: playing ? 'أوقف الصوت' : 'استمع للنطق',
+          ),
+        );
+      },
+    );
+  }
+}
+
+class AudioSpeedMenu extends ConsumerWidget {
+  const AudioSpeedMenu({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final services = ref.read(servicesProvider);
+    return PopupMenuButton<double>(
+      icon: const Icon(Icons.speed_rounded),
+      tooltip: 'سرعة القراءة الصوتية',
+      initialValue: services.audio.speed,
+      onSelected: services.setAudioSpeed,
+      itemBuilder: (_) => [
+        for (final speed in [0.75, 1.0, 1.25]) PopupMenuItem(value: speed, child: Text('$speed×', textDirection: TextDirection.ltr)),
+      ],
     );
   }
 }

@@ -28,11 +28,10 @@ Note: website APKs signed with the upload key and Play-installed builds (signed 
 2. Content: in the web repo run `php bin/content-check.php`, `php bin/export-app-pack.php common smile1 smile2 smile3`, `php bin/verify-app-pack.php`. Copy `build/app-packs/{common,smile1,smile2,smile3}` → `assets/packs/`, then `python3 tool/gen_assets.py` and `dart run tool/gen_tokens.dart`.
 3. Upload `build/app-packs/index.json`, `index.sig`, `*.zip` to `public/app-packs/` on the website.
 4. Local light checks (phone): `cd packages/englishak_core && dart test`, `dart analyze lib test`, `flutter test -j 1 test/packs_test.dart`.
-5. Tag: `git tag v1.2.3 && git push --tags` → GitHub Actions builds:
-   - `app-<abi>-direct-release.apk` (website; all books bundled)
-   - `app-play-release.aab` (Google Play; all books bundled, key entry only)
-6. Test on a real low-end phone (2–4 GB RAM, Android 8–10) before publishing — see below.
-7. Website: put the direct/all APKs on the download page with their sha256.
+5. Run `android.yml` on the review branch. The workflow builds a signed universal direct APK, per-ABI direct APKs, the Play AAB, `release.json`, and `SHA256SUMS` in GitHub Actions.
+6. Verify the review build and test on a low-end device before tagging. The universal APK version code must exceed the version code of every previous direct APK, including per-ABI overrides.
+7. Push the reviewed stable version tag from `main`. GitHub Actions publishes the verified universal APK and its metadata to GitHub Releases as `englishak-android.apk`. The per-ABI APKs and Play AAB remain in the Actions archive.
+8. Verify the anonymous public download with the website's `bin/verify-android-download.py`. Select its verified metadata in `android_release_manifest`, then check the same-site download route.
 
 ## Low-end device test (manual, ~20 minutes)
 - Cold start under ~3 s; scrolling the home list without visible stutter.

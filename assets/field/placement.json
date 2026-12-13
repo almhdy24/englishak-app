@@ -1,0 +1,26 @@
+{
+  "smile1": [
+    {"skill":"words","prompt":"Nadir plays chess after school. Chess is his ___.","options":["hobby","timetable","subject"],"answer":0,"why":"الهواية نشاط تستمتع به في وقت الفراغ."},
+    {"skill":"grammar","prompt":"The books ___ on the desk.","options":["am","is","are"],"answer":2,"why":"books جمع، لذلك نستخدم are."},
+    {"skill":"reading","passage":"Mona likes drawing. On Friday she visits her aunt and takes her sketchbook.","prompt":"What does Mona take with her?","options":["A football","A sketchbook","A school bag"],"answer":1,"why":"في الجملة الثانية تأخذ منى دفتر الرسم معها."},
+    {"skill":"words","prompt":"Which word means the top covering of a house?","options":["door","wall","roof"],"answer":2,"why":"roof هو السقف الخارجي للبيت."},
+    {"skill":"grammar","prompt":"My cousin ___ in Atbara.","options":["lives","live","living"],"answer":0,"why":"مع المفرد في المضارع البسيط نستخدم lives."},
+    {"skill":"reading","passage":"Art club is at two on Tuesday. On Thursday the same room is used for chess.","prompt":"When does the art club meet?","options":["On Thursday","On Tuesday","On both days"],"answer":1,"why":"ذُكر الثلاثاء مع نادي الفنون، والخميس مع الشطرنج."}
+  ],
+  "smile2": [
+    {"skill":"words","prompt":"The soil is damp. What does damp mean?","options":["Very hot","Slightly wet","Completely dry"],"answer":1,"why":"damp تعني رطباً قليلاً."},
+    {"skill":"grammar","prompt":"There are only two chairs for six pupils. There are ___ chairs.","options":["not enough","too much","enough"],"answer":0,"why":"مقعدان لا يكفيان ستة تلاميذ."},
+    {"skill":"reading","passage":"The garden club was going to meet outside. A sandstorm arrived, so the club moved into the classroom.","prompt":"Why did the club change its meeting place?","options":["It lost the key.","It needed more seats.","A sandstorm arrived."],"answer":2,"why":"so تربط وصول العاصفة بانتقال النادي إلى الفصل."},
+    {"skill":"words","prompt":"Which word means the land beside the sea?","options":["coast","forest","valley"],"answer":0,"why":"coast هي اليابسة المحاذية للبحر."},
+    {"skill":"grammar","prompt":"This bag is ___ than my old one.","options":["lightest","lighter","light"],"answer":1,"why":"lighter صيغة المقارنة من light وتأتي معها than."},
+    {"skill":"reading","passage":"Hala is new in the class. Her classmates show her the timetable. Later, she joins them at the art club.","prompt":"What do Hala’s classmates show her first?","options":["The art club","A school map","The timetable"],"answer":2,"why":"تقرأ هالة الجدول قبل أن تنضم إلى زميلاتها في النادي."}
+  ],
+  "smile3": [
+    {"skill":"words","prompt":"An experiment helps us ___.","options":["test an idea","ignore a result","hide evidence"],"answer":0,"why":"experiment تجربة نستخدمها لاختبار فكرة."},
+    {"skill":"grammar","prompt":"If a metal spoon gets hot, heat ___ along the metal.","options":["spread","spreads","is spreaded"],"answer":1,"why":"في وصف حقيقة عامة، نستخدم spreads مع heat."},
+    {"skill":"reading","passage":"Nada took the cheaper bus rather than the train. The bus took longer, but she could still arrive before the exhibition opened.","prompt":"Why did Nada choose the bus?","options":["It was quicker.","The train was cancelled.","It cost less."],"answer":2,"why":"cheaper تعني أقل تكلفة. استغرقت الحافلة وقتاً أطول."},
+    {"skill":"words","prompt":"What is a budget used for?","options":["Measuring temperature","Planning spending","Choosing a route"],"answer":1,"why":"budget ميزانية تساعدك على تخطيط المصروفات."},
+    {"skill":"grammar","prompt":"The first poster ___ by the school art club yesterday.","options":["was painted","paints","will be painted"],"answer":0,"why":"yesterday تشير إلى الماضي، وwas painted مبني للمجهول."},
+    {"skill":"reading","passage":"Mahdi’s first paper bridge held three coins. He folded the sides of a second bridge, and it held seven coins.","prompt":"Which change helped the second bridge hold more coins?","options":["A shorter table","He used fewer coins.","He folded its sides."],"answer":2,"why":"غيّر مهدي شكل الجوانب بالطي، فحمل الجسر الثاني عدداً أكبر من القطع."}
+  ]
+}

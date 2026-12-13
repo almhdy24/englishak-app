@@ -19,7 +19,7 @@ class SummaryScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('ملخص الأسبوع لولي الأمر')),
       body: FutureBuilder(
-        future: Future.wait([s.engine.weeklySummary(), s.learnerName()]),
+        future: Future.wait([s.engine.weeklySummary(), s.learnerName(), s.store.progressRows()]),
         builder: (context, snap) {
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final sum = snap.data![0] as WeeklySummary;
@@ -27,6 +27,15 @@ class SummaryScreen extends ConsumerWidget {
           final text = sum.shareText(name);
           final start = DateTime.utc(
               int.parse(sum.week.weekStart.substring(0, 4)), int.parse(sum.week.weekStart.substring(5, 7)), int.parse(sum.week.weekStart.substring(8)));
+          final recent = (snap.data![2] as List<ProgressRow>)
+              .where((row) =>
+                  row.best >= lessonPassScore &&
+                  row.lastAt > 0 &&
+                  todayKey(DateTime.fromMillisecondsSinceEpoch(row.lastAt, isUtc: true)).compareTo(sum.week.weekStart) >= 0)
+              .toList()
+            ..sort((a, b) => b.lastAt.compareTo(a.lastAt));
+          final details = recent.take(8).map((row) => (row.best, s.packs.content.parseLessonId(row.lessonId)?.lesson['title_ar'] as String?)).toList();
+          final access = s.license.ownActive ? 'الاشتراك ساري حتى ${arDate(s.license.license!.expires)}.' : 'لا يوجد اشتراك مدفوع مفعّل على هذا الجهاز.';
           return ListView(padding: const EdgeInsets.all(16), children: [
             Text('أسبوع $name', style: Theme.of(context).textTheme.headlineSmall),
             Text('الأسبوع من ${arDate(start.add(const Duration(hours: 10)))}. الملخص يُحسب على هذا الجهاز فقط.', style: TextStyle(color: context.c.text2)),
@@ -55,6 +64,14 @@ class SummaryScreen extends ConsumerWidget {
             Text('• دروس اجتازها هذا الأسبوع: ${arNum(sum.lessonsPassed)}'),
             Text('• أختام الوحدات: ${arNum(sum.stampsTotal)}${sum.stampsNew > 0 ? ' (جديد: ${arNum(sum.stampsNew)})' : ''}'),
             Text('• إجابات تدريب: ${arNum(sum.answers)}'),
+            if (details.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              const Text('آخر الدروس المجتازة التي تدرب عليها هذا الأسبوع', style: TextStyle(fontWeight: FontWeight.w700)),
+              for (final (best, title) in details)
+                if (title != null) ListTile(title: Text(title), trailing: Text('${arNum(best)}٪')),
+            ],
+            const SizedBox(height: 8),
+            Text(access),
             if (sum.strong.isNotEmpty) ...[
               const SizedBox(height: 10),
               const Text('نقاط القوة', style: TextStyle(fontWeight: FontWeight.w700)),

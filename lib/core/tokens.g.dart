@@ -3,63 +3,63 @@
 import 'package:flutter/painting.dart';
 
 abstract final class LightTokens {
-  static const bg = Color(0xFFF7F4EF); // --bg
-  static const border = Color(0xFFDDD4C8); // --border
-  static const borderStrong = Color(0xFFA8967E); // --border-strong
+  static const bg = Color(0xFFF7F5EC); // --bg
+  static const border = Color(0xFFD6DCD0); // --border
+  static const borderStrong = Color(0xFF728479); // --border-strong
   static const error = Color(0xFFB03A2E); // --error
   static const errorC = Color(0xFFFAECEB); // --error-c
   static const errorEdge = Color(0xFF8B2D23); // --error-edge
-  static const focus = Color(0xFF1A4A6B); // --focus
+  static const focus = Color(0xFF22554A); // --focus
   static const onErrorC = Color(0xFF6E211A); // --on-error-c
   static const onPrimary = Color(0xFFFFFFFF); // --on-primary
-  static const onPrimaryC = Color(0xFF0E2D45); // --on-primary-c
-  static const onRewardC = Color(0xFF7A5820); // --on-reward-c
+  static const onPrimaryC = Color(0xFF173B35); // --on-primary-c
+  static const onRewardC = Color(0xFF70441F); // --on-reward-c
   static const onSuccessC = Color(0xFF1C4030); // --on-success-c
-  static const primary = Color(0xFF1A4A6B); // --primary
-  static const primaryC = Color(0xFFDDE8F0); // --primary-c
-  static const primaryEdge = Color(0xFF0E2D45); // --primary-edge
-  static const primaryHover = Color(0xFF15405D); // --primary-hover
-  static const reward = Color(0xFFC4974A); // --reward
-  static const rewardC = Color(0xFFFBF4E8); // --reward-c
-  static const success = Color(0xFF3A7A52); // --success
-  static const successC = Color(0xFFE5F2EA); // --success-c
+  static const primary = Color(0xFF22554A); // --primary
+  static const primaryC = Color(0xFFD9EEE4); // --primary-c
+  static const primaryEdge = Color(0xFF173B35); // --primary-edge
+  static const primaryHover = Color(0xFF173B35); // --primary-hover
+  static const reward = Color(0xFFAF733E); // --reward
+  static const rewardC = Color(0xFFFAE8D8); // --reward-c
+  static const success = Color(0xFF347653); // --success
+  static const successC = Color(0xFFEAF3D2); // --success-c
   static const successEdge = Color(0xFF2A5C3D); // --success-edge
   static const surface = Color(0xFFFFFFFF); // --surface
-  static const surface2 = Color(0xFFF0EBE2); // --surface-2
-  static const surface3 = Color(0xFFE4DAD0); // --surface-3
-  static const text = Color(0xFF1C1208); // --text
-  static const text2 = Color(0xFF5A4A36); // --text-2
-  static const textOff = Color(0xFF806A54); // --text-off
+  static const surface2 = Color(0xFFEFEEE2); // --surface-2
+  static const surface3 = Color(0xFFE0E3D2); // --surface-3
+  static const text = Color(0xFF182C25); // --text
+  static const text2 = Color(0xFF465C52); // --text-2
+  static const textOff = Color(0xFF566B5F); // --text-off
 }
 
 abstract final class DarkTokens {
-  static const bg = Color(0xFF0B1329); // --bg
-  static const border = Color(0xFF233452); // --border
-  static const borderStrong = Color(0xFF6E6558); // --border-strong
+  static const bg = Color(0xFF111C19); // --bg
+  static const border = Color(0xFF394C42); // --border
+  static const borderStrong = Color(0xFF819287); // --border-strong
   static const error = Color(0xFFD05A4E); // --error
   static const errorC = Color(0xFF3A1510); // --error-c
   static const errorEdge = Color(0xFFB03A2E); // --error-edge
-  static const focus = Color(0xFF4A8FB5); // --focus
+  static const focus = Color(0xFF9FD7BC); // --focus
   static const onErrorC = Color(0xFFF0B8B2); // --on-error-c
-  static const onPrimary = Color(0xFFFFFFFF); // --on-primary
-  static const onPrimaryC = Color(0xFFC8DDE8); // --on-primary-c
+  static const onPrimary = Color(0xFF111C19); // --on-primary
+  static const onPrimaryC = Color(0xFFD3F1DD); // --on-primary-c
   static const onRewardC = Color(0xFFF5DFA8); // --on-reward-c
   static const onSuccessC = Color(0xFFA8DBBA); // --on-success-c
-  static const primary = Color(0xFF4A8FB5); // --primary
-  static const primaryC = Color(0xFF1A3346); // --primary-c
-  static const primaryEdge = Color(0xFF1A4A6B); // --primary-edge
-  static const primaryHover = Color(0xFF5FA3C8); // --primary-hover
+  static const primary = Color(0xFF9FD7BC); // --primary
+  static const primaryC = Color(0xFF233F34); // --primary-c
+  static const primaryEdge = Color(0xFF22554A); // --primary-edge
+  static const primaryHover = Color(0xFFBFEAD1); // --primary-hover
   static const reward = Color(0xFFD4A85A); // --reward
   static const rewardC = Color(0xFF3D2900); // --reward-c
   static const success = Color(0xFF5DAA78); // --success
   static const successC = Color(0xFF163325); // --success-c
-  static const successEdge = Color(0xFF3A7A52); // --success-edge
-  static const surface = Color(0xFF131F37); // --surface
-  static const surface2 = Color(0xFF1A2946); // --surface-2
-  static const surface3 = Color(0xFF243657); // --surface-3
+  static const successEdge = Color(0xFF347653); // --success-edge
+  static const surface = Color(0xFF1B2C26); // --surface
+  static const surface2 = Color(0xFF22362F); // --surface-2
+  static const surface3 = Color(0xFF31483E); // --surface-3
   static const text = Color(0xFFF5F1EA); // --text
-  static const text2 = Color(0xFFB5AC9F); // --text-2
-  static const textOff = Color(0xFF8A8175); // --text-off
+  static const text2 = Color(0xFFBDCDC3); // --text-2
+  static const textOff = Color(0xFFA9BBB0); // --text-off
 }
 
 abstract final class IllustrationTokens {

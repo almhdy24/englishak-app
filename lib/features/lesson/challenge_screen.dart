@@ -38,8 +38,9 @@ class ChallengeScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               FilledButton(onPressed: () => go(LessonScreen(mode: 'challenge', keyId: unitKey)), child: const Text('ابدأ التحدي')),
               const SizedBox(height: 8),
-              OutlinedButton(onPressed: () => go(LessonScreen(mode: 'challenge', keyId: unitKey, timer: true)), child: const Text('ابدأ مع مؤقت (١٠ دقائق)')),
-              Text('المؤقت للتدريب فقط: لو انتهى الوقت تكمل براحتك.', style: TextStyle(color: context.c.text2, fontSize: 15)),
+              OutlinedButton(
+                  onPressed: () => go(LessonScreen(mode: 'challenge', keyId: unitKey, timer: true)), child: const Text('ابدأ مع مؤقت (١٠ دقائق)')),
+              Text('المؤقت للتدريب فقط: يمكنك المتابعة بعد انتهاء الوقت.', style: TextStyle(color: context.c.text2, fontSize: 15)),
             ] else ...[
               Text('يفتح التحدي بعد اجتياز كل دروس الوحدة (٦٠٪ فأكثر). أنجزت ${arNum(st.passed)} من ${arNum(st.total)}.'),
               for (final l in ContentIndex.lessonsSorted(st.ref.unit))
@@ -52,8 +53,15 @@ class ChallengeScreen extends ConsumerWidget {
                 ),
             ],
             const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: () => go(LessonScreen(mode: 'exam', keyId: unitKey)),
+              icon: const Icon(Icons.quiz_outlined),
+              label: const Text('امتحان تدريب'),
+            ),
             OutlinedButton.icon(
-                onPressed: () => go(ExamScreen(unitKey: unitKey)), icon: const Icon(Icons.description_rounded), label: const Text('ورقة امتحان الوحدة')),
+                onPressed: () => go(ExamScreen(unitKey: unitKey)),
+                icon: const Icon(Icons.description_rounded),
+                label: const Text('ورقة امتحان الوحدة')),
           ]);
         },
       ),
