@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,6 +11,7 @@ import 'package:record/record.dart';
 import '../../core/services.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import 'exercise_views.dart';
 
 typedef Json = Map<String, dynamic>;
 
@@ -23,7 +25,13 @@ class ItemView extends StatelessWidget {
   final ValueChanged<dynamic> onSelect;
   final ValueChanged<bool> onMatchDone;
   const ItemView(
-      {super.key, required this.item, required this.book, required this.locked, required this.hintLevel, required this.onSelect, required this.onMatchDone});
+      {super.key,
+      required this.item,
+      required this.book,
+      required this.locked,
+      required this.hintLevel,
+      required this.onSelect,
+      required this.onMatchDone});
 
   @override
   Widget build(BuildContext context) => switch (item['t']) {
@@ -33,6 +41,9 @@ class ItemView extends StatelessWidget {
         'dialogue' => _Dialogue(item, book),
         'order' => _Order(item, locked, hintLevel, onSelect),
         'type' => _Type(item, book, locked, hintLevel, onSelect),
+        'tiles' => TileExercise(item, onSelect, locked: locked),
+        'sort' => SortExercise(item, onSelect, locked: locked),
+        'match' when item['activity'] == 'memory' => MemoryExercise(item, book, onMatchDone),
         'match' => _Match(item, book, onMatchDone),
         _ => _Choice(item, book, locked, hintLevel, onSelect),
       };
@@ -54,36 +65,36 @@ class _Flash extends ConsumerStatefulWidget {
 }
 
 class _FlashState extends ConsumerState<_Flash> {
-  @override
-  void initState() {
-    super.initState();
-    final s = ref.read(servicesProvider);
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) => s.audio.play(widget.book, _audio(s, widget.book, widget.it, 'audio', widget.it['en'].toString(), 'word')));
-  }
+  bool _revealed = false;
 
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(servicesProvider);
     final it = widget.it;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _kind(context, 'كلمة جديدة'),
+      Row(children: [
+        const Expanded(child: ExerciseHeading('استكشف الكلمة')),
+        Image.asset('assets/studio/sidr.webp', height: 54, excludeFromSemantics: true),
+      ]),
       Card(
+        color: Colors.transparent,
+        margin: EdgeInsets.zero,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(children: [
-            PackImage(widget.book, it['img'] as String?, size: 160),
+            PackImage(widget.book, it['img'] as String?, size: 128),
             const SizedBox(height: 8),
             Text(it['en'].toString(), textDirection: TextDirection.ltr, style: en(context, size: 34, weight: FontWeight.w700)),
             HearButton(widget.book, _audio(s, widget.book, it, 'audio', it['en'].toString(), 'word'), big: true),
-            Text(it['ar'].toString(), style: const TextStyle(fontSize: 22)),
+            TextButton(onPressed: () => setState(() => _revealed = !_revealed), child: Text(_revealed ? 'أخفِ المعنى' : 'أظهر المعنى')),
+            if (_revealed) Text(it['ar'].toString(), style: const TextStyle(fontSize: 22)),
             if ((it['ex'] ?? '').toString().isNotEmpty) ...[
               const Divider(height: 24),
               Row(children: [
                 Expanded(child: Text(it['ex'].toString(), textDirection: TextDirection.ltr, style: en(context))),
                 HearButton(widget.book, _audio(s, widget.book, it, 'audio_ex', it['ex'].toString(), 'sentence')),
               ]),
-              if (it['ex_ar'] != null) Text(it['ex_ar'].toString(), style: TextStyle(color: context.c.text2)),
+              if (_revealed && it['ex_ar'] != null) Text(it['ex_ar'].toString(), style: TextStyle(color: context.c.text2)),
             ],
             const SizedBox(height: 8),
             const RecorderButton(),
@@ -132,8 +143,8 @@ class _ReadState extends ConsumerState<_Read> {
                     if (gl.containsKey(k)) setState(() => _gloss = '$k: ${gl[k]}');
                   },
                   child: Text('$w ',
-                      style: en(context, size: 20)
-                          .copyWith(decoration: gl.containsKey(w.toLowerCase().replaceAll(RegExp(r'[^a-z\-]'), '')) ? TextDecoration.underline : null)),
+                      style: en(context, size: 20).copyWith(
+                          decoration: gl.containsKey(w.toLowerCase().replaceAll(RegExp(r'[^a-z\-]'), '')) ? TextDecoration.underline : null)),
                 ),
             ]),
           ),
@@ -142,11 +153,14 @@ class _ReadState extends ConsumerState<_Read> {
       Wrap(spacing: 8, children: [
         if (it['audio'] != null)
           OutlinedButton.icon(
-              onPressed: () => s.audio.play(widget.book, it['audio'] as String), icon: const Icon(Icons.volume_up_rounded), label: const Text('استمع للقصة')),
+              onPressed: () => s.audio.play(widget.book, it['audio'] as String),
+              icon: const Icon(Icons.volume_up_rounded),
+              label: const Text('استمع للقصة')),
         OutlinedButton(onPressed: () => setState(() => _ar = !_ar), child: const Text('إظهار / إخفاء الترجمة')),
       ]),
       if (_ar)
-        for (final t in (it['ar'] is List ? it['ar'] as List : [it['ar']])) Padding(padding: const EdgeInsets.only(top: 6), child: Text(t.toString())),
+        for (final t in (it['ar'] is List ? it['ar'] as List : [it['ar']]))
+          Padding(padding: const EdgeInsets.only(top: 6), child: Text(t.toString())),
       const SizedBox(height: 6),
       Text('اضغط على الكلمات المسطّرة لترى معناها.', style: TextStyle(color: context.c.text2, fontSize: 15)),
     ]);
@@ -210,8 +224,9 @@ class _DialogueState extends ConsumerState<_Dialogue> {
     for (final l in lines) {
       if (!who.contains(l['who'])) who.add(l['who'].toString());
     }
-    String? path(Json l) =>
-        l['audio'] is String ? s.packs.audioPath(widget.book, l['audio'] as String) : s.packs.audioPath(widget.book, l['en'].toString(), type: 'sentence');
+    String? path(Json l) => l['audio'] is String
+        ? s.packs.audioPath(widget.book, l['audio'] as String)
+        : s.packs.audioPath(widget.book, l['en'].toString(), type: 'sentence');
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _kind(context, 'حوار'),
       if (widget.it['title'] != null)
@@ -271,60 +286,66 @@ class _Choice extends ConsumerStatefulWidget {
 class _ChoiceState extends ConsumerState<_Choice> {
   int? _sel;
   @override
-  void initState() {
-    super.initState();
-    final it = widget.it;
-    if (it['say'] != null && it['q'] == null) {
-      final s = ref.read(servicesProvider);
-      WidgetsBinding.instance.addPostFrameCallback((_) => s.audio.play(widget.book, _audio(s, widget.book, it, 'audio', it['say'].toString(), 'say')));
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     final s = ref.watch(servicesProvider);
     final it = widget.it;
-    final o = (it['o'] as List).map((e) => e.toString()).toList();
-    final a = it['a'] as int;
-    // hint: hide one wrong option (only when more than two remain)
-    final hidden = widget.hint > 0 && o.length > 2 ? List.generate(o.length, (i) => i).firstWhere((i) => i != a) : -1;
-    final sayPath = it['say'] != null ? _audio(s, widget.book, it, 'audio', it['say'].toString(), 'say') : null;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _kind(context, it['t'] == 'fill' ? 'أكمل الجملة' : (it['q'] != null ? 'اختر الإجابة الصحيحة' : 'استمع واختر')),
-      if (it['img'] != null) Center(child: PackImage(widget.book, it['img'] as String?, size: 120)),
-      Row(children: [
-        if (it['q'] != null) Expanded(child: Text(it['q'].toString(), textDirection: TextDirection.ltr, style: en(context, size: 22, weight: FontWeight.w700))),
-        if (sayPath != null) Padding(padding: const EdgeInsets.all(4), child: HearButton(widget.book, sayPath, big: it['q'] == null)),
-      ]),
-      const SizedBox(height: 12),
-      for (var i = 0; i < o.length; i++)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Opacity(
-            opacity: i == hidden ? .35 : 1,
-            child: Semantics(
-              selected: _sel == i,
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(58),
+    final options = (it['o'] as List).cast<String>();
+    final answer = it['a'] as int;
+    final hidden = widget.hint > 0 && options.length > 2 ? options.indexWhere((text) => text != options[answer]) : -1;
+    final path = it['say'] == null ? null : _audio(s, widget.book, it, 'audio', it['say'].toString(), 'say');
+    final visuals = it['visuals'] as Map?;
+    Widget option(int i) {
+      final text = options[i];
+      final visual = visuals?[text] as List?;
+      final arabic = RegExp('[؀-ۿ]').hasMatch(text);
+      return Opacity(
+        opacity: i == hidden ? .35 : 1,
+        child: ExerciseTile(
+          selected: _sel == i,
+          correct: widget.locked && i == answer,
+          incorrect: widget.locked && _sel == i && i != answer,
+          semanticsLabel: visual?[1] as String?,
+          onTap: widget.locked || i == hidden
+              ? null
+              : () {
+                  setState(() => _sel = i);
+                  widget.onSelect(i);
+                },
+          child: visual == null
+              ? Align(
                   alignment: AlignmentDirectional.centerStart,
-                  backgroundColor:
-                      widget.locked ? (i == a ? context.c.successC : (i == _sel ? context.c.errorC : null)) : (_sel == i ? context.c.primaryC : null),
-                  side: BorderSide(width: 2, color: _sel == i ? Theme.of(context).colorScheme.primary : context.c.border),
-                ),
-                onPressed: widget.locked || i == hidden
-                    ? null
-                    : () {
-                        setState(() => _sel = i);
-                        widget.onSelect(i);
-                      },
-                child: Text(o[i],
-                    textDirection: RegExp(r'\p{Script=Arabic}', unicode: true).hasMatch(o[i]) ? TextDirection.rtl : TextDirection.ltr,
-                    style: RegExp(r'\p{Script=Arabic}', unicode: true).hasMatch(o[i]) ? const TextStyle(fontSize: 19) : en(context, size: 19)),
-              ),
-            ),
-          ),
+                  child: Text(text,
+                      textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
+                      style: arabic ? const TextStyle(fontSize: 19) : en(context, size: 19)))
+              : Center(
+                  child: (visual[0] as String).startsWith('studio:')
+                      ? Image.asset('assets/studio/${(visual[0] as String).substring(7)}.webp', width: 80, height: 80, excludeFromSemantics: true)
+                      : PackImage(widget.book, visual[0] as String, size: 80)),
         ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      ExerciseHeading(
+          studioLabels[it['activity']] ?? (it['t'] == 'fill' ? 'أكمل الجملة' : (it['q'] != null ? 'اختار الإجابة الصحيحة' : 'استمع واختار'))),
+      if (it['img'] != null) Center(child: PackImage(widget.book, it['img'] as String?, size: 120)),
+      if (it['speaker'] case final String speaker)
+        Text('$speaker يقول:', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700)),
+      if (it['q'] != null)
+        Container(
+          padding: it['speaker'] == null ? null : const EdgeInsets.all(13),
+          decoration: it['speaker'] == null ? null : BoxDecoration(color: studioSoft(context), borderRadius: BorderRadius.circular(19)),
+          child: Text(it['q'].toString(), textDirection: TextDirection.ltr, style: en(context, size: 24, weight: FontWeight.w700)),
+        ),
+      if (path != null)
+        it['activity'] == 'listen' || it['q'] == null
+            ? ListeningClip(widget.book, path)
+            : Align(alignment: AlignmentDirectional.centerStart, child: HearButton(widget.book, path)),
+      const SizedBox(height: 12),
+      if (visuals != null)
+        Row(children: [for (var i = 0; i < options.length; i++) Expanded(child: Padding(padding: const EdgeInsets.all(4), child: option(i)))])
+      else
+        for (var i = 0; i < options.length; i++) Padding(padding: const EdgeInsets.only(bottom: 10), child: option(i)),
     ]);
   }
 }
@@ -362,7 +383,11 @@ class _OrderState extends State<_Order> {
     if (widget.hint > 0 && old.hint == 0 && chosen.isEmpty) {
       final first = norm(widget.it['a'].toString().split(' ').first);
       final idx = List.generate(w.length, (i) => i).firstWhere((i) => norm(w[i]) == first, orElse: () => -1);
-      if (idx >= 0) _tap(idx);
+      if (idx >= 0) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && chosen.isEmpty) _tap(idx);
+        });
+      }
     }
   }
 
@@ -405,7 +430,7 @@ class _OrderState extends State<_Order> {
 }
 
 /* ---------------- type ---------------- */
-class _Type extends StatelessWidget {
+class _Type extends ConsumerWidget {
   final Json it;
   final String book;
   final bool locked;
@@ -413,23 +438,25 @@ class _Type extends StatelessWidget {
   final ValueChanged<dynamic> onSelect;
   const _Type(this.it, this.book, this.locked, this.hint, this.onSelect);
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final a = it['a'].toString();
+    final path = it['activity'] == 'dictation' ? _audio(ref.read(servicesProvider), book, it, 'audio', it['say'].toString(), 'say') : null;
     final n = (a.length / 3).ceil().clamp(1, a.length);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _kind(context, 'اكتب الإجابة'),
+      ExerciseHeading(studioLabels[it['activity']] ?? 'اكتب الإجابة'),
+      if (path != null) ListeningClip(book, path),
       if (it['img'] != null) Center(child: PackImage(book, it['img'] as String?, size: 120)),
       Text((it['tr'] ?? '').toString(), style: const TextStyle(fontSize: 20)),
       const SizedBox(height: 12),
       TextField(
-        autofocus: true,
         enabled: !locked,
         textDirection: TextDirection.ltr,
         autocorrect: false,
         enableSuggestions: false,
         textCapitalization: TextCapitalization.none,
         style: en(context, size: 22),
-        decoration: InputDecoration(border: const OutlineInputBorder(), labelText: 'الإجابة بالإنجليزي', hintText: hint > 0 ? '${a.substring(0, n)}…' : null),
+        decoration:
+            InputDecoration(border: const OutlineInputBorder(), labelText: 'الإجابة بالإنجليزي', hintText: hint > 0 ? '${a.substring(0, n)}…' : null),
         onChanged: onSelect,
       ),
     ]);
@@ -453,42 +480,60 @@ class _MatchState extends ConsumerState<_Match> {
   final Set<int> done = {};
   int? selL, selR;
   int miss = 0;
+  bool _pending = false;
+  String _pairStatus = '';
 
   void _pick(bool isLeft, int id) {
+    if (_pending) return;
     setState(() => isLeft ? selL = id : selR = id);
     if (isLeft) ref.read(servicesProvider).audio.play(widget.book, ref.read(servicesProvider).packs.audioPath(widget.book, pairs[id][0]));
     if (selL == null || selR == null) return;
     if (selL == selR) {
       setState(() {
+        _pairStatus = 'صحيح، الزوج متطابق.';
         done.add(selL!);
         selL = selR = null;
       });
       if (done.length == pairs.length) widget.onDone(miss == 0);
     } else {
-      miss++;
-      Future.delayed(const Duration(milliseconds: 350), () {
-        if (mounted) setState(() => selL = selR = null);
+      setState(() {
+        miss++;
+        _pending = true;
+        _pairStatus = 'ما تطابقوا. جرّب كلمة تانية.';
+      });
+      Future.delayed(const Duration(milliseconds: 400), () {
+        if (mounted) {
+          setState(() {
+            _pending = false;
+            selL = selR = null;
+          });
+        }
       });
     }
   }
 
   Widget _btn(String text, bool on, bool gone, VoidCallback tap, {bool ltr = false}) => Padding(
         padding: const EdgeInsets.all(4),
-        child: OutlinedButton(
-          style:
-              OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(58), backgroundColor: on ? context.c.primaryC : (gone ? context.c.successC : null)),
-          onPressed: gone ? null : tap,
-          child: Text(text, textDirection: ltr ? TextDirection.ltr : TextDirection.rtl, style: ltr ? en(context, size: 18) : const TextStyle(fontSize: 18)),
+        child: ExerciseTile(
+          selected: on,
+          correct: gone,
+          onTap: gone || _pending ? null : tap,
+          child: Center(
+              child: Text(text,
+                  textAlign: TextAlign.center,
+                  textDirection: ltr ? TextDirection.ltr : TextDirection.rtl,
+                  style: ltr ? en(context, size: 18) : const TextStyle(fontSize: 18))),
         ),
       );
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _kind(context, 'طابق كل كلمة بمعناها'),
+        const ExerciseHeading('صِل كل زوج'),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: Column(children: [for (final i in left) _btn(pairs[i][0], selL == i, done.contains(i), () => _pick(true, i), ltr: true)])),
           Expanded(child: Column(children: [for (final i in right) _btn(pairs[i][1], selR == i, done.contains(i), () => _pick(false, i))])),
         ]),
+        if (_pairStatus.isNotEmpty) Semantics(liveRegion: true, child: Text(_pairStatus)),
       ]);
 }
 
@@ -562,38 +607,69 @@ class RecorderButton extends StatefulWidget {
 }
 
 class _RecorderButtonState extends State<RecorderButton> {
-  final _rec = AudioRecorder();
+  AudioRecorder? _rec;
   String? _path;
+  Future<void>? _operation;
+  Timer? _limit;
   bool _recording = false, _denied = false;
 
   @override
   void dispose() {
-    _rec.dispose();
-    final p = _path;
-    if (p != null) File(p).delete().catchError((_) => File(p)); // never kept, never uploaded
+    _limit?.cancel();
+    unawaited(_releaseRecording());
     super.dispose();
   }
 
-  Future<void> _toggle() async {
-    if (_recording) {
-      await _rec.stop();
-      setState(() => _recording = false);
-      return;
+  Future<void> _releaseRecording() async {
+    await _operation;
+    try {
+      await _rec?.dispose();
+    } finally {
+      final path = _path;
+      if (path != null) await File(path).delete().catchError((_) => File(path));
     }
-    if (!await _rec.hasPermission()) {
-      setState(() => _denied = true);
-      return;
-    }
-    final dir = await getTemporaryDirectory();
-    _path = '${dir.path}/self-${DateTime.now().millisecondsSinceEpoch}.m4a';
-    await _rec.start(const RecordConfig(encoder: AudioEncoder.aacLc, numChannels: 1, bitRate: 32000), path: _path!);
-    setState(() => _recording = true);
-    Future.delayed(const Duration(seconds: 4), () async {
-      if (mounted && _recording) {
-        await _rec.stop();
-        setState(() => _recording = false);
-      }
+  }
+
+  void _toggle() {
+    if (_operation != null) return;
+    setState(() {
+      _operation = _recordOrStop().whenComplete(() {
+        if (mounted) setState(() => _operation = null);
+      });
     });
+  }
+
+  Future<void> _recordOrStop() async {
+    try {
+      final recorder = _rec ??= AudioRecorder();
+      if (_recording) {
+        _limit?.cancel();
+        await recorder.stop();
+        if (mounted) setState(() => _recording = false);
+        return;
+      }
+      if (!await recorder.hasPermission()) {
+        if (mounted) setState(() => _denied = true);
+        return;
+      }
+      final dir = await getTemporaryDirectory();
+      if (!mounted) return;
+      _path ??= '${dir.path}/self-${DateTime.now().microsecondsSinceEpoch}.m4a';
+      final clip = File(_path!);
+      if (await clip.exists()) await clip.delete();
+      if (!mounted) return;
+      await recorder.start(const RecordConfig(encoder: AudioEncoder.aacLc, numChannels: 1, bitRate: 32000), path: _path!);
+      if (!mounted) return;
+      setState(() => _recording = true);
+      _limit = Timer(const Duration(seconds: 4), _toggle);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _denied = true;
+          _recording = false;
+        });
+      }
+    }
   }
 
   @override
@@ -603,12 +679,14 @@ class _RecorderButtonState extends State<RecorderButton> {
       return Column(children: [
         Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
           OutlinedButton.icon(
-              onPressed: _toggle,
+              onPressed: _operation == null ? _toggle : null,
               icon: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded),
               label: Text(_recording ? 'إيقاف' : (_path == null ? 'سجّل صوتك' : 'سجّل مرة ثانية'))),
-          if (_path != null && !_recording)
+          if (_path != null && !_recording && _operation == null)
             OutlinedButton.icon(
-                onPressed: () => ref.read(servicesProvider).audio.playFile(_path!), icon: const Icon(Icons.hearing_rounded), label: const Text('استمع لنفسك')),
+                onPressed: () => ref.read(servicesProvider).audio.playFile(_path!),
+                icon: const Icon(Icons.hearing_rounded),
+                label: const Text('استمع لنفسك')),
         ]),
         Text('التسجيل يبقى في جهازك فقط', style: TextStyle(color: context.c.text2, fontSize: 15)),
       ]);

@@ -1,9 +1,11 @@
 # إنجليزك — Android app (ENGLISHAK)
 
-Arabic-first English practice for Sudanese intermediate students (Smile 1–3). Works fully offline; no account; no ads or trackers.
+Arabic-first English practice for Sudanese intermediate students (SMILE Books 7–9). Learning works offline without an account. Optional account pairing exchanges best lesson scores and recovers a valid subscription. No ads or trackers.
 
 - Flutter app: `lib/` (Riverpod, sqflite, just_audio, record).
 - Learning engine (pure Dart, ported 1:1 from the web PHP/JS, tested): `packages/englishak_core/`.
+- In Settings, use «مزامنة التقدم» with a one-time code from the same website account. Sync and license recovery run when requested. The installation stays associated with the original learner to prevent sharing scores with another account.
+- The offline curriculum guide uses the same lesson data as the website. It includes the published unit order, ten original practice lessons and a best score saved locally for each lesson.
 - Content packs exported from the web repo (`../englishak`, `php bin/export-app-pack.php`): `assets/packs/` — all three books + common, bundled in every flavor (fully offline).
 - Flavors: `play` (Google Play: key entry only — no purchase flow, prices, website or WhatsApp mention), `direct` (website APK: also shows how to get a key + WhatsApp support).
 - Unreviewed journey facts and tips are hidden until `"approved": true` (web repo `docs/teacher-approval.md`).

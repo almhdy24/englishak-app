@@ -1,0 +1,516 @@
+{
+  "smile1": {
+    "book": 7,
+    "grade": "الأول متوسط",
+    "units": [
+      "Welcome Back!",
+      "Home Sweet Home",
+      "Learning New Things",
+      "Technology",
+      "Amazing People",
+      "The Arts",
+      "Celebrations",
+      "Travelling"
+    ],
+    "source": "https://education.sudanwiki.org/wp-content/uploads/2026/06/%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A-%D8%A7%D9%84%D8%B5%D9%81-%D8%A7%D9%84%D8%A7%D9%88%D9%84-%D9%85%D8%AA%D9%88%D8%B3%D8%B7.pdf",
+    "lesson": {
+      "id": "introductions",
+      "title": "رسالة من عطبرة",
+      "english": "A message from Atbara",
+      "reference": "You and Me",
+      "goal": "عرّف بنفسك وقل ماذا تحب أن تفعل بعد المدرسة.",
+      "words": [
+        [
+          "cousin",
+          "ابن أو بنت العم أو الخال أو العمة أو الخالة"
+        ],
+        [
+          "after school",
+          "بعد المدرسة"
+        ],
+        [
+          "hobby",
+          "هواية"
+        ]
+      ],
+      "grammar": "بعد like يمكنك استعمال فعل ينتهي بـ ing لما تتكلم عن هواية. مثال: I like playing basketball.",
+      "text": "I am Hiba. I live in Atbara. On Fridays, I play basketball with my cousin. What do you like doing after school?",
+      "speak": "عرّف بنفسك في ثلاث جمل. اذكر اسمك ومدينتك وهوايتك.",
+      "questions": [
+        {
+          "prompt": "What does Hiba do on Fridays?",
+          "options": [
+            "She reads a book.",
+            "She plays basketball.",
+            "She rides a bike."
+          ],
+          "answer": 1,
+          "why": "هبة قالت إنها تلعب كرة السلة يوم الجمعة."
+        },
+        {
+          "prompt": "I like ___ basketball.",
+          "options": [
+            "play",
+            "plays",
+            "playing"
+          ],
+          "answer": 2,
+          "why": "playing تصف النشاط الذي تحبّه هبة."
+        }
+      ]
+    }
+  },
+  "smile2": {
+    "book": 8,
+    "grade": "الثاني متوسط",
+    "units": [
+      "Environment",
+      "Stay Healthy",
+      "Amazing Places",
+      "School Time",
+      "Animals and Nature",
+      "The Universe",
+      "Sport and Health",
+      "Looking Back"
+    ],
+    "source": "https://www.mdl.edu.sd/img/bookpdf/%20%D8%A7%D9%84%D8%AA%D9%84%D9%85%D9%8A%D8%B0%20%D8%AB%D8%A7%D9%86%D9%8A%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7_1695566083.pdf",
+    "lesson": {
+      "id": "garden",
+      "title": "ماء لحديقة المدرسة",
+      "english": "Water for the school garden",
+      "reference": "Drought",
+      "goal": "صف نقص الماء واشرح كيف تساعد الأوراق الجافة في إبقاء التربة رطبة.",
+      "words": [
+        [
+          "seedling",
+          "شتلة صغيرة"
+        ],
+        [
+          "damp",
+          "رطب قليلاً"
+        ],
+        [
+          "soil",
+          "تربة"
+        ]
+      ],
+      "grammar": "استخدم not enough لما الكمية ما تكفي، وtoo much إذا كانت زائدة مع اسم غير معدود مثل water.",
+      "text": "Maha checks the school garden. There is not enough water for the seedlings. Her class puts dry leaves around the plants to keep the soil damp.",
+      "speak": "قل لصديقك ماذا فعل صف مها ولماذا. ابدأ بـ They put dry leaves …",
+      "questions": [
+        {
+          "prompt": "Why does the class put dry leaves around the plants?",
+          "options": [
+            "To keep the soil damp.",
+            "To get more sunlight.",
+            "To make the plants taller."
+          ],
+          "answer": 0,
+          "why": "وضعوا الأوراق الجافة حول النباتات عشان التربة تظل رطبة."
+        },
+        {
+          "prompt": "There is ___ water. The seedlings need more.",
+          "options": [
+            "too much",
+            "not enough",
+            "enough"
+          ],
+          "answer": 1,
+          "why": "النباتات تحتاج ماءً أكثر، لذلك الكمية الحالية غير كافية."
+        }
+      ]
+    },
+    "additional": [
+      {
+        "unit": 2,
+        "id": "handwash",
+        "title": "نظافة اليدين في المدرسة",
+        "english": "Clean hands at school",
+        "reference": "Hand Washing",
+        "goal": "رتّب عادات النظافة باستعمال before وafter.",
+        "words": [
+          [
+            "soap",
+            "صابون"
+          ],
+          [
+            "rinse",
+            "يشطف"
+          ],
+          [
+            "before",
+            "قبل"
+          ]
+        ],
+        "grammar": "في Wash your hands before you eat يأتي غسل اليدين أولاً. في Wash your hands after you play يأتي اللعب أولاً.",
+        "text": "After their games lesson, the pupils go to the tap. Reem washes her hands with soap before she eats her sandwich. Then she rinses her hands with clean water.",
+        "speak": "اذكر عادة صحيّة. استعمل before أو after.",
+        "questions": [
+          {
+            "prompt": "What does Reem do before eating?",
+            "options": [
+              "She reads a book.",
+              "She washes her hands.",
+              "She goes home."
+            ],
+            "answer": 1,
+            "why": "ريم تغسل يديها بالصابون قبل أن تأكل."
+          },
+          {
+            "prompt": "Wash your hands ___ you eat.",
+            "options": [
+              "before",
+              "under",
+              "between"
+            ],
+            "answer": 0,
+            "why": "before تربط غسل اليدين بالحدث الذي يأتي بعده، وهو الأكل."
+          }
+        ]
+      },
+      {
+        "unit": 3,
+        "id": "suakin",
+        "title": "بطاقة من سواكن",
+        "english": "A card from Suakin",
+        "reference": "Around My Country",
+        "goal": "استخرج معلومة من بطاقة سياحية قصيرة وصف مكاناً على الخريطة.",
+        "words": [
+          [
+            "coast",
+            "ساحل"
+          ],
+          [
+            "port",
+            "ميناء"
+          ],
+          [
+            "shore",
+            "شاطئ"
+          ]
+        ],
+        "grammar": "استخدم on the coast للموقع على الساحل وnear للشيء القريب من مكان آخر.",
+        "text": "Our school club is making a map of places to visit in Sudan. I chose Suakin. It is an old port on the Red Sea coast. I drew a little boat near the shore on my card.",
+        "speak": "اختر مكاناً في السودان وصف موقعه بجملة إنجليزية واحدة.",
+        "questions": [
+          {
+            "prompt": "Which place did the pupil choose?",
+            "options": [
+              "Atbara.",
+              "Suakin.",
+              "Kassala."
+            ],
+            "answer": 1,
+            "why": "اختار التلميذ سواكن ووضعها على خريطة النادي."
+          },
+          {
+            "prompt": "The boat is ___ the shore.",
+            "options": [
+              "during",
+              "since",
+              "near"
+            ],
+            "answer": 2,
+            "why": "near تعني قريباً من الشاطئ."
+          }
+        ]
+      },
+      {
+        "unit": 4,
+        "id": "new-class",
+        "title": "أول يوم في الفصل",
+        "english": "A new classmate",
+        "reference": "Making Friends",
+        "goal": "استعمل سؤالاً قصيراً في نهاية الجملة للتأكّد من المعلومة.",
+        "words": [
+          [
+            "classmate",
+            "زميل في الفصل"
+          ],
+          [
+            "seat",
+            "مقعد"
+          ],
+          [
+            "new",
+            "جديد"
+          ]
+        ],
+        "grammar": "بعد جملة مثبتة فيها am أو is أو are يكون السؤال القصير غالباً منفياً. بعد you are نستعمل aren’t you?",
+        "text": "A new pupil stands by the classroom door. Saad asks, ‘You’re in our class, aren’t you?’ The pupil says yes. Saad shows him a free seat beside the window.",
+        "speak": "رحّب بزميل جديد واسأله سؤالاً قصيراً للتأكد من شيء تعرفه.",
+        "questions": [
+          {
+            "prompt": "Where is the free seat?",
+            "options": [
+              "Beside the window.",
+              "Behind the school.",
+              "Near the gate."
+            ],
+            "answer": 0,
+            "why": "المقعد الفاضي بجوار الشباك."
+          },
+          {
+            "prompt": "You’re in my class, ___?",
+            "options": [
+              "isn’t it",
+              "aren’t you",
+              "are we"
+            ],
+            "answer": 1,
+            "why": "الضمير you والفعل are يرجعان في السؤال القصير بصيغة aren’t you."
+          }
+        ]
+      },
+      {
+        "unit": 5,
+        "id": "red-sea",
+        "title": "حيوانات البحر الأحمر",
+        "english": "Two Red Sea animals",
+        "reference": "Strange Animals",
+        "goal": "قارن بين حيوانين باستعمال صفة مقارنة متبوعة بـ than.",
+        "words": [
+          [
+            "octopus",
+            "أخطبوط"
+          ],
+          [
+            "crab",
+            "سلطعون"
+          ],
+          [
+            "shell",
+            "صدفة أو قشرة صلبة"
+          ]
+        ],
+        "grammar": "مع small نقول smaller than، ومع colourful نقول more colourful than. تأتي than قبل الشيء الذي نقارن به.",
+        "text": "Lina draws two Red Sea animals for a poster. In her drawing, the crab is smaller than the octopus. She uses two colours for the crab and four for the octopus.",
+        "speak": "قارن بين حيوانين تعرفهما. ابدأ بـ One animal is … than the other.",
+        "questions": [
+          {
+            "prompt": "Which animal is smaller in Lina’s picture?",
+            "options": [
+              "The crab.",
+              "The octopus.",
+              "The dolphin."
+            ],
+            "answer": 0,
+            "why": "في رسم لينا السلطعون أصغر من الأخطبوط."
+          },
+          {
+            "prompt": "The octopus in the drawing is ___ colourful than the crab.",
+            "options": [
+              "most",
+              "more",
+              "many"
+            ],
+            "answer": 1,
+            "why": "more + colourful + than صيغة المقارنة هنا."
+          }
+        ]
+      },
+      {
+        "unit": 6,
+        "id": "night",
+        "title": "سماء القرية ليلاً",
+        "english": "A night under the stars",
+        "reference": "The Night Sky",
+        "goal": "التقط تفاصيل عن مراقبة السماء واستعمل سؤالاً قصيراً مع الماضي البسيط.",
+        "words": [
+          [
+            "night sky",
+            "سماء الليل"
+          ],
+          [
+            "meteor",
+            "شهاب"
+          ],
+          [
+            "bright",
+            "لامع"
+          ]
+        ],
+        "grammar": "بعد جملة مثبتة فيها فعل مثل saw، استخدم didn’t ثم الضمير في السؤال القصير للتأكّد من المعلومة.",
+        "text": "Last night, Asma and her brother looked at the sky from their courtyard. Asma saw a bright line in the sky. Her brother asked, ‘You saw the meteor too, didn’t you?’ Asma nodded.",
+        "speak": "صف شيئاً رأيته في السماء واسأل صديقك إن كان رآه أيضاً.",
+        "questions": [
+          {
+            "prompt": "Where did Asma look at the sky from?",
+            "options": [
+              "The school roof.",
+              "A boat.",
+              "Her courtyard."
+            ],
+            "answer": 2,
+            "why": "كانت أسماء في حوش البيت."
+          },
+          {
+            "prompt": "You saw the meteor, ___?",
+            "options": [
+              "don’t you",
+              "didn’t you",
+              "wasn’t it"
+            ],
+            "answer": 1,
+            "why": "saw فعل في الماضي، لذلك نستخدم didn’t you."
+          }
+        ]
+      },
+      {
+        "unit": 7,
+        "id": "game-rules",
+        "title": "قواعد لعبة الحجلة",
+        "english": "Rules for hopscotch",
+        "reference": "Traditional Games in Sudan",
+        "goal": "اشرح قواعد لعبة حركة باستعمال have to وhas to.",
+        "words": [
+          [
+            "hop",
+            "يقفز على قدم واحدة"
+          ],
+          [
+            "square",
+            "مربّع"
+          ],
+          [
+            "turn",
+            "دور"
+          ]
+        ],
+        "grammar": "استخدم have to مع you وwe وthey، وhas to مع he وshe لتوضيح ما يجب فعله.",
+        "text": "Sara and her friends draw squares on the ground for hopscotch. Each player has to hop on one foot. If a player steps on a line, it is the next player’s turn.",
+        "speak": "اشرح قاعدة في لعبة تلعبها مع أصحابك. ابدأ بـ Each player has to …",
+        "questions": [
+          {
+            "prompt": "What happens when a player steps on a line?",
+            "options": [
+              "The game ends.",
+              "They draw another square.",
+              "The next player takes a turn."
+            ],
+            "answer": 2,
+            "why": "إذا داس اللاعب على الخط، يأتي دور اللاعب التالي."
+          },
+          {
+            "prompt": "Each player ___ hop on one foot.",
+            "options": [
+              "have to",
+              "has to",
+              "are to"
+            ],
+            "answer": 1,
+            "why": "Each player مفرد، لذلك نقول has to."
+          }
+        ]
+      },
+      {
+        "unit": 8,
+        "id": "healthy-habits",
+        "title": "عادات بعد التمرين",
+        "english": "After football practice",
+        "reference": "Good Health",
+        "goal": "راجع مفردات العادات اليومية وقدّم نصيحة بسيطة باستعمال should.",
+        "words": [
+          [
+            "practice",
+            "تمرين"
+          ],
+          [
+            "thirsty",
+            "عطشان"
+          ],
+          [
+            "rest",
+            "يرتاح"
+          ]
+        ],
+        "grammar": "بعد should نستخدم الفعل بصيغته الأساسية. مثال: You should rest.",
+        "text": "Yasin feels thirsty after football practice. His friend says, ‘You should drink some water.’ Yasin fills his bottle and sits in the shade for a short rest.",
+        "speak": "اذكر عادة مفيدة بعد الرياضة باستعمال You should …",
+        "questions": [
+          {
+            "prompt": "What does Yasin’s friend suggest?",
+            "options": [
+              "Drink water.",
+              "Run faster.",
+              "Put on a jacket."
+            ],
+            "answer": 0,
+            "why": "صاحبه نصحه يشرب شوية ماء."
+          },
+          {
+            "prompt": "You should ___ in the shade.",
+            "options": [
+              "resting",
+              "rests",
+              "rest"
+            ],
+            "answer": 2,
+            "why": "بعد should نكتب rest دون إضافة."
+          }
+        ]
+      }
+    ]
+  },
+  "smile3": {
+    "book": 9,
+    "grade": "الثالث متوسط",
+    "units": [
+      "People and Science",
+      "Arts and Literature",
+      "Around the World",
+      "Work and Play",
+      "Food and Health",
+      "Money and Shopping",
+      "Learning",
+      "Looking Back"
+    ],
+    "source": "https://www.mdl.edu.sd/img/bookpdf/%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%20%D8%AB%D8%A7%D9%84%D8%AB%20%D9%85%D8%AA%D9%88%D8%B3%D8%B72024%20_1725219420.pdf",
+    "lesson": {
+      "id": "science",
+      "title": "سرّ القطرات على الكوب",
+      "english": "Drops on a cold cup",
+      "reference": "What is Science?",
+      "goal": "فسّر ملاحظة من الحياة اليومية باستخدام if والمضارع البسيط.",
+      "words": [
+        [
+          "water vapour",
+          "بخار الماء"
+        ],
+        [
+          "surface",
+          "سطح"
+        ],
+        [
+          "drop",
+          "قطرة"
+        ]
+      ],
+      "grammar": "نستخدم المضارع البسيط بعد if لما نتكلم عن شرط عام. واستعمال can في النتيجة يعني أنها ممكنة، كما في هذا المثال عن تكاثف الماء.",
+      "text": "Sami holds a cold metal cup. After a minute, he sees drops on the outside. If water vapour touches a cold surface, it can turn into liquid water.",
+      "speak": "اشرح من أين تأتي القطرات. جرّب أن تبدأ بـ If water vapour touches a cold surface …",
+      "questions": [
+        {
+          "prompt": "Where does Sami see the drops?",
+          "options": [
+            "On the floor.",
+            "Inside his notebook.",
+            "On the outside of the cup."
+          ],
+          "answer": 2,
+          "why": "شاهد سامي القطرات على سطح الكوب من الخارج."
+        },
+        {
+          "prompt": "If water vapour ___ a cold surface, it can turn into liquid water.",
+          "options": [
+            "touches",
+            "touch",
+            "will touch"
+          ],
+          "answer": 0,
+          "why": "نستعمل touches هنا لأن water vapour اسم غير معدود يعامل معاملة المفرد."
+        }
+      ]
+    }
+  }
+}

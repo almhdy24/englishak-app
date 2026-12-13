@@ -89,7 +89,10 @@ class Engine {
         if (v == 1) ok++;
         if (n.streak >= mistakeClear) await store.mistakeDelete(id);
         await store.eventInc(day, 'item_correct', id, 1);
-        if (isReview) await store.eventInc(day, 'review_correct', '', 1);
+        if (isReview) {
+          await store.eventInc(day, 'review_correct', '', 1);
+          if (v == 1) await store.eventInc(day, 'review_first', id, 1);
+        }
       }
     }
     return RecordResult(ok, tot, wrong);
@@ -251,7 +254,7 @@ class Engine {
 
   /// Adaptive rule 1: the two most recent results in the unit are both 90+ and lessons remain.
   Future<bool> offerSkipCheck(String unitKey) async {
-    final rows = (await store.progressRows()).where((r) => r.lessonId.startsWith('$unitKey-l')).toList()..sort((a, b) => b.lastAt.compareTo(a.lastAt));
+    final rows = (await store.progressRows()).where((r) => r.lastAt > 0 && r.lessonId.startsWith('$unitKey-l')).toList()..sort((a, b) => b.lastAt.compareTo(a.lastAt));
     if (rows.length < 2 || rows[0].best < 90 || rows[1].best < 90) return false;
     final s = await unitState(unitKey);
     return s != null && s.open && s.unpassed.isNotEmpty;
@@ -304,8 +307,9 @@ class Engine {
         final items = reviewReady(itemsByIds(await mistakeItemIds(unitKey: uk)));
         return Session(mode, uk ?? '', 'دفتر الأخطاء', items, empty: items.isEmpty);
       case 'challenge':
+      case 'exam':
         final s = await unitState(key);
-        if (s == null || !s.open || !s.challengeOpen) return null;
+        if (s == null || !s.open || (mode == 'challenge' && !s.challengeOpen)) return null;
         final all = content.unitGradedItems(key, exclude: {'match'});
         const want = {'choice': 4, 'fill': 4, 'order': 3, 'type': 3};
         final by = <String, List<Json>>{};
@@ -318,7 +322,8 @@ class Engine {
           items.addAll(rest.take(14 - items.length));
         }
         items.shuffle(rng);
-        return Session(mode, key, 'تحدي الوحدة ${s.ref.no}: ${s.ref.unit['title_ar']}', items, timer: 600);
+        final title = mode == 'exam' ? 'امتحان تدريب · الوحدة' : 'تحدي الوحدة';
+        return Session(mode, key, '$title ${s.ref.no}: ${s.ref.unit['title_ar']}', items, timer: 600);
       case 'skipcheck':
         final s = await unitState(key);
         if (s == null || !s.open || s.unpassed.isEmpty) return null;
@@ -354,7 +359,7 @@ class Engine {
       {String? game, int points = 0}) async {
     UnitState? s;
     var ans = answers;
-    if (mode == 'challenge' || mode == 'skipcheck') {
+    if (['challenge', 'exam', 'skipcheck'].contains(mode)) {
       s = await unitState(key);
       if (s == null || !s.open) throw StateError('locked');
       ans = answers.where((a) => content.itemFind(a.$1)?.unitKey == key).toList();
@@ -385,6 +390,8 @@ class Engine {
           skipped = s.unpassed.length;
         }
         await markPracticeDay(r.correct * 5);
+      case 'exam':
+        if (r.total > 0) await markPracticeDay(r.correct * 5);
       case 'warmup':
         if (r.total > 0) await markPracticeDay(0);
       case 'game':

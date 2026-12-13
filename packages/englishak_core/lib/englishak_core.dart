@@ -13,3 +13,4 @@ export 'src/week.dart';
 export 'src/fix_sentence.dart';
 export 'src/license.dart';
 export 'src/pack_crypto.dart';
+export 'src/activities.dart';

@@ -3,15 +3,21 @@ import 'dart:convert';
 
 import 'package:englishak_core/englishak_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services.dart';
+import '../../core/feedback.dart';
+import '../../core/learning_profile.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../games/games_screen.dart';
 import '../journey/journey_screen.dart';
 import 'challenge_screen.dart';
 import 'item_views.dart';
+import 'exercise_views.dart';
+
+final _studioCatalog = rootBundle.loadString('assets/studio/activities.json').then((json) => jsonDecode(json) as Map<String, dynamic>);
 
 String bookOfItem(Map<String, dynamic> it, String fallback) {
   final id = it['id'] as String?;
@@ -29,7 +35,7 @@ class LessonScreen extends ConsumerStatefulWidget {
   ConsumerState<LessonScreen> createState() => _LessonScreenState();
 }
 
-enum _Phase { loading, answer, checked, info, done, empty, locked }
+enum _Phase { loading, answer, checked, info, saving, done, empty, locked }
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
   late final AppServices s = ref.read(servicesProvider);
@@ -82,6 +88,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       _book = found.unit.book['id'] as String;
       _title = found.lesson['title_ar'] as String;
       items = s.packs.content.lessonItems(found.unit.key, found.lesson['id'] as String);
+      await s.db.set('resume_lesson', widget.keyId);
+      if (!mounted) return;
     } else {
       final sess = await e.buildSession(widget.mode, widget.keyId);
       if (sess == null) {
@@ -98,12 +106,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       items = sess.items;
       if (widget.mode == 'challenge' && widget.timer) _startTimer(sess.timer);
     }
+    final catalog = await _studioCatalog;
+    if (!mounted) return;
     for (var i = 0; i < items.length; i++) {
-      final c = shuffledOptions(jsonDecode(jsonEncode(items[i])) as Map<String, dynamic>, s.rng);
+      final item = studioItem(catalog, jsonDecode(jsonEncode(items[i])) as Map<String, dynamic>);
+      final c = shuffledOptions(item, s.rng);
       c['_idx'] = i;
       _all.add(c);
     }
-    _queue.addAll(_all);
+    _queue.addAll(studioSequence(catalog, _isLesson ? widget.keyId : '', _all));
     _total = _all.length;
     _graded = _all.where(isGraded).length;
     if (_isLesson) await _restorePartial();
@@ -160,6 +171,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 
   /* ---------- flow ---------- */
   void _show() {
+    if (!mounted) return;
     if (_queue.isEmpty) {
       _finish();
       return;
@@ -187,6 +199,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   String _correctText(Map<String, dynamic> it) {
+    if (it['t'] == 'tiles' || it['t'] == 'sort') return studioCorrect(it);
     if (it['t'] == 'order' || it['t'] == 'type') return it['a'].toString();
     if (it['o'] is List && it['a'] is int) return (it['o'] as List)[it['a'] as int].toString();
     if (it['pairs'] is List && (it['pairs'] as List).isNotEmpty) return ((it['pairs'] as List).first as List).first.toString();
@@ -197,6 +210,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final it = _cur!;
     bool ok;
     switch (it['t']) {
+      case 'tiles':
+      case 'sort':
+        ok = studioChecks(it, _selected);
       case 'order':
         ok = checkOrder(it, (_selected as List<int>?) ?? const []);
       case 'type':
@@ -205,12 +221,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         ok = _selected == it['a'];
     }
     _tries++;
+    ref.read(feedbackProvider).play(ok ? Cue.correct : Cue.incorrect);
     _resolve(ok);
   }
 
   /// Shared by check() and the match widget.
   void _resolve(bool ok) {
     final it = _cur!;
+    final explanation = it['why_ar'];
     setState(() {
       _phase = _Phase.checked;
       _feedbackOk = ok;
@@ -226,14 +244,20 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         _award(it, false);
         _mistakes.add(_correctText(it));
         _queue.removeAt(0);
-        _queue.add({...it, '_retry': true});
+        if (widget.mode == 'exam') {
+          _cleared++;
+        } else {
+          _queue.add({...it, '_retry': true});
+        }
         _queue.insert(0, {...it, '_done': true});
       }
+      if (explanation is String) _feedback = '$_feedback\n$explanation';
     });
     _savePartial();
   }
 
   void _matchDone(bool firstOk) {
+    ref.read(feedbackProvider).play(Cue.match);
     _tries = 1;
     if (firstOk) {
       _resolve(true);
@@ -244,6 +268,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         _phase = _Phase.checked;
         _feedbackOk = true;
         _feedback = 'أكملت المطابقة';
+        final explanation = it['why_ar'];
+        if (explanation is String) _feedback = '$_feedback\n$explanation';
         _award(it, false);
         _queue.removeAt(0);
         _cleared++;
@@ -258,7 +284,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     setState(() {
       _mistakes.add(_correctText(it));
       _queue.removeAt(0);
-      if (it['_skipped'] != true) {
+      if (widget.mode != 'exam' && it['_skipped'] != true) {
         _queue.add({...it, '_skipped': true, '_retry': true});
       } else {
         _cleared++; // second skip: move on so the student is never stuck
@@ -273,6 +299,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   void _next() {
+    ref.read(feedbackProvider).play(Cue.tap);
     if (_phase == _Phase.info) {
       _queue.removeAt(0);
       _cleared++;
@@ -293,14 +320,22 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   Future<void> _finish() async {
+    if (_phase == _Phase.saving || _phase == _Phase.done) return;
+    setState(() => _phase = _Phase.saving);
     _ticker?.cancel();
-    await s.db.remove(_partialKey);
     final score = lessonScore(_gradedFirst, _graded);
+    final effects = ref.read(feedbackProvider);
     final list = [for (final e in _answers.entries) (e.key, e.value)];
     Map<String, dynamic> r = {'score': score};
     try {
       if (_isLesson) {
+        final before = await s.store.bestScore(widget.keyId);
         final x = await s.engine.saveLesson(widget.keyId, score, list);
+        r['newMastery'] = score >= 90 && (before ?? 0) < 90;
+        if (r['newMastery'] == true) {
+          final mastered = (await s.store.progressRows()).where((row) => row.best >= 90).length;
+          r['newLevel'] = await levelMilestone(mastered);
+        }
         r.addAll({'xp': x.xp, 'stars': x.stars, 'offerSkip': x.offerSkip, 'challengeOpen': x.challengeOpen, 'stamp': x.stamp, 'warmup': x.warmup});
       } else {
         final x = await s.engine.finishSession(widget.mode, widget.keyId, list);
@@ -308,10 +343,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         r['dueLeft'] = await s.store.dueCount(s.license.now());
       }
       r['week'] = await s.engine.week();
+      if (_isLesson) {
+        await s.db.remove(_partialKey);
+        if (await s.db.get('resume_lesson') == widget.keyId) await s.db.remove('resume_lesson');
+      }
     } catch (_) {
       r['error'] = true;
     }
     if (!mounted) return;
+    final cue = r['stampNew'] == true
+        ? Cue.achievement
+        : r['newMastery'] == true
+            ? Cue.milestone
+            : widget.mode == 'exam'
+                ? Cue.results
+                : score >= 90
+                    ? Cue.celebration
+                    : Cue.complete;
+    effects.play(cue, then: ((r['xp'] as int?) ?? 0) > 0 ? Cue.xp : null);
     bumpRefresh(ref);
     setState(() {
       _result = r;
@@ -320,6 +369,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   Future<bool> _confirmExit() async {
+    if (_phase == _Phase.saving) return false;
     if (_phase == _Phase.done || _cleared == 0 || _queue.isEmpty) return true;
     final leave = await confirmDialog(context, 'تخرج من الدرس؟', 'تقدّمك الجزئي محفوظ على هذا الجهاز.', yes: 'خروج', no: 'كمّل');
     if (leave) await _savePartial();
@@ -330,41 +380,64 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     final progress = _total == 0 ? 0.0 : (_cleared / _total).clamp(0.0, 1.0);
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        if (await _confirmExit() && context.mounted) Navigator.of(context).pop();
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(_title, style: const TextStyle(fontSize: 18)),
-          actions: [
-            if (_ticker != null || (widget.timer && _timeLeft == 0 && _phase != _Phase.done))
-              TextButton(
-                onPressed: () => setState(() => _timerHidden = !_timerHidden),
-                child: Text(
-                    _timerHidden ? '⏱' : (_timeLeft > 0 ? '${_timeLeft ~/ 60}:${(_timeLeft % 60).toString().padLeft(2, '0')}' : 'انتهى الوقت، أكمل براحتك'),
-                    textDirection: TextDirection.ltr),
-              ),
-          ],
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(8),
-            child: Semantics(
-              label: 'تقدم الدرس ${(progress * 100).round()}٪',
-              child: LinearProgressIndicator(value: progress, minHeight: 8, backgroundColor: context.c.surface2),
-            ),
-          ),
-        ),
-        body: SafeArea(child: _body(context)),
-        bottomNavigationBar: _footer(context),
-      ),
-    );
+    return Theme(
+        data: studioTheme(Theme.of(context)),
+        child: Builder(
+            builder: (context) => PopScope(
+                  canPop: false,
+                  onPopInvokedWithResult: (didPop, _) async {
+                    if (didPop) return;
+                    if (await _confirmExit() && context.mounted) Navigator.of(context).pop();
+                  },
+                  child: Scaffold(
+                    appBar: AppBar(
+                      title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(_title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 16)),
+                        if (_total > 0 && _phase != _Phase.done)
+                          Text('${arNum((_cleared + 1).clamp(1, _total))} من ${arNum(_total)}', style: const TextStyle(fontSize: 12)),
+                      ]),
+                      actions: [
+                        const AudioSpeedMenu(),
+                        if (_ticker != null || (widget.timer && _timeLeft == 0 && _phase != _Phase.done))
+                          TextButton(
+                            onPressed: () => setState(() => _timerHidden = !_timerHidden),
+                            child: Text(
+                                _timerHidden
+                                    ? '⏱'
+                                    : (_timeLeft > 0
+                                        ? '${_timeLeft ~/ 60}:${(_timeLeft % 60).toString().padLeft(2, '0')}'
+                                        : 'انتهى الوقت، أكمل براحتك'),
+                                textDirection: TextDirection.ltr),
+                          ),
+                      ],
+                      bottom: PreferredSize(
+                        preferredSize: const Size.fromHeight(18),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween(end: progress),
+                            duration: reduceFeedbackMotion(context, ref) ? Duration.zero : const Duration(milliseconds: 220),
+                            builder: (context, value, _) => LinearProgressIndicator(
+                              semanticsLabel: 'تقدم الدرس',
+                              value: value,
+                              minHeight: 11,
+                              borderRadius: BorderRadius.circular(30),
+                              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    body: SafeArea(child: _body(context)),
+                    bottomNavigationBar: _footer(context),
+                  ),
+                )));
   }
 
   Widget _body(BuildContext context) {
     switch (_phase) {
       case _Phase.loading:
+      case _Phase.saving:
         return const Center(child: CircularProgressIndicator());
       case _Phase.locked:
         return _Message(widget.mode == 'challenge' ? 'التحدي يفتح بعد اجتياز كل دروس الوحدة (٦٠٪ فأكثر).' : s.strings.lockedUnit);
@@ -381,30 +454,37 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       default:
         final it = _cur!;
         final book = bookOfItem(it, _book);
-        return ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            ItemView(
-              key: ValueKey('item$_render'),
-              item: it,
-              book: book,
-              locked: _phase == _Phase.checked,
-              hintLevel: _hintLevel,
-              onSelect: (v) => setState(() => _selected = v),
-              onMatchDone: _matchDone,
-            ),
-            if (_combo >= 3 && _phase == _Phase.checked && _feedbackOk)
-              Center(child: Text('${arNum(_combo)} صح متتالية', style: TextStyle(color: context.c.success))),
-          ],
-        );
+        return Center(
+            child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 620),
+                child: ListView(
+                  key: ValueKey(_render),
+                  padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+                  children: [
+                    ItemView(
+                      key: ValueKey('item$_render'),
+                      item: it,
+                      book: book,
+                      locked: _phase == _Phase.checked,
+                      hintLevel: _hintLevel,
+                      onSelect: (v) => setState(() => _selected = v),
+                      onMatchDone: _matchDone,
+                    ),
+                    if (_combo >= 3 && _phase == _Phase.checked && _feedbackOk)
+                      Center(child: Text('${arNum(_combo)} صح متتالية', style: TextStyle(color: context.c.success))),
+                  ],
+                )));
     }
   }
 
   Widget? _footer(BuildContext context) {
-    if (_phase == _Phase.done || _phase == _Phase.loading || _phase == _Phase.locked || _phase == _Phase.empty) return null;
+    if (_phase == _Phase.done || _phase == _Phase.loading || _phase == _Phase.saving || _phase == _Phase.locked || _phase == _Phase.empty) {
+      return null;
+    }
     final it = _cur!;
     final checked = _phase == _Phase.checked;
     final canCheck = switch (it['t']) {
+      'tiles' || 'sort' => studioReady(it, _selected),
       'order' => (_selected as List<int>?)?.length == (it['w'] as List).length,
       'type' => norm((_selected as String?) ?? '').isNotEmpty,
       'match' => false,
@@ -416,25 +496,37 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       padding: EdgeInsets.fromLTRB(16, 10, 16, 10 + MediaQuery.of(context).padding.bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (_feedback != null)
-          Semantics(
-            liveRegion: true,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child:
-                  Text(_feedback!, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: _feedbackOk ? context.c.onSuccessC : context.c.onErrorC)),
+          TweenAnimationBuilder<double>(
+            key: ValueKey(_render),
+            duration: reduceFeedbackMotion(context, ref) ? Duration.zero : const Duration(milliseconds: 220),
+            tween: Tween(begin: .65, end: 1),
+            builder: (context, opacity, child) => Opacity(opacity: opacity, child: child),
+            child: Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(children: [
+                  Image.asset(_feedbackOk ? 'assets/studio/sidr-cheer.webp' : 'assets/studio/sidr-think.webp',
+                      width: 54, height: 44, excludeFromSemantics: true),
+                  const SizedBox(width: 7),
+                  Expanded(
+                      child: Text(_feedback!,
+                          style:
+                              TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: _feedbackOk ? context.c.onSuccessC : context.c.onErrorC))),
+                ]),
+              ),
             ),
           ),
         if (_hintUsed && !checked)
           Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child:
-                  Text('تلميح: الإجابة الصحيحة بعده لا تُرقّي الكلمة في المراجعة، لكنها تُحسب صحيحة.', style: TextStyle(color: context.c.text2, fontSize: 15))),
+              child: Text('تلميح: الإجابة الصحيحة بعده لا تُرقّي الكلمة في المراجعة، لكنها تُحسب صحيحة.',
+                  style: TextStyle(color: context.c.text2, fontSize: 15))),
         Row(children: [
           if (!checked && _phase == _Phase.answer && it['t'] != 'match') ...[
-            OutlinedButton(onPressed: _skip, child: const Text('تخطي')),
-            const SizedBox(width: 8),
-            OutlinedButton(onPressed: _hintUsed ? null : _hint, child: const Text('تلميح')),
-            const SizedBox(width: 8),
+            TextButton(onPressed: _skip, child: const Text('تخطي')),
+            if (!['tiles', 'sort'].contains(it['t'])) TextButton(onPressed: _hintUsed ? null : _hint, child: const Text('تلميح')),
+            const SizedBox(width: 4),
           ],
           Expanded(
             child: FilledButton(
@@ -482,7 +574,8 @@ class _ResultView extends ConsumerWidget {
     final stars = starsFor(score);
     final isLesson = mode == 'lesson';
     final head = switch (mode) {
-      'lesson' => score >= 90 ? 'ممتاز، أتقنت الدرس!' : (score >= 70 ? 'أحسنت!' : (score >= 60 ? 'جيد، أكملت الدرس!' : 'قرّبت! مراجعة قصيرة ثم نعيد الدرس')),
+      'lesson' =>
+        score >= 90 ? 'ممتاز، أتقنت الدرس!' : (score >= 70 ? 'أحسنت!' : (score >= 60 ? 'جيد، أكملت الدرس!' : 'قرّبت! مراجعة قصيرة ثم نعيد الدرس')),
       'challenge' => result['passed'] == true ? 'نجحت في التحدي!' : 'محاولة جيدة! راجع النقاط الضعيفة وجرّب مرة ثانية',
       'skipcheck' => result['passed'] == true ? 'ممتاز! تقدر تتخطى الدروس الباقية' : 'كمّل الدروس بالترتيب، تقدمك ممتاز',
       'warmup' => 'يلا نعيد الدرس!',
@@ -494,19 +587,23 @@ class _ResultView extends ConsumerWidget {
     final next = isLesson ? s.packs.content.parseLessonId(keyId)?.next : null;
     final unitKey = isLesson ? keyId.substring(0, keyId.lastIndexOf('-')) : keyId;
     final uniq = mistakes.toSet().where((m) => m.isNotEmpty).take(8).toList();
-    return ListView(
+    final view = ListView(
         padding: const EdgeInsets.all(20),
         children: [
           if (isLesson || mode == 'challenge') Center(child: Stars(stars, size: 48)),
           const SizedBox(height: 8),
+          Image.asset(score >= 70 ? 'assets/studio/sidr-cheer.webp' : 'assets/studio/sidr-think.webp', height: 84, excludeFromSemantics: true),
           Text(head, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
           Text('النتيجة: ${arNum(score)}٪', textAlign: TextAlign.center, style: TextStyle(color: context.c.text2)),
+          if (result['newLevel'] case final String level) _Banner('وصلت لمستوى $level!', context.c.rewardC),
           if (result['xp'] != null) Text('+${arNum(result['xp'] as int)} ${s.strings.s('MC_POINTS')}', textAlign: TextAlign.center),
           if (week != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                  week.met ? 'حققت هدف الأسبوع (${arNum(week.days)} أيام)، ما شاء الله!' : 'هذا الأسبوع: ${arNum(week.days)} من ${arNum(week.goal)} أيام تدريب',
+                  week.met
+                      ? 'حققت هدف الأسبوع (${arNum(week.days)} أيام)، ما شاء الله!'
+                      : 'هذا الأسبوع: ${arNum(week.days)} من ${arNum(week.goal)} أيام تدريب',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: context.c.success, fontWeight: FontWeight.w700)),
             ),
@@ -514,7 +611,8 @@ class _ResultView extends ConsumerWidget {
           if (mode == 'challenge' && result['stampNew'] == true) _Banner('كسبت ختم الوحدة في رحلتك عبر السودان!', context.c.rewardC),
           if (mode == 'skipcheck' && result['passed'] == true)
             _Banner('تم اعتماد ${arNum(result['skipped'] as int)} دروس. تقدر ترجع لها في أي وقت.', context.c.primaryC),
-          if (isLesson && result['offerSkip'] == true) _Banner('مستواك عالي في الوحدة دي! جرّب اختبار سريع لتتخطى الدروس الباقية.', context.c.primaryC),
+          if (isLesson && result['offerSkip'] == true)
+            _Banner('مستواك عالي في الوحدة دي! جرّب اختبار سريع لتتخطى الدروس الباقية.', context.c.primaryC),
           if (isLesson && result['challengeOpen'] == true && result['stamp'] != true)
             _Banner('أكملت كل دروس الوحدة! تحدي الوحدة مفتوح الآن.', context.c.rewardC),
           if (weak.isNotEmpty) ...[
@@ -538,7 +636,7 @@ class _ResultView extends ConsumerWidget {
             FilledButton(onPressed: () => _go(context, LessonScreen(mode: 'lesson', keyId: next)), child: const Text('الدرس التالي')),
           if (mode == 'warmup' && then != null)
             FilledButton(onPressed: () => _go(context, LessonScreen(mode: 'lesson', keyId: then!)), child: const Text('ابدأ الدرس الآن')),
-          if (mode == 'challenge' && weak.isNotEmpty)
+          if ((mode == 'challenge' || mode == 'exam') && weak.isNotEmpty)
             OutlinedButton(onPressed: () => _go(context, LessonScreen(mode: 'mistakes', keyId: keyId)), child: const Text('راجع نقاط الضعف')),
           if (mode == 'challenge' && result['passed'] == true)
             FilledButton(onPressed: () => _go(context, JourneyScreen(book: book)), child: const Text('شوف رحلتك')),
@@ -548,7 +646,47 @@ class _ResultView extends ConsumerWidget {
           const SizedBox(height: 8),
           OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('رجوع')),
         ].map((w) => w is FilledButton || w is OutlinedButton ? Padding(padding: const EdgeInsets.only(top: 8), child: w) : w).toList());
+    return Stack(children: [view, if (score >= 70 && !reduceFeedbackMotion(context, ref)) const Positioned.fill(child: _LessonConfetti())]);
   }
+}
+
+class _LessonConfetti extends StatelessWidget {
+  const _LessonConfetti();
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+        child: RepaintBoundary(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 850),
+            builder: (context, value, _) => CustomPaint(painter: _ConfettiPaint(value), size: Size.infinite),
+          ),
+        ),
+      );
+}
+
+class _ConfettiPaint extends CustomPainter {
+  final double t;
+  const _ConfettiPaint(this.t);
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t >= 1) return;
+    const colors = [Color(0xFF8865E5), Color(0xFFE2804E), Color(0xFF198C77), Color(0xFFF7B935)];
+    final pen = Paint();
+    for (var i = 0; i < 24; i++) {
+      final vx = ((i * 37) % 31 - 15) * .033;
+      final px = size.width * (.5 + vx * t);
+      final py = size.height * (.18 - (.16 + (i % 4) * .02) * t + (.5 + (i % 5) * .035) * t * t);
+      pen.color = colors[i % colors.length].withAlpha((255 * (1 - t)).round());
+      canvas.save();
+      canvas.translate(px, py);
+      canvas.rotate(i + t * 6);
+      canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(-3, -4, 6, 8), const Radius.circular(1)), pen);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ConfettiPaint oldDelegate) => oldDelegate.t != t;
 }
 
 class _Banner extends StatelessWidget {

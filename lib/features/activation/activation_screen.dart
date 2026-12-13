@@ -7,7 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/config.dart';
 import '../../core/services.dart';
 import '../../core/theme.dart';
-import '../../core/widgets.dart';
+import '../settings/sync_screen.dart';
 
 /// "عندي مفتاح تفعيل": paste the key issued on the website after an approved transfer.
 /// (QR scanning was left out: the ML Kit scanner ships Google telemetry, against the no-trackers rule.)
@@ -23,22 +23,46 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
   String? _msg;
   bool _ok = false, _busy = false;
 
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _activate(String raw) async {
-    setState(() => _busy = true);
+    if (_busy) return;
+    if (raw.trim().isEmpty) {
+      setState(() {
+        _ok = false;
+        _msg = 'الصق مفتاح التفعيل أول.';
+      });
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _msg = null;
+    });
     final s = ref.read(servicesProvider);
-    final err = await s.license.activate(raw);
-    if (err == null) await s.reloadContent();
+    String? error;
+    try {
+      error = await s.license.activate(raw);
+      if (error == null) await s.reloadContent();
+    } catch (_) {
+      error = 'ما قدرنا نفتح الوحدات. جرّب التفعيل تاني.';
+    }
+    if (!mounted) return;
     bumpRefresh(ref);
     setState(() {
       _busy = false;
-      _ok = err == null;
-      _msg = err ?? 'تم التفعيل! كل الوحدات مفتوحة حتى ${arDate(s.license.license!.expires)}.';
+      _ok = error == null;
+      _msg = error ?? 'التفعيل ساري حتى ${arDate(s.license.license!.expires)}.';
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(servicesProvider);
+    ref.watch(refreshProvider);
     final lic = s.license.license;
     final st = s.license.status;
     return Scaffold(
@@ -58,12 +82,13 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
               }),
             ),
           ),
-        Text(isPlay ? 'الصق مفتاح التفعيل (يبدأ بـ EAK1).' : 'الصق مفتاح التفعيل كما وصلك على واتساب أو من موقع إنجليزك (يبدأ بـ EAK1).'),
+        const Text('الصق مفتاح التفعيل الببدأ بـ EAK1. بعد التفعيل، الدروس بتشتغل من غير نت.'),
         const SizedBox(height: 10),
         TextField(
           controller: _ctrl,
-          minLines: 3,
-          maxLines: 6,
+          minLines: 2,
+          maxLines: 4,
+          enabled: !_busy,
           textDirection: TextDirection.ltr,
           autocorrect: false,
           enableSuggestions: false,
@@ -76,7 +101,7 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
             child: OutlinedButton.icon(
               onPressed: () async {
                 final d = await Clipboard.getData(Clipboard.kTextPlain);
-                if (d?.text != null) _ctrl.text = d!.text!;
+                if (mounted && d?.text != null) _ctrl.text = d!.text!;
               },
               icon: const Icon(Icons.content_paste_rounded),
               label: const Text('لصق'),
@@ -96,20 +121,19 @@ class _ActivationScreenState extends ConsumerState<ActivationScreen> {
             ),
           ),
         const SizedBox(height: 20),
-        if (showPaymentUi) ...[
-          Text('كيف أحصل على مفتاح؟', style: Theme.of(context).textTheme.titleMedium),
-          Text('١. حوّل ${arNum(s.strings.priceSdg)} جنيه سوداني لمدة ${s.strings.periodLabel} عبر بنكك.\n'
-              '٢. ارفع صورة إشعار التحويل في صفحة الاشتراك على موقع إنجليزك.\n'
-              '٣. بعد المراجعة يصلك المفتاح على واتساب، أو انسخه من صفحة «مفتاح تطبيق الأندرويد» في الموقع.'),
-          if (onlineFeaturesConfigured)
-            TextButton(
-                onPressed: () => launchUrl(Uri.parse('$siteUrl/pay.php'), mode: LaunchMode.externalApplication),
-                child: const Text('فتح صفحة الاشتراك في الموقع')),
-          Text(s.strings.s('MC_WAIT_TIME'), style: TextStyle(color: context.c.text2)),
-          const SizedBox(height: 8),
-          const SupportBlock(),
-        ],
-        Text('المفتاح يُتحقق منه داخل الجهاز بدون إنترنت. الوحدة الأولى من كل كتاب مجانية دائماً.', style: TextStyle(color: context.c.text2, fontSize: 15)),
+        if (onlineFeaturesConfigured)
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SyncScreen())),
+            icon: const Icon(Icons.sync_rounded),
+            label: const Text('استعد اشتراكك من حسابك'),
+          ),
+        if (showPaymentUi && onlineFeaturesConfigured)
+          TextButton(
+            onPressed: () => launchUrl(Uri.parse('$siteUrl/pay.php'), mode: LaunchMode.externalApplication),
+            child: const Text('خطوات الاشتراك لولي الأمر'),
+          ),
+        const SizedBox(height: 8),
+        Text('الوحدة الأولى من كل صف متاحة مجاناً.', style: TextStyle(color: context.c.text2)),
       ]),
     );
   }

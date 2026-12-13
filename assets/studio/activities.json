@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sequences": {
+    "smile1-u1-l1": ["s1u1l1-01", "s1u1l1-02", "s1u1l1-08", "s1u1l1-03", "s1u1l1-04", "s1u1l1-07", "s1u1l1-05", "s1u1l1-09", "s1u1l1-10", "s1u1l1-06", "s1u1l1-11", "s1u1l1-12"],
+    "smile2-u1-l1": ["s2u1l1-01", "s2u1l1-02", "s2u1l1-07", "s2u1l1-03", "s2u1l1-08", "s2u1l1-10", "s2u1l1-04", "s2u1l1-05", "s2u1l1-09", "s2u1l1-06", "s2u1l1-11", "s2u1l1-12"],
+    "smile3-u1-l1": ["s3u1l1-01", "s3u1l1-02", "s3u1l1-03", "s3u1l1-04", "s3u1l1-07", "s3u1l1-05", "s3u1l1-06", "s3u1l1-08", "s3u1l1-09", "s3u1l1-10", "s3u1l1-11", "s3u1l1-12"]
+  },
+  "items": {
+    "s1u1l1-07": {
+      "from": "choice", "activity": "pictures", "q": "grandfather",
+      "o": ["Grandfather", "Grandmother", "Grandchild"],
+      "visuals": {
+        "Grandfather": ["studio:grandfather", "رجل كبير لابس جلابية وعمامة"],
+        "Grandmother": ["studio:grandmother", "امرأة كبيرة لابسة توب"],
+        "Grandchild": ["studio:grandchild", "تلميذ صغير لابس قميص أصفر"]
+      },
+      "a": 0, "why_ar": "Grandfather تعني جدّ. Grandmother تعني جدّة."
+    },
+    "s1u1l1-08": {
+      "from": "choice", "activity": "listen",
+      "o": ["cousin", "grandfather", "grandchild"], "a": 0,
+      "why_ar": "سمعت cousin. الكلمة تعني ابن أو بنت العم أو العمة أو الخال أو الخالة."
+    },
+    "s1u1l1-09": {
+      "from": "match", "activity": "pair",
+      "pairs": [["cousin", "ابن أو بنت العم أو الخال ونحوهم"], ["grandfather", "جدّ"], ["grandmother", "جدّة"], ["relatives", "أقارب"]],
+      "why_ar": "Relatives تعني الأقارب عموماً، وتشمل الجدّ والجدّة وأبناء العم أو الخال."
+    },
+    "s1u1l1-11": {
+      "from": "type", "t": "tiles", "activity": "spell", "q": "شطرنج",
+      "w": ["s", "h", "c", "s", "e", "a", "t"], "a": "chess",
+      "why_ar": "كلمة chess تبدأ بالحرفين ch وتنتهي بحرف s مكرراً."
+    },
+    "s1u1l2-04": {
+      "from": "choice", "activity": "correct", "q": "He drink water every morning.",
+      "why_ar": "مع he في المضارع البسيط نضيف s إلى drink، فتصبح drinks."
+    },
+    "s1u1l2-08": {
+      "from": "match", "t": "sort", "activity": "classify",
+      "q": "صنّف العبارات حسب شكل الفعل في المضارع البسيط.",
+      "groups": ["الفعل من غير s", "الفعل مع s"],
+      "o": ["I visit", "He visits", "She plays", "We live"], "a": [0, 1, 1, 0],
+      "why_ar": "في العبارات دي، الفعل يأخذ s بعد he وshe. بعد I وwe نستخدم الفعل من غير s."
+    },
+    "s1u1l4-02": {
+      "from": "choice", "activity": "conversation", "speaker": "طارق", "q": "How was your holiday, Omar?",
+      "o": ["Great! I visited my grandfather in Kassala.", "Yes, I can find the library.", "The lesson starts at eight."], "a": 0,
+      "why_ar": "السؤال عن الإجازة. ردّ عمر المناسب يوضح كيف كانت وماذا فعل فيها."
+    },
+    "s1u1l5-06": {
+      "from": "type", "activity": "dictation", "tr": "استمع واكتب الكلمة بالإنجليزي.",
+      "say": "swimming", "audio": "assets/audio/smile1/u1/listening/swimming.mp3",
+      "why_ar": "نكتب swimming بحرف m مرتين قبل ing."
+    },
+    "s2u1l1-08": {
+      "from": "choice", "activity": "listen",
+      "o": ["library", "bakery", "mosque"], "a": 0,
+      "why_ar": "الكلمة المسموعة library تعني مكتبة."
+    },
+    "s2u1l1-09": {
+      "from": "match", "activity": "memory",
+      "why_ar": "اربط المكان باستعماله. تشتري الخبز من bakery والدواء من pharmacy."
+    },
+    "s2u1l1-10": {
+      "from": "fill", "q": "I borrow books from the ___.",
+      "why_ar": "في المكتبة library يمكن استعارة الكتب. Borrow تعني يستعير."
+    },
+    "s2u1l1-11": {
+      "from": "type", "t": "tiles", "activity": "missing", "q": "مسجد", "pattern": "m_sque",
+      "w": ["o", "a", "u"], "a": "o",
+      "why_ar": "التهجئة الكاملة هي mosque. الحرف الناقص بعد m هو o."
+    },
+    "s2u1l2-08": {
+      "from": "match", "t": "sort", "activity": "classify",
+      "q": "اقرأ كل جملة وحدّد هل تصف عادة أو حاجة بتحصل الآن.",
+      "groups": ["عادة", "يحصل الآن"],
+      "o": ["She helps her neighbour every day.", "We are cleaning the park now.", "They usually play football.", "I am studying at the moment."], "a": [0, 1, 0, 1],
+      "why_ar": "عادةً نستخدم المضارع البسيط للعادات. لحدث يحصل الآن نستخدم am أو is أو are مع فعل ينتهي بـ ing."
+    },
+    "s2u1l4-02": {
+      "from": "choice", "activity": "conversation", "speaker": "طارق", "q": "Good morning! Are you new in this street?",
+      "o": ["Yes, we moved here yesterday from Kassala.", "No, the books are very heavy.", "It is on the left of the map."], "a": 0,
+      "why_ar": "السؤال Are you new? يستدعي Yes أو No وتوضيحاً له علاقة بالانتقال أو المكان."
+    },
+    "s3u1l1-07": {
+      "from": "choice", "activity": "identify", "q": "What is shown in the picture?",
+      "why_ar": "Skull تعني الجمجمة، وهي العظام التي تحمي الدماغ brain."
+    },
+    "s3u1l1-08": {
+      "from": "choice", "activity": "listen", "img": null,
+      "o": ["skull", "joint", "rib"], "a": 1,
+      "why_ar": "سمعت joint. المفصل هو المكان الذي تلتقي فيه عظمتان."
+    },
+    "s3u1l2-04": {
+      "from": "choice", "activity": "correct", "q": "He is bored in 1990.",
+      "why_ar": "للتعبير عن الميلاد في الماضي نقول was born. أما bored فتعني يشعر بالملل."
+    },
+    "s3u1l2-08": {
+      "from": "match", "activity": "memory",
+      "why_ar": "هذه أفعال غير منتظمة. نكتب went بدل goed، وwrote بدل writed."
+    },
+    "s3u1l4-02": {
+      "from": "choice", "activity": "conversation", "speaker": "ليلى", "q": "Look at this model of the human skeleton, Samira!",
+      "o": ["Amazing! The skull protects the brain.", "The library opens at nine.", "Let's buy a loaf of bread."], "a": 0,
+      "why_ar": "الرد المناسب يكمل الكلام عن الهيكل العظمي، ويذكر وظيفة الجمجمة."
+    },
+    "s3u1l5-07": {
+      "from": "type", "activity": "dictation", "tr": "استمع واكتب الجملة كاملة بالإنجليزي.",
+      "a": "The brain sends signals through nerves",
+      "say": "The brain sends signals through nerves",
+      "audio": "assets/audio/smile3/u1/listening/the-brain-sends-signals-through-nerves.mp3",
+      "why_ar": "الفاعل The brain مفرد، لذلك نكتب sends مع s. Through nerves تعني عبر الأعصاب."
+    },
+    "s1u4l4-02": {"from": "choice", "activity": "conversation", "speaker": "صاحب المحل", "q": "How can I help you today?", "o": ["I’m looking for headphones for my English lessons.", "I put them back in my bag at school.", "They’re listening to music right now."], "a": 0, "why_ar": "لما يسألك صاحب المحل عن المساعدة، قل الحاجة البتفتش عليها. I’m looking for تعني أبحث عن."},
+    "s1u8l4-02": {"from": "choice", "activity": "conversation", "speaker": "موظف التذاكر", "q": "Single or return journey?", "o": ["A return ticket, please. I’ll come back on Friday.", "It leaves from platform two.", "The station is near the market."], "a": 0, "why_ar": "Single لرحلة الذهاب فقط. Return للذهاب والعودة."},
+    "s2u5l2-08": {"from": "match", "t": "sort", "activity": "classify", "q": "في قائمة السوق، صنّف الأسماء حسب إمكانية عدّها مباشرة.", "groups": ["نقدر نعدّه", "نقيس كميته"], "o": ["mangoes", "rice", "eggs", "water"], "a": [0, 1, 0, 1], "why_ar": "نقول three mangoes أو two eggs. أما rice وwater فنعدّ وحدات القياس، زي a bag of rice أو two bottles of water."},
+    "s2u7l2-08": {"from": "match", "t": "sort", "activity": "classify", "q": "في كل رد، حدّد هل القرار كان مخطط له أو اتخذته اللحظة دي.", "groups": ["خطة مسبقة", "قرار في اللحظة"], "o": ["We’re going to practise on Friday. We booked the pitch yesterday.", "You dropped the cones. I’ll pick them up.", "I already entered the race. I’m going to run on Saturday.", "You need a partner? I’ll join you."], "a": [0, 1, 0, 1], "why_ar": "في الأمثلة دي، going to يعبّر عن نية سابقة. نستخدم will للقرار اللي اتخذناه أثناء الكلام."},
+    "s3u5l2-07": {"from": "choice", "q": "If you clear your desk now, you ___ have more space for your books.", "o": ["will", "would", "had"], "a": 0, "why_ar": "للحديث عن احتمال حقيقي في المستقبل، نستخدم المضارع بعد if، وwill مع الفعل في النتيجة."},
+    "s3u6l2-08": {"from": "match", "t": "sort", "activity": "classify", "q": "صنّف الجمل المبنية للمجهول حسب الزمن.", "groups": ["مضارع", "ماضٍ"], "o": ["Dates are sold here.", "The market was built in 2005.", "This basket is made by hand.", "The books were delivered yesterday."], "a": [0, 1, 0, 1], "why_ar": "في المبني للمجهول نستخدم is أو are في المضارع وwas أو were في الماضي، ثم التصريف الثالث للفعل."},
+    "s3u8l4-02": {"from": "choice", "activity": "conversation", "speaker": "سلمى", "q": "Thank you for helping us speak English with confidence, Miss Nadia.", "o": ["You’re welcome, Salma. I’m proud of your progress.", "Could you tell me where the bakery is?", "I left my umbrella outside."], "a": 0, "why_ar": "You’re welcome رد مناسب على الشكر. المعلمة تواصل الحديث عن تقدّم سلمى."}
+  }
+}

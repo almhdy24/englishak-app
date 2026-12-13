@@ -59,6 +59,21 @@ class PackService {
     }
   }
 
+  // These signed versions shipped with the previous artwork. A copy downloaded
+  // before this update should not shadow the replacement bundled with the app.
+  static const _superseded = {
+    'common': {'559a9481fbd1'},
+    'smile1': {'2479708d8bbf', '677f2c7fc359'},
+    'smile2': {'6201593729eb', 'c1948a36e792'},
+    'smile3': {'b247c3b9ec32', 'ce3c9dc29c52'},
+  };
+
+  Future<PackSource?> _preferredPack(String book) async {
+    final downloaded = await _openDownloaded(book);
+    if (downloaded != null && _superseded[book]?.contains(downloaded.manifest.version) != true) return downloaded;
+    return await _openAsset(book, 'assets/packs/$book') ?? downloaded;
+  }
+
   /// (Re)loads every available book. [ck] = content key from a valid license, or null.
   Future<void> load(Uint8List? ck) async {
     _imgCache.clear();
@@ -66,13 +81,11 @@ class PackService {
     bookMeta.clear();
     content = ContentIndex();
     // common pack (journey, tips, strings, stamps): a verified download (e.g. newly approved tips) wins
-    final common = await _openDownloaded('common') ?? await _openAsset('common', 'assets/packs/common');
+    final common = await _preferredPack('common');
     if (common != null) sources['common'] = common;
     for (final book in ContentIndex.bookIds) {
       // a newer verified download (content update) wins over the bundled pack
-      final dl = await _openDownloaded(book);
-      final asset = dl == null ? await _openAsset(book, 'assets/packs/$book') : null;
-      final src = dl ?? asset;
+      final src = await _preferredPack(book);
       if (src == null) continue;
       sources[book] = src;
       final meta = jsonDecode(utf8.decode(await _read(src, 'book.json'))) as Map<String, dynamic>;

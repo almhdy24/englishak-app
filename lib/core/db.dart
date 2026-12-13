@@ -126,6 +126,17 @@ class SqliteStore implements LearningStore {
   Future<List<ProgressRow>> progressRows() async =>
       [for (final r in await db.query('progress')) ProgressRow(r['lesson_id'] as String, r['best_score'] as int, r['attempts'] as int, r['last_at'] as int)];
 
+  Future<void> mergeBestScores(Map<String, dynamic> remote) => db.transaction((transaction) async {
+        for (final row in remote.entries) {
+          final score = row.value;
+          if (score is! int || score < 0 || score > 100 || !RegExp(r'^smile[1-3]-u[1-8]-l[1-8]$').hasMatch(row.key)) continue;
+          final count = await transaction.rawUpdate('UPDATE progress SET best_score = MAX(best_score, ?) WHERE lesson_id = ?', [score, row.key]);
+          if (count == 0) {
+            await transaction.insert('progress', {'lesson_id': row.key, 'best_score': score, 'attempts': 0, 'last_at': 0});
+          }
+        }
+      });
+
   @override
   Future<Map<String, StampRow>> stamps() async =>
       {for (final r in await db.query('stamps')) r['unit_key'] as String: StampRow(r['unit_key'] as String, r['best'] as int, r['earned_at'] as int)};
