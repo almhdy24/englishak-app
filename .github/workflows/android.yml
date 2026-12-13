@@ -100,14 +100,16 @@ jobs:
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           for f in dist/*.apk; do
             verification=$("$APKSIGNER" verify --verbose --print-certs "$f")
-            got=$(sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' <<< "$verification")
+            got=$(sed -nE 's/^(Signer #[0-9]+|V[0-9]+(\.[0-9]+)? Signer):? certificate SHA-256 digest: ([a-fA-F0-9]{64})$/\3/p' <<< "$verification" | tr 'A-F' 'a-f' | sort -u)
             printf '%s %s\n' "$f" "$got"
             test "$got" = "$want"
           done
           for f in dist/*.aab; do
-            jarsigner -verify "$f" | grep -q "jar verified"
-            got=$(keytool -printcert -jarfile "$f" | sed -n 's/.*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
-            echo "$f $got"; [ "$got" = "$want" ]
+            verification=$(jarsigner -verify "$f")
+            grep -Fiq "jar verified" <<< "$verification"
+            got=$(keytool -printcert -jarfile "$f" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f' | sort -u)
+            printf '%s %s\n' "$f" "$got"
+            test "$got" = "$want"
           done
 
           python3 tool/release_metadata.py "$(dirname "$APKSIGNER")/aapt2"

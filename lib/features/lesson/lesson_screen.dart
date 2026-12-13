@@ -596,10 +596,10 @@ class _ResultView extends ConsumerWidget {
     final isLesson = mode == 'lesson';
     final head = switch (mode) {
       'lesson' =>
-        score >= 90 ? 'ممتاز، أتقنت الدرس!' : (score >= 70 ? 'أحسنت!' : (score >= 60 ? 'جيد، أكملت الدرس!' : 'قرّبت! مراجعة قصيرة ثم نعيد الدرس')),
+        score >= 90 ? 'ممتاز، أتقنت الدرس!' : (score >= 70 ? 'أحسنت!' : (score >= 60 ? 'جيد، أكملت الدرس!' : 'لنراجع الأسئلة ثم نعيد الدرس.')),
       'challenge' => result['passed'] == true ? 'نجحت في التحدي!' : 'محاولة جيدة! راجع النقاط الضعيفة وجرّب مرة ثانية',
       'skipcheck' => result['passed'] == true ? 'ممتاز! يمكنك تخطّي الدروس المتبقية' : 'تابع الدروس بالترتيب، تقدمك ممتاز',
-      'warmup' => 'يلا نعيد الدرس!',
+      'warmup' => 'لنعِد الدرس!',
       'review' => 'أنهيت مراجعة اليوم',
       _ => 'أنهيت دفتر الأخطاء',
     };
@@ -613,7 +613,7 @@ class _ResultView extends ConsumerWidget {
         children: [
           if (isLesson || mode == 'challenge') Center(child: Stars(stars, size: 48)),
           const SizedBox(height: 8),
-          Image.asset(score >= 70 ? 'assets/studio/sidr-cheer.webp' : 'assets/studio/sidr-think.webp', height: 84, excludeFromSemantics: true),
+          Center(child: Hudhud(score >= 70 ? HudhudPose.done : HudhudPose.hint, message: false)),
           Text(head, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
           Text('النتيجة: ${arNum(score)}٪', textAlign: TextAlign.center, style: TextStyle(color: context.c.text2)),
           if (result['newLevel'] case final String level) _Banner('وصلت لمستوى $level!', context.c.rewardC),
@@ -631,9 +631,9 @@ class _ResultView extends ConsumerWidget {
           if (result['error'] == true) const Text('تعذّر الحفظ، جرّب مرة ثانية.', textAlign: TextAlign.center),
           if (mode == 'challenge' && result['stampNew'] == true) _Banner('كسبت ختم الوحدة في رحلتك عبر السودان!', context.c.rewardC),
           if (mode == 'skipcheck' && result['passed'] == true)
-            _Banner('تم اعتماد ${arNum(result['skipped'] as int)} دروس. تقدر ترجع لها في أي وقت.', context.c.primaryC),
+            _Banner('تم اعتماد ${arNum(result['skipped'] as int)} دروس. يمكنك العودة إليها في أي وقت.', context.c.primaryC),
           if (isLesson && result['offerSkip'] == true)
-            _Banner('مستواك عالي في الوحدة دي! جرّب اختبار سريع لتتخطى الدروس الباقية.', context.c.primaryC),
+            _Banner('يمكنك إجراء اختبار قصير لتخطّي الدروس المتبقية.', context.c.primaryC),
           if (isLesson && result['challengeOpen'] == true && result['stamp'] != true)
             _Banner('أكملت كل دروس الوحدة! تحدي الوحدة مفتوح الآن.', context.c.rewardC),
           if (weak.isNotEmpty) ...[

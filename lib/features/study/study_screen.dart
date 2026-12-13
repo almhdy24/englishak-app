@@ -11,7 +11,7 @@ import '../../core/services.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
-final _curriculum = FutureProvider<Map<String, dynamic>>((ref) async {
+final studyCurriculumProvider = FutureProvider<Map<String, dynamic>>((ref) async {
   final text = await rootBundle.loadString('assets/field/curriculum.json');
   return jsonDecode(text) as Map<String, dynamic>;
 });
@@ -35,7 +35,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final curriculum = ref.watch(_curriculum);
+    final curriculum = ref.watch(studyCurriculumProvider);
     return Scaffold(
       appBar: AppBar(
           title: const Text('دليل المنهج'), actions: const [AudioSpeedMenu()]),

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/services.dart';
 import '../../core/strings.dart';
+import '../study/study_screen.dart';
 
-typedef _Clip = ({String path, String text, String lesson, String item});
+typedef _Clip = ({String path, String text, String lesson});
 
 class AudioLibrary extends ConsumerStatefulWidget {
   final String book;
@@ -40,21 +41,50 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
   @override
   Widget build(BuildContext context) {
     final book = widget.book;
+    final curriculum =
+        ref.watch(studyCurriculumProvider).asData?.value[book] as Map?;
+    final supplemental = <int, Map>{
+      if (curriculum?['lesson'] case final Map first) 1: first,
+      for (final Map entry in (curriculum?['additional'] as List?) ?? const [])
+        entry['unit'] as int: entry,
+    };
     final units = (services.packs.bookMeta[book]!['units'] as List)
         .cast<Map<String, dynamic>>()
-        .where((u) =>
-            services.canOpenUnit(int.parse(u['id'].substring(1))) &&
-            services.packs.content.hasUnitItems("$book-${u['id']}"))
-        .toList();
+        .where((u) {
+      final number = int.parse(u['id'].substring(1));
+      return supplemental.containsKey(number) ||
+          (services.canOpenUnit(number) &&
+              services.packs.content.hasUnitItems("$book-${u['id']}"));
+    }).toList();
     if (units.isEmpty) {
       return const Center(
           child: Text('لا تتوفر تسجيلات لهذا الصف على الجهاز.'));
     }
     final u =
         units.firstWhere((u) => u['id'] == unit, orElse: () => units.first);
-    final lessons = (u['lessons'] as List).cast<Map<String, dynamic>>();
+    final unitNo = int.parse(u['id'].substring(1));
+    final lessons = [
+      if (services.canOpenUnit(unitNo))
+        ...(u['lessons'] as List).cast<Map<String, dynamic>>(),
+      if (supplemental[unitNo] case final entry?)
+        {'id': entry['id'], 'title_ar': entry['title'], 'supplemental': entry},
+    ];
     final clips = <_Clip>[];
     for (final l in lessons.where((l) => lesson == null || lesson == l['id'])) {
+      if (l['supplemental'] case final Map entry) {
+        final path = "assets/field/${entry['id']}.ogg";
+        if (filter == 0 ||
+            (filter == 1 && recent.containsKey('$book/$path')) ||
+            (filter == 2 && saved.containsKey('$book/$path'))) {
+          final text = entry['text'];
+          clips.add((
+            path: path,
+            text: text is List ? text.join(' ') : text as String,
+            lesson: l['title_ar']
+          ));
+        }
+        continue;
+      }
       for (final it
           in services.packs.content.lessonItems("$book-${u['id']}", l['id'])) {
         void add(dynamic path, dynamic transcript) {
@@ -71,8 +101,7 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
               text: transcript is List
                   ? transcript.join(' ')
                   : transcript?.toString() ?? '',
-              lesson: l['title_ar'],
-              item: it['id']
+              lesson: l['title_ar']
             ));
           }
         }
@@ -126,7 +155,7 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
                     })),
             DropdownButton<String>(
                 isExpanded: true,
-                value: lesson ?? '',
+                value: lessons.any((l) => l['id'] == lesson) ? lesson : '',
                 items: [
                   const DropdownMenuItem(
                       value: '', child: Text('كل دروس الوحدة')),
@@ -199,7 +228,9 @@ class _Player extends StatefulWidget {
 class _PlayerState extends State<_Player> with WidgetsBindingObserver {
   bool failed = false, transcript = false;
   get audio => widget.services.audio;
-  String get track => '${widget.book}/${widget.clip.path}';
+  String get track => widget.clip.path.startsWith('assets/')
+      ? widget.clip.path
+      : '${widget.book}/${widget.clip.path}';
   @override
   void initState() {
     super.initState();
@@ -221,8 +252,9 @@ class _PlayerState extends State<_Player> with WidgetsBindingObserver {
   Future<void> play() async {
     setState(() => failed = false);
     try {
-      final result =
-          widget.services.audio.playControlled(widget.book, widget.clip.path);
+      final result = widget.clip.path.startsWith('assets/')
+          ? audio.playAsset(widget.clip.path)
+          : audio.playControlled(widget.book, widget.clip.path);
       if (await result) {
         if (mounted) await widget.record();
       } else if (mounted) {

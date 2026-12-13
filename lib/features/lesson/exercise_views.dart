@@ -24,27 +24,17 @@ Color studioInk(BuildContext context) => Theme.of(context).colorScheme.onSurface
 Color studioSoft(BuildContext context) => Theme.of(context).colorScheme.primaryContainer;
 
 ThemeData studioTheme(ThemeData base) {
-  final dark = base.brightness == Brightness.dark;
-  final ink = dark ? const Color(0xFFF4EAFF) : const Color(0xFF231C4E);
-  final bg = dark ? const Color(0xFF211836) : const Color(0xFFFAF7FF);
-  final scheme = base.colorScheme.copyWith(
-    primary: dark ? const Color(0xFFBCA5FF) : const Color(0xFF5938BF),
-    onPrimary: dark ? const Color(0xFF231C4E) : Colors.white,
-    primaryContainer: dark ? const Color(0xFF322455) : const Color(0xFFEEE8FF),
-    onPrimaryContainer: ink,
-    secondaryContainer: const Color(0xFF5938BF),
-    onSecondaryContainer: Colors.white,
-    onSurfaceVariant: dark ? const Color(0xFFD9C9F5) : const Color(0xFF574978),
-    surface: dark ? const Color(0xFF2B2043) : Colors.white,
-    onSurface: ink,
-    outline: dark ? const Color(0xFF8F7ABD) : const Color(0xFF6C579B),
-    outlineVariant: dark ? const Color(0xFF57467E) : const Color(0xFFD5C9F3),
-  );
+  if (base.brightness == Brightness.dark) return base;
+  final style = base.filledButtonTheme.style;
   return base.copyWith(
-    colorScheme: scheme,
-    textTheme: base.textTheme.apply(bodyColor: ink, displayColor: ink),
-    scaffoldBackgroundColor: bg,
-    appBarTheme: base.appBarTheme.copyWith(backgroundColor: bg, foregroundColor: ink),
+    filledButtonTheme: FilledButtonThemeData(
+      style: style?.copyWith(
+        backgroundColor: WidgetStateProperty.resolveWith((states) =>
+            states.contains(WidgetState.disabled) ? null : LearningColors.lime),
+        foregroundColor: WidgetStateProperty.resolveWith((states) =>
+            states.contains(WidgetState.disabled) ? null : LearningColors.forest),
+      ),
+    ),
   );
 }
 

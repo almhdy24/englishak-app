@@ -41,6 +41,8 @@ class _OfflineAudio extends Fake implements AudioService {
   @override
   Stream<PlayerState> get playerState => const Stream.empty();
   @override
+  Stream<Duration> get position => const Stream.empty();
+  @override
   Future<void> stop() async {}
   @override
   Future<bool> play(String book, String? path) async => path != null && await packs.readFile(book, path, null) != null;
@@ -161,6 +163,21 @@ void main() {
     await flush();
     expect(find.text('مسار التدريب'), findsOneWidget);
     expect(find.text('اختبار البداية'), findsOneWidget);
+    await tester.tap(find.text('المراجعة'));
+    await flush();
+    final clip = find.widgetWithText(ListTile, 'cousin');
+    await tester.ensureVisible(clip);
+    await tester.tap(clip);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('تشغيل'));
+    await flush();
+    expect(services.audio.clips, anyElement(endsWith('/cousin.ogg')));
+    await tester.tap(find.byTooltip('إعادة التشغيل'));
+    await flush();
+    expect(services.audio.clips.where((path) => path.endsWith('/cousin.ogg')), hasLength(2));
+    expect(await tester.runAsync(services.engine.progressMap), isEmpty);
+    Navigator.of(tester.element(find.byType(BottomSheet))).pop();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('حسابي'));
     await flush();
     final report = find.text('ملخص الأسبوع لولي الأمر');
@@ -208,7 +225,7 @@ void main() {
       }
     }
 
-    await tester.pumpWidget(ProviderScope(
+    Widget lessonApp() => ProviderScope(
       overrides: [servicesProvider.overrideWithValue(services)],
       child: MaterialApp(
         locale: const Locale('ar'),
@@ -217,7 +234,8 @@ void main() {
         theme: buildTheme(Brightness.light),
         home: RepaintBoundary(key: boundary, child: const LessonScreen(mode: 'lesson', keyId: 'smile1-u1-l1')),
       ),
-    ));
+    );
+    await tester.pumpWidget(lessonApp());
     await flush();
     final raw = services.packs.content.lessonItems('smile1-u1', 'l1');
     final session = studioSequence(catalog, 'smile1-u1-l1', raw).map((it) => studioItem(catalog, it));
@@ -269,6 +287,15 @@ void main() {
           fail('Unexpected activity ${item['id']}');
       }
       await tap(find.text('تحقق'));
+      if (wrong) {
+        await flush();
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpWidget(lessonApp());
+        await flush();
+        final restored = tester.widget<ItemView>(find.byType(ItemView));
+        expect(restored.item['id'], item['id']);
+        expect(restored.locked, isTrue);
+      }
       await tap(find.text('التالي'));
     }
 

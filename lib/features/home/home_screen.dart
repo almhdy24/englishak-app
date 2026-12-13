@@ -215,20 +215,23 @@ class HomeScreen extends ConsumerWidget {
                                       .textTheme
                                       .headlineMedium),
                               const Hudhud(HudhudPose.welcome),
+                              const SizedBox(height: 16),
                               for (final (index, book)
                                   in ContentIndex.bookIds.indexed)
-                                Card(
-                                    child: ListTile(
-                                        minVerticalPadding: 16,
-                                        title: Text(_BookTabs.titles[book]!),
-                                        subtitle: Text('SMILE ${index + 7}',
-                                            textDirection: TextDirection.ltr),
-                                        trailing:
-                                            const Icon(Icons.arrow_forward),
-                                        onTap: () => s.packs.hasBook(book)
-                                            ? selectGrade(book)
-                                            : _open(context,
-                                                const DownloadsScreen(), ref))),
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: _BookChoice(
+                                    title: _BookTabs.titles[book]!,
+                                    index: index,
+                                    selected: false,
+                                    stacked: true,
+                                    available: s.packs.hasBook(book),
+                                    onTap: () => s.packs.hasBook(book)
+                                        ? selectGrade(book)
+                                        : _open(context,
+                                            const DownloadsScreen(), ref),
+                                  ),
+                                ),
                             ]);
                       }
                       if (tab == 2) {
@@ -268,7 +271,11 @@ class HomeScreen extends ConsumerWidget {
                                 if (d.resume != null)
                                   _TodayCard(
                                     icon: 'assets/studio/hudhud-welcome.webp',
-                                    title: LearnerText.resume,
+                                    title: !d.resume!.unfinished &&
+                                            d.done == 0 &&
+                                            !d.resume!.retry
+                                        ? 'ابدأ أول درس'
+                                        : LearnerText.resume,
                                     sub: d.book == 'smile2'
                                         ? d.resume!.ar
                                         : '${d.resume!.ar} · الوحدة ${arNum(d.resume!.unitNo)}',
@@ -942,9 +949,9 @@ class _BookTabs extends ConsumerWidget {
   const _BookTabs(
       {required this.current, required this.onPick, required this.onDownload});
   static const titles = {
-    'smile1': 'الأول متوسط',
-    'smile2': 'الثاني متوسط',
-    'smile3': 'الثالث متوسط'
+    'smile1': 'الأول المتوسط',
+    'smile2': 'الثاني المتوسط',
+    'smile3': 'الثالث المتوسط'
   };
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1024,7 +1031,8 @@ class _BookChoice extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(6),
+            padding:
+                EdgeInsets.symmetric(vertical: stacked ? 12 : 6, horizontal: 8),
             child: stacked
                 ? Row(children: [
                     art,
