@@ -11,7 +11,8 @@ import '../../core/services.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
-final studyCurriculumProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+final studyCurriculumProvider =
+    FutureProvider<Map<String, dynamic>>((ref) async {
   final text = await rootBundle.loadString('assets/field/curriculum.json');
   return jsonDecode(text) as Map<String, dynamic>;
 });
@@ -245,6 +246,13 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
           value: (_position + (checked ? 1 : 0)) / _queue.length,
           semanticsLabel: 'الأسئلة المكتملة'),
       const SizedBox(height: 12),
+      if (_lesson['id'] == 'garden' && index == 1) ...[
+        _english('There isn’t enough water.'),
+        const Text('الماء لا يكفي.'),
+        _english('There is too much water.'),
+        const Text('كمية الماء أكبر من الحاجة.'),
+        const Divider(height: 24),
+      ],
       _english(question['prompt'] as String, size: 21),
       const SizedBox(height: 8),
       for (final (choice, option) in (question['options'] as List).indexed) ...[
@@ -571,11 +579,13 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                               child: Text(_dictationFeedback!)),
                       ],
                     ),
-                    Text(_mixed(_lesson['speak'] as String)),
-                    const SizedBox(height: 8),
-                    Text('لاحظ القاعدة',
-                        style: Theme.of(context).textTheme.titleMedium),
-                    Text(_mixed(_lesson['grammar'] as String)),
+                    if (_lesson['id'] != 'garden') ...[
+                      Text(_mixed(_lesson['speak'] as String)),
+                      const SizedBox(height: 8),
+                      Text('لاحظ القاعدة',
+                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(_mixed(_lesson['grammar'] as String)),
+                    ],
                   ]),
                 if (_step == 2 && !_units) _practice(),
                 if (_step == 2 && !_units && _score != null)

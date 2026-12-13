@@ -9,7 +9,11 @@ import 'features/home/home_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final services = await AppServices.init();
-  runApp(ProviderScope(overrides: [servicesProvider.overrideWithValue(services)], child: const EnglishakApp()));
+  final mode = readMode(await services.db.get('theme_mode'));
+  runApp(ProviderScope(overrides: [
+    themeModeProvider.overrideWith((ref) => mode),
+    servicesProvider.overrideWithValue(services)
+  ], child: const EnglishakApp()));
 }
 
 class EnglishakApp extends ConsumerStatefulWidget {
@@ -18,7 +22,8 @@ class EnglishakApp extends ConsumerStatefulWidget {
   ConsumerState<EnglishakApp> createState() => _EnglishakAppState();
 }
 
-class _EnglishakAppState extends ConsumerState<EnglishakApp> with WidgetsBindingObserver {
+class _EnglishakAppState extends ConsumerState<EnglishakApp>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -57,8 +62,9 @@ class _EnglishakAppState extends ConsumerState<EnglishakApp> with WidgetsBinding
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),
-        themeMode: ThemeMode.system,
-        builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+        themeMode: ref.watch(themeModeProvider),
+        builder: (context, child) =>
+            Directionality(textDirection: TextDirection.rtl, child: child!),
         home: const HomeScreen(),
       );
 }

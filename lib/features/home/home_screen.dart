@@ -56,8 +56,6 @@ class _HomeData {
 
 final _bookProvider = StateProvider<String?>((ref) => null);
 final _homeTab = StateProvider<int>((ref) => 0);
-final _unitProvider = StateProvider.family<int?, String>((ref, book) => null);
-
 final _homeProvider = FutureProvider.autoDispose<_HomeData>((ref) async {
   ref.watch(refreshProvider);
   final s = ref.watch(servicesProvider);
@@ -156,10 +154,19 @@ class HomeScreen extends ConsumerWidget {
                     ]),
                     actions: [
                       IconButton(
-                          tooltip: 'رحلتي',
-                          icon: const Icon(Icons.map_rounded),
-                          onPressed: () =>
-                              _open(context, const JourneyScreen(), ref)),
+                          tooltip:
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? 'الوضع الفاتح'
+                                  : 'الوضع الداكن',
+                          icon: Icon(
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? Icons.light_mode_outlined
+                                  : Icons.dark_mode_outlined),
+                          onPressed: () => selectMode(
+                              ref,
+                              Theme.of(context).brightness == Brightness.dark
+                                  ? ThemeMode.light
+                                  : ThemeMode.dark)),
                       IconButton(
                           tooltip: 'الإعدادات',
                           icon: const Icon(Icons.settings_rounded),
@@ -183,12 +190,12 @@ class HomeScreen extends ConsumerWidget {
                                 selectedIcon: Icon(Icons.route_rounded),
                                 label: LearnerText.lessons),
                             NavigationDestination(
-                                icon: Icon(Icons.insights_outlined),
-                                selectedIcon: Icon(Icons.insights_rounded),
-                                label: LearnerText.review),
+                                icon: Icon(Icons.headphones_outlined),
+                                selectedIcon: Icon(Icons.headphones_rounded),
+                                label: 'الاستماع'),
                             NavigationDestination(
                                 icon: Icon(Icons.person_outline),
-                                label: LearnerText.account),
+                                label: 'تقدّمي'),
                           ],
                         ),
                   body: data.when(
@@ -224,7 +231,6 @@ class HomeScreen extends ConsumerWidget {
                                     title: _BookTabs.titles[book]!,
                                     index: index,
                                     selected: false,
-                                    stacked: true,
                                     available: s.packs.hasBook(book),
                                     onTap: () => s.packs.hasBook(book)
                                         ? selectGrade(book)
@@ -239,10 +245,12 @@ class HomeScreen extends ConsumerWidget {
                       }
                       final units = (s.packs.bookMeta[d.book]!['units'] as List)
                           .cast<Map<String, dynamic>>();
-                      final picked = (ref.watch(_unitProvider(d.book)) ??
-                              ((d.resume?.unitNo ?? 1) - 1))
-                          .clamp(0, units.length - 1);
-                      final selected = units[picked];
+                      final current = d.resume;
+                      final town = current?.id == 'smile2-u1-l1';
+                      final lesson = current == null
+                          ? null
+                          : s.packs.content.parseLessonId(current.id)?.lesson;
+                      final scheme = Theme.of(context).colorScheme;
                       return Center(
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 720),
@@ -268,28 +276,104 @@ class HomeScreen extends ConsumerWidget {
                                 const SizedBox(height: 12),
                               ],
                               if (tab == 0) ...[
-                                if (d.resume != null)
-                                  _TodayCard(
-                                    icon: 'assets/studio/hudhud-welcome.webp',
-                                    title: !d.resume!.unfinished &&
-                                            d.done == 0 &&
-                                            !d.resume!.retry
-                                        ? 'ابدأ أول درس'
-                                        : LearnerText.resume,
-                                    sub: d.book == 'smile2'
-                                        ? d.resume!.ar
-                                        : '${d.resume!.ar} · الوحدة ${arNum(d.resume!.unitNo)}',
-                                    color: LearningColors.forest,
-                                    foreground: LearningColors.onForest,
-                                    done: d.done,
-                                    total: d.total,
-                                    onTap: () => _open(
-                                        context,
-                                        LessonScreen(
-                                            mode: 'lesson',
-                                            keyId: d.resume!.id),
-                                        ref),
-                                  )
+                                Text('الصف ${_BookTabs.titles[d.book]}',
+                                    style: TextStyle(
+                                        color: context.c.text2,
+                                        fontWeight: FontWeight.bold)),
+                                const SizedBox(height: 12),
+                                if (current != null)
+                                  Card(
+                                      margin: EdgeInsets.zero,
+                                      clipBehavior: Clip.antiAlias,
+                                      child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            if (town)
+                                              Image.asset(
+                                                  'assets/studio/town.png',
+                                                  height:
+                                                      MediaQuery.textScalerOf(
+                                                                      context)
+                                                                  .scale(16) >
+                                                              22
+                                                          ? 92
+                                                          : null,
+                                                  fit: BoxFit.cover,
+                                                  excludeFromSemantics: true)
+                                            else
+                                              Container(
+                                                  color:
+                                                      scheme.primaryContainer,
+                                                  padding:
+                                                      const EdgeInsets.all(12),
+                                                  child: Center(
+                                                      child: PackImage(
+                                                          d.book,
+                                                          units[current.unitNo -
+                                                              1]['img'],
+                                                          size: 114))),
+                                            Padding(
+                                                padding:
+                                                    const EdgeInsets.all(16),
+                                                child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .stretch,
+                                                    children: [
+                                                      Text(
+                                                          'الوحدة ${arNum(current.unitNo)}',
+                                                          style: TextStyle(
+                                                              color: scheme
+                                                                  .primary,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold)),
+                                                      Text(current.ar,
+                                                          style: const TextStyle(
+                                                              fontSize: 24,
+                                                              height: 1.55,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold)),
+                                                      const SizedBox(height: 6),
+                                                      Text(
+                                                          town
+                                                              ? 'سأختار المكان المناسب لشراء الخبز أو الدواء أو استعارة كتاب'
+                                                              : switch (lesson?[
+                                                                  'kind']) {
+                                                                  'grammar' =>
+                                                                    'سأستخدم القاعدة في جملة جديدة.',
+                                                                  'vocab' =>
+                                                                    'سأربط الكلمات بمعانيها وأختار الكلمة المناسبة للجملة.',
+                                                                  'reading' =>
+                                                                    'سأقرأ النص وأحدّد فكرته الرئيسية.',
+                                                                  _ =>
+                                                                    'سأستمع إلى الأمثلة ثم أجيب عن أسئلة الدرس.'
+                                                                },
+                                                          style: TextStyle(
+                                                              color: context
+                                                                  .c.text2)),
+                                                      const SizedBox(
+                                                          height: 16),
+                                                      FilledButton.icon(
+                                                          onPressed: () => _open(
+                                                              context,
+                                                              LessonScreen(
+                                                                  mode:
+                                                                      'lesson',
+                                                                  keyId: current
+                                                                      .id),
+                                                              ref),
+                                                          icon: const Icon(Icons
+                                                              .play_arrow_rounded),
+                                                          label: Text(current
+                                                                  .unfinished
+                                                              ? LearnerText
+                                                                  .resume
+                                                              : 'ابدأ الدرس'))
+                                                    ]))
+                                          ]))
                                 else
                                   _TodayCard(
                                     icon: 'icons/ic-map.webp',
@@ -308,168 +392,131 @@ class HomeScreen extends ConsumerWidget {
                                             : const ActivationScreen(),
                                         ref),
                                   ),
-                                OutlinedButton.icon(
-                                    icon: const Icon(Icons.headphones),
-                                    onPressed: () =>
-                                        ref.read(_homeTab.notifier).state = 2,
-                                    label: const Text(LearnerText.audio)),
+                                const SizedBox(height: 12),
+                                Card(
+                                    margin: EdgeInsets.zero,
+                                    child: ListTile(
+                                        leading: Icon(Icons.headphones,
+                                            color: scheme.primary),
+                                        title: const Text('استمع وكرّر'),
+                                        trailing:
+                                            const Icon(Icons.chevron_right),
+                                        onTap: () => ref
+                                            .read(_homeTab.notifier)
+                                            .state = 2)),
+                                const SizedBox(height: 12),
                                 _DailyPractice(
                                     data: d,
                                     open: (page) => _open(context, page, ref)),
-                                Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: TextButton.icon(
-                                    onPressed: () => _open(
-                                        context, const GamesScreen(), ref),
-                                    icon: const Icon(
-                                        Icons.sports_esports_outlined),
-                                    label: const Text('تدرّب بلعبة'),
-                                  ),
-                                ),
-                                const SizedBox(height: 8),
-                                _DailyGoal(
-                                    book: d.book,
-                                    open: (page) => _open(context, page, ref)),
-                                if (profile != null)
-                                  _WeeklyCard(
-                                    challenge: profile.weekly,
-                                    onPractice: () => _open(
-                                        context,
-                                        profile.weekly.review
-                                            ? LessonScreen(
-                                                mode:
-                                                    d.due > 0 || d.mistakes == 0
-                                                        ? 'review'
-                                                        : 'mistakes')
-                                            : d.resume != null
-                                                ? LessonScreen(
-                                                    mode: 'lesson',
-                                                    keyId: d.resume!.id)
-                                                : const LessonScreen(
-                                                    mode: 'review'),
-                                        ref),
-                                  ),
-                                if (onlineFeaturesConfigured)
-                                  TextButton.icon(
-                                      onPressed: () => _open(context,
-                                          const CompetitionsScreen(), ref),
-                                      icon: const Icon(Icons.groups_rounded),
-                                      label: const Text('تحديات الولايات')),
                               ],
                               if (tab == 1) ...[
-                                const SizedBox(height: 12),
-                                Text(
-                                    d.book == 'smile2'
-                                        ? 'تمارين إضافية حسب الموضوع'
-                                        : 'مسار التدريب',
+                                Text('مسار التدريب',
                                     style:
                                         Theme.of(context).textTheme.titleLarge),
-                                const SizedBox(height: 8),
-                                OutlinedButton.icon(
-                                  onPressed: () => _open(context,
-                                      PlacementScreen(book: d.book), ref),
-                                  icon: const Icon(Icons.track_changes_rounded),
-                                  label: const Text('اختبار البداية'),
-                                ),
-                                const SizedBox(height: 10),
-                                Container(
-                                    decoration: BoxDecoration(
-                                      color: studioSoft(context),
-                                      borderRadius: BorderRadius.circular(22),
-                                      image: const DecorationImage(
-                                          image: AssetImage(
-                                              'assets/studio/station.webp'),
-                                          fit: BoxFit.fitWidth,
-                                          alignment: Alignment.bottomCenter),
-                                    ),
-                                    padding:
-                                        const EdgeInsets.fromLTRB(9, 9, 9, 24),
-                                    child: LayoutBuilder(
-                                        builder: (context, constraints) {
-                                      final columns =
-                                          constraints.maxWidth >= 560
-                                              ? 4
-                                              : constraints.maxWidth >= 248
-                                                  ? 2
-                                                  : 1;
-                                      final width = (constraints.maxWidth -
-                                              6 * (columns - 1)) /
-                                          columns;
-                                      return Wrap(
-                                          spacing: 6,
-                                          runSpacing: 6,
-                                          children: [
-                                            for (final (index, unit)
-                                                in units.indexed)
-                                              SizedBox(
-                                                  width: width,
-                                                  child: _UnitMarker(
-                                                    label: arNum(index + 1),
-                                                    title: unit['title_ar']
-                                                        as String,
-                                                    scores: [
-                                                      for (final lesson
-                                                          in ContentIndex
-                                                              .lessonsSorted(
-                                                                  unit))
-                                                        d.progress[
-                                                            '${d.book}-${unit['id']}-${lesson['id']}'],
-                                                    ],
-                                                    selected: index == picked,
-                                                    onTap: () => ref
-                                                        .read(_unitProvider(
-                                                                d.book)
-                                                            .notifier)
-                                                        .state = index,
-                                                  )),
-                                          ]);
-                                    })),
                                 const SizedBox(height: 12),
-                                _UnitTile(
-                                  key: ValueKey('${d.book}-${selected['id']}'),
-                                  book: d.book,
-                                  unit: selected,
-                                  progress: d.progress,
-                                  stamp: d
-                                      .stampRows['${d.book}-${selected['id']}'],
-                                  open: _open,
-                                ),
-                                const SizedBox(height: 16),
+                                for (final unit in units)
+                                  _UnitTile(
+                                      key: ValueKey('${d.book}-${unit['id']}'),
+                                      book: d.book,
+                                      unit: unit,
+                                      progress: d.progress,
+                                      stamp: d
+                                          .stampRows['${d.book}-${unit['id']}'],
+                                      open: _open),
                                 _StudyBanner(
                                     book: d.book,
                                     onTap: () => _open(context,
                                         StudyScreen(book: d.book), ref)),
+                                OutlinedButton.icon(
+                                    onPressed: () => _open(context,
+                                        PlacementScreen(book: d.book), ref),
+                                    icon:
+                                        const Icon(Icons.track_changes_rounded),
+                                    label: const Text('اختبار البداية')),
                               ],
                               if (tab == 3) ...[
                                 Text('تقدّمك',
                                     style: Theme.of(context)
                                         .textTheme
                                         .headlineSmall),
-                                if (profile != null) _Achievements(profile),
-                                const SizedBox(height: 12),
-                                _JourneyStrip(
-                                    book: d.book,
-                                    stamps: d.stampRows,
-                                    onTap: () => _open(context,
-                                        JourneyScreen(book: d.book), ref)),
-                                const SizedBox(height: 8),
-                                Row(children: [
-                                  _Mini(
-                                      '${arNum(d.week.days)}/${arNum(d.week.goal)}',
-                                      'أيام هذا الأسبوع${d.week.met ? ' ✓' : ''}'),
-                                  _Mini('${arNum(d.done)}/${arNum(d.total)}',
-                                      'درساً مجتازاً'),
-                                  _Mini(arNum(d.stamps), 'أختام'),
-                                ]),
-                                Row(children: [
-                                  _Mini(arNum(d.xp), 'نقاط خبرة'),
-                                  _Mini(arNum(d.mistakes), 'دفتر الأخطاء',
+                                if (d.done > 0)
+                                  Text(
+                                      'اجتزت ${arNum(d.done)} من ${arNum(d.total)} درسًا'),
+                                if (d.mistakes > 0)
+                                  ListTile(
+                                      leading: const Icon(Icons.refresh),
+                                      title: Text(
+                                          'راجع أخطاءك (${arNum(d.mistakes)})'),
                                       onTap: () => _open(
                                           context,
                                           const LessonScreen(mode: 'mistakes'),
-                                          ref)),
-                                ]),
-                                const SizedBox(height: 8),
+                                          ref))
+                                else
+                                  _DailyPractice(
+                                      data: d,
+                                      open: (page) =>
+                                          _open(context, page, ref)),
+                                ExpansionTile(
+                                    title:
+                                        const Text('الأهداف والرحلة والأنشطة'),
+                                    children: [
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional.centerStart,
+                                        child: TextButton.icon(
+                                          onPressed: () => _open(context,
+                                              const GamesScreen(), ref),
+                                          icon: const Icon(
+                                              Icons.sports_esports_outlined),
+                                          label: const Text('تدرّب بلعبة'),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      _DailyGoal(
+                                          book: d.book,
+                                          open: (page) =>
+                                              _open(context, page, ref)),
+                                      if (profile != null)
+                                        _WeeklyCard(
+                                          challenge: profile.weekly,
+                                          onPractice: () => _open(
+                                              context,
+                                              profile.weekly.review
+                                                  ? LessonScreen(
+                                                      mode: d.due > 0 ||
+                                                              d.mistakes == 0
+                                                          ? 'review'
+                                                          : 'mistakes')
+                                                  : d.resume != null
+                                                      ? LessonScreen(
+                                                          mode: 'lesson',
+                                                          keyId: d.resume!.id)
+                                                      : const LessonScreen(
+                                                          mode: 'review'),
+                                              ref),
+                                        ),
+                                      if (onlineFeaturesConfigured)
+                                        TextButton.icon(
+                                            onPressed: () => _open(
+                                                context,
+                                                const CompetitionsScreen(),
+                                                ref),
+                                            icon: const Icon(
+                                                Icons.groups_rounded),
+                                            label:
+                                                const Text('تحديات الولايات')),
+                                      if (profile != null && d.xp > 0)
+                                        _Achievements(profile),
+                                      ListTile(
+                                          title: const Text('رحلتي في السودان'),
+                                          leading:
+                                              const Icon(Icons.map_outlined),
+                                          onTap: () => _open(
+                                              context,
+                                              JourneyScreen(book: d.book),
+                                              ref)),
+                                    ]),
+                                const SizedBox(height: 16),
                                 OutlinedButton.icon(
                                   onPressed: () => _open(
                                       context, const SummaryScreen(), ref),
@@ -570,61 +617,6 @@ class _Achievements extends StatelessWidget {
       );
 }
 
-class _UnitMarker extends StatelessWidget {
-  final String label, title;
-  final List<int?> scores;
-  final bool selected;
-  final VoidCallback onTap;
-  const _UnitMarker(
-      {required this.label,
-      required this.title,
-      required this.scores,
-      required this.selected,
-      required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final passed = scores.where(lessonPassed).length;
-    final mastered = scores.where((score) => (score ?? 0) >= 90).length;
-    final scheme = Theme.of(context).colorScheme;
-    return Tooltip(
-      message:
-          '$title، ${arNum(passed)} دروس مجتازة، ${arNum(mastered)} بنتيجة ٩٠٪ فأكثر',
-      child: ChoiceChip(
-        onSelected: (_) => onTap(),
-        selected: selected,
-        showCheckmark: false,
-        label: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('$label · $title',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: selected
-                      ? scheme.onSecondaryContainer
-                      : scheme.onSurface)),
-          const SizedBox(height: 4),
-          ExcludeSemantics(
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              for (final score in scores)
-                Container(
-                  width: 3,
-                  height: 5,
-                  margin: const EdgeInsetsDirectional.only(end: 1),
-                  color: (score ?? 0) >= 90
-                      ? Theme.of(context).colorScheme.primary
-                      : lessonPassed(score)
-                          ? context.c.success
-                          : selected
-                              ? scheme.onSecondaryContainer.withAlpha(90)
-                              : scheme.outlineVariant,
-                ),
-            ]),
-          ),
-        ]),
-      ),
-    );
-  }
-}
-
 final _goalProvider = FutureProvider.autoDispose.family<
     ({int correct, int target, String? lessonId, String? title}),
     String>((ref, book) async {
@@ -711,8 +703,8 @@ class _DailyPractice extends ConsumerWidget {
         ? '${arNum(data.due.clamp(0, 12))} كلمات وأسئلة'
         : 'جولة قصيرة من الوحدة الحالية';
     Widget page = const LessonScreen(mode: 'review');
-    if (data.due == 0 && data.mistakes > 0) {
-      title = 'تحدّي اليوم';
+    if (data.mistakes > 0) {
+      title = 'راجع أخطاءك';
       detail = 'جرّب مرة ثانية أسئلة من دفتر الأخطاء';
       page = const LessonScreen(mode: 'mistakes');
     } else if (data.due == 0 && data.done > 0) {
@@ -725,12 +717,15 @@ class _DailyPractice extends ConsumerWidget {
           book: data.book,
           initialUnit: data.book == 'smile2' ? dayOfYear % 8 : 0);
     }
-    return _TodayCard(
-        icon: 'icons/ic-review.webp',
-        title: title,
-        sub: detail,
-        color: context.c.primaryC,
-        onTap: () => open(page));
+    return Card(
+        margin: EdgeInsets.zero,
+        child: ListTile(
+            leading: Icon(Icons.history_rounded,
+                color: Theme.of(context).colorScheme.primary),
+            title: Text(title),
+            subtitle: Text(detail),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => open(page)));
   }
 }
 
@@ -797,15 +792,13 @@ class _TodayCard extends StatelessWidget {
   final Color color;
   final VoidCallback onTap;
   final Color? foreground;
-  final int done, total;
+
   const _TodayCard(
       {required this.icon,
       required this.title,
       required this.sub,
       required this.color,
       this.foreground,
-      this.done = 0,
-      this.total = 0,
       required this.onTap});
   @override
   Widget build(BuildContext context) => Padding(
@@ -839,101 +832,9 @@ class _TodayCard extends StatelessWidget {
                           Text(sub,
                               style: TextStyle(
                                   color: foreground ?? context.c.text2)),
-                          if (done > 0 && total > 0) ...[
-                            const SizedBox(height: 8),
-                            LinearProgressIndicator(
-                              value: done / total,
-                              borderRadius: BorderRadius.circular(4),
-                              backgroundColor: const Color(0xFF56786E),
-                              color: LearningColors.lime,
-                              semanticsLabel: 'تقدّم الصف',
-                              semanticsValue:
-                                  '${arNum(done)} من ${arNum(total)} درس',
-                            ),
-                          ],
                         ]),
                   ),
                   Icon(Icons.arrow_forward_rounded, color: foreground),
-                ]),
-              ),
-            ),
-          ),
-        ),
-      );
-}
-
-class _JourneyStrip extends ConsumerWidget {
-  final String book;
-  final Map<String, StampRow> stamps;
-  final VoidCallback onTap;
-  const _JourneyStrip(
-      {required this.book, required this.stamps, required this.onTap});
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return FutureBuilder<List<Map<String, dynamic>>>(
-      future: journeyStops(ref.read(servicesProvider), book),
-      builder: (c, snap) {
-        final stops = snap.data ?? const [];
-        final got = stops
-            .where((st) => stamps.containsKey('$book-${st['unit']}'))
-            .length;
-        return Semantics(
-          button: true,
-          label: 'رحلتي عبر السودان: $got من ${stops.length} أختام',
-          child: Card(
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(16),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('رحلتي عبر السودان',
-                          style: TextStyle(fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 6),
-                      Wrap(spacing: 4, runSpacing: 4, children: [
-                        for (final st in stops)
-                          stamps.containsKey('$book-${st['unit']}')
-                              ? CommonImage('stamps/stamp-${st['motif']}.webp',
-                                  size: 34)
-                              : const CommonImage('stamps/stamp-frame.webp',
-                                  size: 34, opacity: .5),
-                      ]),
-                    ]),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _Mini extends StatelessWidget {
-  final String value, label;
-  final VoidCallback? onTap;
-  const _Mini(this.value, this.label, {this.onTap});
-  @override
-  Widget build(BuildContext context) => Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 3),
-          child: Material(
-            color: context.c.surface2,
-            borderRadius: BorderRadius.circular(12),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(12),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
-                child: Column(children: [
-                  Text(value,
-                      style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.w700)),
-                  Text(label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 15, color: context.c.text2)),
                 ]),
               ),
             ),
@@ -956,53 +857,52 @@ class _BookTabs extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(servicesProvider);
-    return LayoutBuilder(builder: (context, constraints) {
-      final stacked = constraints.maxWidth < 280 ||
-          MediaQuery.textScalerOf(context).scale(15) > 20;
-      final options = [
-        for (final (index, book) in ContentIndex.bookIds.indexed)
-          _BookChoice(
-            title: titles[book]!,
-            index: index,
-            selected: book == current,
-            stacked: stacked,
-            available: s.packs.hasBook(book),
-            onTap: s.packs.hasBook(book) ? () => onPick(book) : onDownload,
-          ),
-      ];
-      return stacked
-          ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              for (final option in options)
-                Padding(
-                    padding: const EdgeInsets.only(bottom: 6), child: option),
-            ])
-          : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              for (final (index, option) in options.indexed) ...[
-                if (index > 0) const SizedBox(width: 6),
-                Expanded(child: option),
-              ],
-            ]);
-    });
+    return OutlinedButton.icon(
+        icon: const Icon(Icons.expand_more_rounded),
+        label: Text('الصف ${titles[current]}'),
+        onPressed: () => showModalBottomSheet<void>(
+            context: context,
+            useSafeArea: true,
+            builder: (sheet) => SafeArea(
+                    child: ListView(shrinkWrap: true, children: [
+                  for (final id in ContentIndex.bookIds)
+                    ListTile(
+                        selected: current == id,
+                        leading: Icon(current == id
+                            ? Icons.check_circle
+                            : Icons.school_outlined),
+                        title: Text(titles[id]!),
+                        onTap: () {
+                          Navigator.pop(sheet);
+                          if (s.packs.hasBook(id)) {
+                            onPick(id);
+                          } else {
+                            onDownload();
+                          }
+                        })
+                ]))));
   }
 }
 
 class _BookChoice extends StatelessWidget {
   final String title;
   final int index;
-  final bool selected, stacked, available;
+  final bool selected, available;
   final VoidCallback onTap;
   const _BookChoice(
       {required this.title,
       required this.index,
       required this.selected,
-      required this.stacked,
       required this.available,
       required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final number = index + 7;
-    final color = LearningColors.gradeText[index];
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final color = dark
+        ? Theme.of(context).colorScheme.onSurface
+        : LearningColors.gradeText[index];
     final radius = BorderRadius.circular(14);
     final art = Image.asset('assets/field/grade-$number.webp',
         width: 48, height: 36, excludeFromSemantics: true, cacheWidth: 120);
@@ -1022,7 +922,9 @@ class _BookChoice extends StatelessWidget {
       selected: selected,
       button: true,
       child: Material(
-        color: LearningColors.gradeSurfaces[index],
+        color: dark
+            ? Theme.of(context).colorScheme.surface
+            : LearningColors.gradeSurfaces[index],
         shape: RoundedRectangleBorder(
             borderRadius: radius,
             side: BorderSide(
@@ -1031,34 +933,16 @@ class _BookChoice extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding:
-                EdgeInsets.symmetric(vertical: stacked ? 12 : 6, horizontal: 8),
-            child: stacked
-                ? Row(children: [
-                    art,
-                    Expanded(child: label),
-                    Icon(
-                        available
-                            ? Icons.arrow_forward_rounded
-                            : Icons.download_outlined,
-                        color: color)
-                  ])
-                : Stack(children: [
-                    Center(
-                        child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [art, label])),
-                    if (selected || !available)
-                      PositionedDirectional(
-                          top: 1,
-                          end: 1,
-                          child: Icon(
-                              selected
-                                  ? Icons.check_rounded
-                                  : Icons.download_outlined,
-                              size: 14,
-                              color: color)),
-                  ]),
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+            child: Row(children: [
+              art,
+              Expanded(child: label),
+              Icon(
+                  available
+                      ? Icons.arrow_forward_rounded
+                      : Icons.download_outlined,
+                  color: color)
+            ]),
           ),
         ),
       ),
@@ -1094,12 +978,13 @@ class _UnitTile extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         key: PageStorageKey(key),
-        initiallyExpanded: unlocked,
+        initiallyExpanded: false,
         leading: PackImage(book, unit['img'] as String?, size: 52),
         title: Text(
             '${book == 'smile2' ? 'المجموعة' : 'الوحدة'} ${arNum(no)} · ${unit['title_ar']}',
             style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Wrap(spacing: 8, runSpacing: 2, children: [
+        subtitle:
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(unit['title_en'] as String,
               textDirection: TextDirection.ltr, style: en(context, size: 14)),
           if (!unlocked)

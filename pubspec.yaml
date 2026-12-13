@@ -174,8 +174,8 @@ flutter:
   fonts:
     - family: EnglishakArabic
       fonts:
-        - asset: assets/fonts/EnglishakArabic-Regular.ttf
-        - asset: assets/fonts/EnglishakArabic-SemiBold.ttf
+        - asset: assets/fonts/NotoSansArabic-400.ttf
+        - asset: assets/fonts/NotoSansArabic-700.ttf
           weight: 700
     - family: Andika
       fonts:

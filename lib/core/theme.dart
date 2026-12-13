@@ -54,33 +54,33 @@ class AppColors extends ThemeExtension<AppColors> {
     reward: LightTokens.reward,
     rewardC: LightTokens.rewardC,
     onRewardC: LightTokens.onRewardC,
-    success: LightTokens.success,
-    successC: LightTokens.successC,
-    onSuccessC: LightTokens.onSuccessC,
-    errorC: LightTokens.errorC,
-    onErrorC: LightTokens.onErrorC,
-    primaryC: LearningColors.mint,
-    onPrimaryC: LightTokens.onPrimaryC,
-    surface2: Color(0xFFF1F3EA),
+    success: Color(0xFF006955),
+    successC: Color(0xFFD9F5EF),
+    onSuccessC: Color(0xFF006955),
+    errorC: Color(0xFFFFEADC),
+    onErrorC: Color(0xFF992F28),
+    primaryC: Color(0xFFECEBFF),
+    onPrimaryC: Color(0xFF332D92),
+    surface2: Color(0xFFEEF1FA),
     surface3: LightTokens.surface3,
-    text2: Color(0xFF526B63),
-    border: LightTokens.border,
+    text2: Color(0xFF505E76),
+    border: Color(0xFFDAE0EF),
   );
   static const dark = AppColors(
     reward: DarkTokens.reward,
     rewardC: DarkTokens.rewardC,
     onRewardC: DarkTokens.onRewardC,
     success: DarkTokens.success,
-    successC: DarkTokens.successC,
-    onSuccessC: DarkTokens.onSuccessC,
-    errorC: DarkTokens.errorC,
-    onErrorC: DarkTokens.onErrorC,
-    primaryC: DarkTokens.primaryC,
-    onPrimaryC: DarkTokens.onPrimaryC,
-    surface2: DarkTokens.surface2,
+    successC: Color(0xFF123F3E),
+    onSuccessC: Color(0xFF9FF3DC),
+    errorC: Color(0xFF542D31),
+    onErrorC: Color(0xFFFFCAB8),
+    primaryC: Color(0xFF383967),
+    onPrimaryC: Color(0xFFE7E5FF),
+    surface2: Color(0xFF273550),
     surface3: DarkTokens.surface3,
-    text2: DarkTokens.text2,
-    border: DarkTokens.border,
+    text2: Color(0xFFBCC7DE),
+    border: Color(0xFF405071),
   );
 
   @override
@@ -99,27 +99,33 @@ ThemeData buildTheme(Brightness b) {
   final dark = b == Brightness.dark;
   final scheme = ColorScheme(
     brightness: b,
-    primary: dark ? DarkTokens.primary : LearningColors.green,
-    // dark mode: white on the lighter dark-mode primary is 3.57:1 → use the dark background colour (5.17:1)
-    onPrimary: dark ? DarkTokens.bg : LightTokens.onPrimary,
-    primaryContainer: dark ? DarkTokens.primaryC : LearningColors.mint,
-    onPrimaryContainer: dark ? DarkTokens.onPrimaryC : LightTokens.onPrimaryC,
-    secondary: dark ? DarkTokens.success : LightTokens.success,
-    onSecondary:
-        dark ? DarkTokens.bg : Colors.white, // dark: 6.57:1 (white was 2.81:1)
+    errorContainer: dark ? AppColors.dark.errorC : AppColors.light.errorC,
+    onErrorContainer: dark ? AppColors.dark.onErrorC : AppColors.light.onErrorC,
+    secondaryContainer:
+        dark ? AppColors.dark.primaryC : AppColors.light.primaryC,
+    onSecondaryContainer:
+        dark ? AppColors.dark.onPrimaryC : AppColors.light.onPrimaryC,
+    primary: dark ? const Color(0xFFBCBAFF) : const Color(0xFF5047D9),
+
+    onPrimary: dark ? const Color(0xFF10172A) : LightTokens.onPrimary,
+    primaryContainer: dark ? const Color(0xFF383967) : const Color(0xFFECEBFF),
+    onPrimaryContainer:
+        dark ? const Color(0xFFE7E5FF) : const Color(0xFF332D92),
+    secondary: dark ? DarkTokens.success : const Color(0xFF006955),
+    onSecondary: dark ? const Color(0xFF10172A) : Colors.white,
     tertiary: dark ? DarkTokens.reward : LightTokens.reward,
-    onTertiary:
-        dark ? DarkTokens.bg : LightTokens.text, // white on gold would be < 3:1
-    error: dark
-        ? DarkTokens.onErrorC
-        : LightTokens.error, // dark: error text 9.54:1 on surface (was 4.11:1)
-    onError: dark ? DarkTokens.bg : Colors.white,
-    surface: dark ? DarkTokens.surface : LightTokens.surface,
-    onSurface: dark ? DarkTokens.text : LightTokens.text,
-    onSurfaceVariant: dark ? DarkTokens.text2 : LightTokens.text2,
+    onTertiary: dark
+        ? const Color(0xFF10172A)
+        : const Color(0xFF182745), // white on gold would be < 3:1
+    error: dark ? const Color(0xFFFFCAB8) : LightTokens.error,
+    onError: dark ? const Color(0xFF10172A) : Colors.white,
+    surface: dark ? const Color(0xFF1C2840) : const Color(0xFFFFFFFF),
+    onSurface: dark ? const Color(0xFFF5F7FF) : const Color(0xFF182745),
+    onSurfaceVariant: dark ? const Color(0xFFBCC7DE) : const Color(0xFF505E76),
     outline: dark ? DarkTokens.borderStrong : LightTokens.borderStrong,
-    outlineVariant: dark ? DarkTokens.border : LightTokens.border,
-    surfaceContainerHighest: dark ? DarkTokens.surface2 : LightTokens.surface2,
+    outlineVariant: dark ? const Color(0xFF405071) : const Color(0xFFDAE0EF),
+    surfaceContainerHighest:
+        dark ? const Color(0xFF273550) : const Color(0xFFEEF1FA),
   );
   // Body text ≥ 16 sp (spec: at least 15 sp); Arabic UI typeface, Latin falls back to Andika.
   final base = ThemeData(
@@ -139,7 +145,8 @@ ThemeData buildTheme(Brightness b) {
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: dark ? DarkTokens.bg : LearningColors.warm,
+    scaffoldBackgroundColor:
+        dark ? const Color(0xFF10172A) : const Color(0xFFF5F7FC),
     fontFamily: 'EnglishakArabic',
     fontFamilyFallback: const ['Andika'],
     textTheme: text,
@@ -173,7 +180,8 @@ ThemeData buildTheme(Brightness b) {
         color: scheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
     appBarTheme: AppBarTheme(
-        backgroundColor: dark ? DarkTokens.bg : LearningColors.warm,
+        backgroundColor:
+            dark ? const Color(0xFF10172A) : const Color(0xFFF5F7FC),
         foregroundColor: scheme.onSurface,
         elevation: 0,
         centerTitle: false),
@@ -186,5 +194,7 @@ TextStyle en(BuildContext context,
     TextStyle(
         fontFamily: 'Andika',
         fontSize: size,
+        height: 1.4,
+        letterSpacing: 0,
         fontWeight: weight,
         color: Theme.of(context).colorScheme.onSurface);

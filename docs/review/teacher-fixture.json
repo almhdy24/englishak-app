@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "review": "للمراجعة مع معلّم اللغة الإنجليزية. لا يضاف إلى حزم الطالب قبل الموافقة والتسجيل.",
+  "cousin": {
+    "meaning": "ابن العم أو الخال أو ابن العمة أو الخالة، أو ابنة أحدهم",
+    "examples": [
+      {"path":["جدّي وجدّتي","عمّي","ابن عمّي"],"en":"My cousin lives in Omdurman.","ar":"ابن عمّي يعيش في أم درمان."},
+      {"path":["جدّي وجدّتي","خالتي","ابنة خالتي"],"en":"My cousin Sara likes reading.","ar":"تحبّ ابنة خالتي سارة القراءة."}
+    ]
+  },
+  "town": [
+    {"after":"s2u1l1-07","prompt":"The ___ sells warm rolls every morning.","answer":"bakery","help":"المقصود هنا أرغفة صغيرة."},
+    {"after":"s2u1l1-05","prompt":"We need medicine. Let’s go to the ___.","answer":"pharmacy"}
+  ],
+  "garden": {
+    "prompt":"The roots are under water. There is ___ water in the pot.",
+    "options":["not enough","too much"],
+    "answer":1,
+    "why":"غمرت المياه الجذور، فالكمية أكبر من حاجة النبات."
+  }
+}

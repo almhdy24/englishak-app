@@ -19,3 +19,9 @@ The files were downloaded from the author’s OpenGameArt uploads. Englishak con
 | `achievement.mp3` | `jingles_STEEL08.ogg` | Music Jingles | Kenney | CC0-1.0 | Kenney.nl (optional) |
 | `milestone.mp3` | `jingles_HIT05.ogg` | Music Jingles | Kenney | CC0-1.0 | Kenney.nl (optional) |
 | `celebration.mp3` | `jingles_PIZZA12.ogg` | Music Jingles | Kenney | CC0-1.0 | Kenney.nl (optional) |
+
+## Student preview
+
+Noto Sans Arabic comes from https://github.com/google/fonts/tree/main/ofl/notosansarabic under the SIL Open Font License (assets/fonts/OFL-NotoSansArabic.txt). The bundled static instances use width 100 and weights 400 and 700. The Latin family remains Andika.
+
+The bakery illustration in assets/studio/town.png is a raster export of the inline scene SVG supplied in Englishak.html. No document code or browser runtime ships with the app.

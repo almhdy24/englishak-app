@@ -14,7 +14,8 @@ class PackImage extends ConsumerWidget {
   final String? name; // image name from content ("cousin")
   final double size;
   final bool wide;
-  const PackImage(this.book, this.name, {super.key, this.size = 140, this.wide = false});
+  const PackImage(this.book, this.name,
+      {super.key, this.size = 140, this.wide = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,7 +31,12 @@ class PackImage extends ConsumerWidget {
         return ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.memory(snap.data!,
-              width: w, height: size, fit: BoxFit.contain, cacheWidth: (w * dpr).round(), gaplessPlayback: true, excludeFromSemantics: true),
+              width: w,
+              height: size,
+              fit: BoxFit.contain,
+              cacheWidth: (w * dpr).round(),
+              gaplessPlayback: true,
+              excludeFromSemantics: true),
         );
       },
     );
@@ -53,7 +59,11 @@ class CommonImage extends ConsumerWidget {
           : Opacity(
               opacity: opacity,
               child: Image.memory(snap.data!,
-                  width: size, height: size, cacheWidth: (size * MediaQuery.of(c).devicePixelRatio).round(), excludeFromSemantics: true)),
+                  width: size,
+                  height: size,
+                  cacheWidth:
+                      (size * MediaQuery.of(c).devicePixelRatio).round(),
+                  excludeFromSemantics: true)),
     );
   }
 }
@@ -80,10 +90,16 @@ class HearButton extends ConsumerWidget {
               if (playing) {
                 await s.audio.stop();
               } else {
-                await s.audio.play(book, path);
+                final ok = await s.audio.play(book, path);
+                if (!ok && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                      content: Text(
+                          'التسجيل غير متاح على الجهاز. يمكنك متابعة القراءة.')));
+                }
               }
             },
-            icon: Icon(playing ? Icons.stop_rounded : Icons.volume_up_rounded, size: big ? 36 : 24),
+            icon: Icon(playing ? Icons.stop_rounded : Icons.volume_up_rounded,
+                size: big ? 36 : 24),
             tooltip: playing ? 'أوقف الصوت' : 'استمع للنطق',
           ),
         );
@@ -104,7 +120,10 @@ class AudioSpeedMenu extends ConsumerWidget {
       initialValue: services.audio.speed,
       onSelected: services.setAudioSpeed,
       itemBuilder: (_) => [
-        for (final speed in [0.75, 1.0, 1.25]) PopupMenuItem(value: speed, child: Text('$speed×', textDirection: TextDirection.ltr)),
+        for (final speed in [0.75, 1.0, 1.25])
+          PopupMenuItem(
+              value: speed,
+              child: Text('$speed×', textDirection: TextDirection.ltr)),
       ],
     );
   }
@@ -118,7 +137,10 @@ class Stars extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         label: '$n من 3 نجوم',
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          for (var i = 1; i <= 3; i++) Icon(Icons.star_rounded, size: size, color: i <= n ? context.c.reward : context.c.surface3),
+          for (var i = 1; i <= 3; i++)
+            Icon(Icons.star_rounded,
+                size: size,
+                color: i <= n ? context.c.reward : context.c.surface3),
         ]),
       );
 }
@@ -131,7 +153,8 @@ class CreditBlock extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(servicesProvider).strings;
     final muted = TextStyle(fontSize: 15, color: context.c.text2, height: 1.4);
-    void open() => launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication);
+    void open() =>
+        launchUrl(Uri.parse(s.creditUrl), mode: LaunchMode.externalApplication);
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: Semantics(
@@ -142,8 +165,12 @@ class CreditBlock extends ConsumerWidget {
           onTap: isPlay ? null : open,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text('${s.creditLabel} ${s.creditName}',
-                textAlign: TextAlign.center, textDirection: TextDirection.ltr, style: muted.copyWith(fontFamily: 'Andika')),
-            if (s.s('MC_CREDIT_PROMO').isNotEmpty) Text(s.s('MC_CREDIT_PROMO'), textAlign: TextAlign.center, style: muted),
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: muted.copyWith(fontFamily: 'Andika')),
+            if (s.s('MC_CREDIT_PROMO').isNotEmpty)
+              Text(s.s('MC_CREDIT_PROMO'),
+                  textAlign: TextAlign.center, style: muted),
           ]),
         ),
       ),
@@ -161,14 +188,20 @@ class SupportBlock extends ConsumerWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text.rich(TextSpan(children: [
             TextSpan(text: '${s.s('MC_SUPPORT_PROMPT')} '),
-            TextSpan(text: s.supportDisplay, style: const TextStyle(fontFamily: 'Andika', fontWeight: FontWeight.w700)),
+            TextSpan(
+                text: s.supportDisplay,
+                style: const TextStyle(
+                    fontFamily: 'Andika', fontWeight: FontWeight.w700)),
           ])),
           const SizedBox(height: 10),
           FilledButton.icon(
-            onPressed: () => launchUrl(Uri.parse('https://wa.me/${s.supportWa}'), mode: LaunchMode.externalApplication),
+            onPressed: () => launchUrl(
+                Uri.parse('https://wa.me/${s.supportWa}'),
+                mode: LaunchMode.externalApplication),
             icon: const Icon(Icons.chat_rounded),
             label: const Text('واتساب'),
             style: FilledButton.styleFrom(backgroundColor: context.c.success),
@@ -179,7 +212,8 @@ class SupportBlock extends ConsumerWidget {
   }
 }
 
-Future<bool> confirmDialog(BuildContext context, String title, String body, {String yes = 'نعم', String no = 'لا'}) async =>
+Future<bool> confirmDialog(BuildContext context, String title, String body,
+        {String yes = 'نعم', String no = 'لا'}) async =>
     await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
@@ -187,7 +221,8 @@ Future<bool> confirmDialog(BuildContext context, String title, String body, {Str
         content: Text(body),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(no)),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(yes)),
+          FilledButton(
+              onPressed: () => Navigator.pop(c, true), child: Text(yes)),
         ],
       ),
     ) ??

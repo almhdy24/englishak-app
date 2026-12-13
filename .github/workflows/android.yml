@@ -46,13 +46,25 @@ jobs:
         run: |
           dart pub get
           dart analyze
-          dart test
+          dart test -j 1
 
       - name: Analyze
         run: flutter analyze
 
       - name: Tests
-        run: flutter test
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF_NAME" = review-student ]; then
+            mkdir -p preview-screens
+            flutter test -j 1 --dart-define=EAK_MATRIX="$PWD/preview-screens"
+          else
+            flutter test -j 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && github.ref_name == 'review-student'
+        with:
+          name: student-screens
+          path: preview-screens/
 
       - name: Signing key (from secrets; skipped when not configured)
         env:

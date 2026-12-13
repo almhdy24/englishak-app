@@ -70,6 +70,7 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
         {'id': entry['id'], 'title_ar': entry['title'], 'supplemental': entry},
     ];
     final clips = <_Clip>[];
+    final details = <String, Map>{};
     for (final l in lessons.where((l) => lesson == null || lesson == l['id'])) {
       if (l['supplemental'] case final Map entry) {
         final path = "assets/field/${entry['id']}.ogg";
@@ -106,8 +107,13 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
           }
         }
 
+        if (it['t'] == 'flash' && it['audio'] is String) {
+          details[it['audio']] = it;
+        }
         add(it['audio'], it['en'] ?? it['say'] ?? it['text']);
-        add(it['audio_ex'], it['ex']);
+        if (it['t'] != 'flash' || filter != 0 || it['audio'] == null) {
+          add(it['audio_ex'], it['ex']);
+        }
         for (final pair in [
           ...?it['examples'] as List?,
           ...?it['pairs'] as List?
@@ -134,6 +140,19 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
       clips.sort((a, b) => (recent['$book/${b.path}'] as int)
           .compareTo(recent['$book/${a.path}'] as int));
     }
+    Future<void> openClip(_Clip c) async {
+      await showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          useSafeArea: true,
+          builder: (_) => _Player(services, book, c, () {
+                final id = '$book/${c.path}';
+                setState(
+                    () => recent[id] = DateTime.now().millisecondsSinceEpoch);
+                return services.db.setJson('recent_audio', recent);
+              }));
+    }
+
     return ListView(children: [
       Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
@@ -141,37 +160,53 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
               Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(LearnerText.audio,
                 style: Theme.of(context).textTheme.headlineSmall),
-            DropdownButton<String>(
-                isExpanded: true,
-                value: u['id'],
-                items: [
-                  for (final v in units)
-                    DropdownMenuItem(
-                        value: v['id'] as String, child: Text(v['title_ar']))
-                ],
-                onChanged: (v) => setState(() {
-                      unit = v;
-                      lesson = null;
-                    })),
-            DropdownButton<String>(
-                isExpanded: true,
-                value: lessons.any((l) => l['id'] == lesson) ? lesson : '',
-                items: [
-                  const DropdownMenuItem(
-                      value: '', child: Text('كل دروس الوحدة')),
-                  for (final l in lessons)
-                    DropdownMenuItem(
-                        value: l['id'] as String, child: Text(l['title_ar']))
-                ],
-                onChanged: (v) => setState(() => lesson = v == '' ? null : v)),
-            Wrap(spacing: 6, children: [
-              for (final (i, label)
-                  in ['الكل', 'الأخيرة', 'المحفوظة', 'كلمات صعبة'].indexed)
-                ChoiceChip(
-                    label: Text(label),
-                    selected: filter == i,
-                    onSelected: (_) => setState(() => filter = i))
-            ]),
+            TextButton.icon(
+                icon: const Icon(Icons.tune),
+                label: Text(u['title_ar']),
+                onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    useSafeArea: true,
+                    builder: (sheet) =>
+                        ListView(padding: const EdgeInsets.all(16), children: [
+                          Wrap(spacing: 6, children: [
+                            for (final (i, label) in [
+                              'الكل',
+                              'الأخيرة',
+                              'المحفوظة',
+                              'كلمات صعبة'
+                            ].indexed)
+                              ChoiceChip(
+                                  label: Text(label),
+                                  selected: filter == i,
+                                  onSelected: (_) {
+                                    setState(() => filter = i);
+                                    Navigator.pop(sheet);
+                                  })
+                          ]),
+                          for (final v in units)
+                            ListTile(
+                                selected: v == u,
+                                title: Text(v['title_ar']),
+                                onTap: () {
+                                  setState(() {
+                                    unit = v['id'];
+                                    lesson = null;
+                                  });
+                                  Navigator.pop(sheet);
+                                }),
+                          const Divider(),
+                          for (final l in [
+                            {'id': null, 'title_ar': 'كل دروس الوحدة'},
+                            ...lessons
+                          ])
+                            ListTile(
+                                selected: lesson == l['id'],
+                                title: Text(l['title_ar']),
+                                onTap: () {
+                                  setState(() => lesson = l['id']);
+                                  Navigator.pop(sheet);
+                                })
+                        ]))),
           ])),
       if (clips.isEmpty)
         const Padding(
@@ -182,7 +217,27 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
             leading: const Icon(Icons.headphones),
             title: Text(c.text.isEmpty ? c.lesson : c.text,
                 textDirection: c.text.isEmpty ? null : TextDirection.ltr),
-            subtitle: Text(c.lesson),
+            subtitle: details[c.path] == null
+                ? Text(c.lesson)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                        Text(details[c.path]!['ar']),
+                        if (details[c.path]!['ex'] case final String example)
+                          Text(example, textDirection: TextDirection.ltr),
+                        if (details[c.path]!['ex_ar']
+                            case final String translation)
+                          Text(translation),
+                        if (details[c.path]!['audio_ex'] case final String path)
+                          TextButton.icon(
+                              icon: const Icon(Icons.volume_up_outlined),
+                              label: const Text('استمع إلى المثال'),
+                              onPressed: () => openClip((
+                                    text: details[c.path]!['ex'] ?? '',
+                                    path: path,
+                                    lesson: c.lesson
+                                  )))
+                      ]),
             trailing: IconButton(
                 tooltip: 'حفظ التسجيل',
                 icon: Icon(saved.containsKey('$book/${c.path}')
@@ -199,18 +254,7 @@ class _AudioLibraryState extends ConsumerState<AudioLibrary> {
                   });
                   await services.db.setJson('saved_audio', saved);
                 }),
-            onTap: () async {
-              await showModalBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  builder: (_) => _Player(services, book, c, () {
-                        final id = '$book/${c.path}';
-                        setState(() =>
-                            recent[id] = DateTime.now().millisecondsSinceEpoch);
-                        return services.db.setJson('recent_audio', recent);
-                      }));
-            }),
+            onTap: () => openClip(c)),
     ]);
   }
 }
@@ -235,6 +279,9 @@ class _PlayerState extends State<_Player> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) play();
+    });
   }
 
   @override

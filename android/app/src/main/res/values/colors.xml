@@ -2,6 +2,6 @@
 <resources>
     <!-- From the web tokens (app.css): primary, bg, dark bg -->
     <color name="brand_primary">#173B35</color>
-    <color name="splash_bg">#F7F5EC</color>
-    <color name="splash_bg_dark">#111C19</color>
+    <color name="splash_bg">#F5F7FC</color>
+    <color name="splash_bg_dark">#F5F7FC</color>
 </resources>

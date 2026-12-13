@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart' show ThemeMode;
 import 'dart:math';
 
 import 'dart:convert';
@@ -43,13 +44,16 @@ class AppServices {
     final strings = await Strings.load(rootBundle);
     final packs = PackService(rootBundle, pub, docs.path);
     await packs.load(license.contentKey);
-    final services = AppServices._(db, SqliteStore(db.db), license, packs, strings);
-    await services.audio.setSpeed(double.tryParse(await db.get('audio_speed') ?? '') ?? 1);
+    final services =
+        AppServices._(db, SqliteStore(db.db), license, packs, strings);
+    await services.audio
+        .setSpeed(double.tryParse(await db.get('audio_speed') ?? '') ?? 1);
     return services;
   }
 
   void _buildEngine() {
-    engine = Engine(packs.content, store, canOpenUnit, rng: rng, clock: license.now);
+    engine =
+        Engine(packs.content, store, canOpenUnit, rng: rng, clock: license.now);
   }
 
   /// web can_open_unit: free units (unit 1 of every book) or an active license.
@@ -69,7 +73,9 @@ class AppServices {
     final last = int.tryParse(await db.get('promo_checked_at') ?? '') ?? 0;
     if (!force && now - last < 12 * 3600 && now >= last) return false;
     try {
-      final r = await http.get(Uri.parse('$siteUrl/api/app-promo.php')).timeout(const Duration(seconds: 8));
+      final r = await http
+          .get(Uri.parse('$siteUrl/api/app-promo.php'))
+          .timeout(const Duration(seconds: 8));
       if (r.statusCode != 200) return false;
       final date = r.headers['date'];
       if (date != null) {
@@ -80,7 +86,8 @@ class AppServices {
       final j = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
       if (j['ok'] != true) return false;
       await db.set('promo_checked_at', '$now');
-      final changed = await license.applyPromo(j['active'] == true ? j['key'] as String? : null);
+      final changed = await license
+          .applyPromo(j['active'] == true ? j['key'] as String? : null);
       if (changed) await reloadContent();
       return changed;
     } catch (_) {
@@ -98,9 +105,18 @@ class AppServices {
 }
 
 /// Overridden in main() with the initialised instance.
-final servicesProvider = Provider<AppServices>((ref) => throw UnimplementedError('servicesProvider must be overridden'));
+final servicesProvider = Provider<AppServices>(
+    (ref) => throw UnimplementedError('servicesProvider must be overridden'));
 
 /// Bumped after anything that changes progress, so screens re-read the DB.
 final refreshProvider = StateProvider<int>((ref) => 0);
 
 void bumpRefresh(WidgetRef ref) => ref.read(refreshProvider.notifier).state++;
+
+final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.light);
+ThemeMode readMode(String? name) => ThemeMode.values
+    .firstWhere((mode) => mode.name == name, orElse: () => ThemeMode.light);
+Future<void> selectMode(WidgetRef ref, ThemeMode mode) async {
+  ref.read(themeModeProvider.notifier).state = mode;
+  await ref.read(servicesProvider).db.set('theme_mode', mode.name);
+}
