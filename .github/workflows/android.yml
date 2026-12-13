@@ -128,6 +128,17 @@ jobs:
           (cd dist && sha256sum *.apk *.aab release.json > SHA256SUMS)
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'review-student'
+        with:
+          name: student-preview
+          path: |
+            dist/englishak-android.apk
+            dist/SHA256SUMS
+            dist/release.json
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'workflow_dispatch' || github.ref_name != 'review-student'
         with:
           name: englishak-${{ github.ref_name }}
           path: dist/

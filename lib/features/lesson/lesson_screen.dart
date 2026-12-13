@@ -532,8 +532,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Future<bool> _confirmExit() async {
     if (_phase == _Phase.saving) return false;
     if (_phase == _Phase.done || _queue.isEmpty) return true;
-    final leave = await confirmDialog(
-        context, 'تخرج من الدرس؟', 'تقدّمك الجزئي محفوظ على هذا الجهاز.',
+    final leave = await confirmDialog(context, 'هل تريد الخروج من الدرس؟',
+        'تقدّمك الجزئي محفوظ على هذا الجهاز.',
         yes: 'خروج', no: 'تابع');
     if (leave) await _savePartial();
     return leave;
@@ -605,7 +605,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     body: SafeArea(child: _body(context)),
                     bottomNavigationBar: ConstrainedBox(
                         constraints: BoxConstraints(
-                            maxHeight: MediaQuery.sizeOf(context).height * .45),
+                            maxHeight: MediaQuery.sizeOf(context).height * .52),
                         child: SingleChildScrollView(child: _footer(context))),
                   ),
                 )));
@@ -722,7 +722,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             if (_feedback != null)
               ConstrainedBox(
                   constraints: BoxConstraints(
-                      maxHeight: MediaQuery.sizeOf(context).height * .26),
+                      maxHeight: MediaQuery.sizeOf(context).height * .34),
                   child: SingleChildScrollView(
                       child: TweenAnimationBuilder<double>(
                     key: ValueKey(_render),
@@ -764,7 +764,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 _phase == _Phase.answer &&
                 it['t'] != 'match')
               Wrap(children: [
-                TextButton(onPressed: _skip, child: const Text('تخطي')),
+                TextButton(onPressed: _skip, child: const Text('تخطّ')),
                 if (!['tiles', 'sort'].contains(it['t']))
                   TextButton(
                       onPressed: _hintUsed ? null : _hint,
@@ -775,7 +775,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   !checked &&
                   _phase == _Phase.answer &&
                   it['t'] != 'match') ...[
-                TextButton(onPressed: _skip, child: const Text('تخطي')),
+                TextButton(onPressed: _skip, child: const Text('تخطّ')),
                 if (!['tiles', 'sort'].contains(it['t']))
                   TextButton(
                       onPressed: _hintUsed ? null : _hint,

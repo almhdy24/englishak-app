@@ -302,14 +302,7 @@ class HomeScreen extends ConsumerWidget {
                                             if (town)
                                               Image.asset(
                                                   'assets/studio/town.png',
-                                                  height:
-                                                      MediaQuery.textScalerOf(
-                                                                      context)
-                                                                  .scale(16) >
-                                                              22
-                                                          ? 92
-                                                          : null,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.fitWidth,
                                                   excludeFromSemantics: true)
                                             else
                                               Container(
@@ -356,10 +349,17 @@ class HomeScreen extends ConsumerWidget {
                                                                     'سأستخدم القاعدة في جملة جديدة.',
                                                                   'vocab' =>
                                                                     'سأربط الكلمات بمعانيها وأختار الكلمة المناسبة للجملة.',
+                                                                  'story' ||
                                                                   'reading' =>
                                                                     'سأقرأ النص وأحدّد فكرته الرئيسية.',
+                                                                  'listen' =>
+                                                                    'سأستمع إلى النص وأستخرج منه المعلومات المطلوبة.',
+                                                                  'writing' =>
+                                                                    'سأرتّب الكلمات وأكتب جملة واضحة.',
+                                                                  'dialogue' =>
+                                                                    'سأختار الردّ المناسب في المحادثة.',
                                                                   _ =>
-                                                                    'سأستمع إلى الأمثلة ثم أجيب عن أسئلة الدرس.'
+                                                                    'سأسترجع ما تعلّمته وأراجع إجاباتي.'
                                                                 },
                                                           style: TextStyle(
                                                               color: context
@@ -998,9 +998,10 @@ class _UnitTile extends ConsumerWidget {
       child: ExpansionTile(
         key: PageStorageKey(key),
         initiallyExpanded: false,
-        leading: PackImage(book, unit['img'] as String?, size: 52),
-        title: Text(
-            '${book == 'smile2' ? 'المجموعة' : 'الوحدة'} ${arNum(no)} · ${unit['title_ar']}',
+        leading: MediaQuery.textScalerOf(context).scale(16) > 20
+            ? null
+            : PackImage(book, unit['img'] as String?, size: 52),
+        title: Text('الوحدة ${arNum(no)} · ${unit['title_ar']}',
             style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle:
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1095,12 +1096,14 @@ class _LessonRow extends StatelessWidget {
           title: Text(lesson['title_ar'] as String),
           subtitle: Text(lesson['title_en'] as String,
               textDirection: TextDirection.ltr, style: en(context, size: 14)),
-          trailing: score != null
-              ? (lessonPassed(score)
-                  ? Stars(starsFor(score), size: 20)
-                  : Text('${arNum(score!)}%'))
-              : Text(kinds[lesson['kind']] ?? 'تدريب',
-                  style: TextStyle(color: context.c.text2)),
+          trailing: MediaQuery.textScalerOf(context).scale(16) > 20
+              ? null
+              : score != null
+                  ? (lessonPassed(score)
+                      ? Stars(starsFor(score), size: 20)
+                      : Text('${arNum(score!)}%'))
+                  : Text(kinds[lesson['kind']] ?? 'تدريب',
+                      style: TextStyle(color: context.c.text2)),
           onTap: () => open(
               context,
               LessonScreen(mode: 'lesson', keyId: '$unitKey-${lesson['id']}'),

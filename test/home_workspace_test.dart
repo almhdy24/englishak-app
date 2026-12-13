@@ -377,9 +377,14 @@ void registerTownTest() {
     final factory = createDatabaseFactoryFfi(noIsolate: true);
 
     const capture = String.fromEnvironment('EAK_MATRIX');
-    final services = (await tester.runAsync(() async {
-      final db = await AppDb.open(inMemoryDatabasePath, factory: factory);
-      addTearDown(db.db.close);
+    var services = (await tester.runAsync(() async {
+      final db =
+          await AppDb.open('${directory.path}/town.db', factory: factory);
+      addTearDown(() async {
+        if (db.db.isOpen) {
+          await db.db.close();
+        }
+      });
       final key = await LicenseService.loadPublicKey(rootBundle);
       final license = LicenseService(db, key);
       await license.load();
@@ -493,6 +498,16 @@ void registerTownTest() {
     await tap(find.text('تحقق'));
     await flush();
     await tester.pumpWidget(const SizedBox.shrink());
+    services = (await tester.runAsync(() async {
+      await services.db.db.close();
+      final db =
+          await AppDb.open('${directory.path}/town.db', factory: factory);
+      addTearDown(db.db.close);
+      final license =
+          LicenseService(db, await LicenseService.loadPublicKey(rootBundle));
+      await license.load();
+      return _HomeServices(db, services.packs, license, services.strings);
+    }))!;
     await tester.pumpWidget(lessonApp());
     await flush();
     expect(find.textContaining('المكتبة مكان'), findsOneWidget);
@@ -523,5 +538,58 @@ void registerTownTest() {
     await tap(find.text('دروسي'));
     await flush();
     await matrix('units');
+    screen = const LessonScreen(mode: 'lesson', keyId: 'smile2-u1-l1');
+    await tester.pumpWidget(lessonApp());
+    await flush();
+    await tap(find.text('التالي'));
+    await tap(find.text('استمع'));
+    await flush();
+    await tap(find.text('library'));
+    await tap(find.text('تحقق'));
+    await tap(find.text('التالي'));
+    for (final word in ['mosque', 'market', 'park']) {
+      expect(find.text(word), findsOneWidget);
+      await tap(find.text('التالي'));
+    }
+    expect(find.text('I borrow books from the ___.'), findsOneWidget);
+    await tap(find.text('library'));
+    await tap(find.text('تحقق'));
+    await tap(find.text('التالي'));
+    final tiles = find.byType(ExerciseTile);
+    final order = tester
+        .widgetList<ExerciseTile>(tiles)
+        .map((tile) => (tile.child as Text).data)
+        .toList();
+    expect(order.length, 8);
+    await tap(find.text('غطِّ البطاقات وابدأ'));
+    for (final pair in tester
+        .widget<ItemView>(find.byType(ItemView))
+        .item['pairs'] as List) {
+      for (final word in pair) {
+        await tap(tiles.at(order.indexOf(word)));
+      }
+    }
+    await tap(find.text('التالي'));
+    await tap(find.text('o'));
+    await tap(find.text('تحقق'));
+    await tap(find.text('التالي'));
+    for (final word in 'We visit the market every Friday'.split(' ')) {
+      await tap(find.widgetWithText(ActionChip, word).last);
+    }
+    await tap(find.text('تحقق'));
+    await tap(find.text('التالي'));
+    for (var i = 0; i < 8 && find.text('أحسنت!').evaluate().isEmpty; i++) {
+      await flush();
+    }
+    expect(find.text('أحسنت!'), findsOneWidget);
+    final progress = await tester.runAsync(services.engine.progressMap);
+    expect(progress?['smile2-u1-l1'], 83);
+    expect(await tester.runAsync(services.store.mistakesCount), 1);
+    final stored = await tester
+        .runAsync(() => services.db.getJson('practice:smile2-u1-l1'));
+    expect(stored?['s2u1l1-10:later'], true);
+    expect(
+        await tester.runAsync<String?>(() => services.db.get('resume_lesson')),
+        isNull);
   });
 }

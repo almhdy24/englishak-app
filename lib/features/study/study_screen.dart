@@ -247,7 +247,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
           value: (_position + (checked ? 1 : 0)) / _queue.length,
           semanticsLabel: 'الأسئلة المكتملة'),
       const SizedBox(height: 12),
-      if (_lesson['id'] == 'garden' && index == 1) ...[
+      if (_lesson['id'] == 'garden' && index == 1 && checked) ...[
         _english('There isn’t enough water.'),
         const Text('الماء لا يكفي.'),
         _english('There is too much water.'),

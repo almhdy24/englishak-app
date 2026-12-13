@@ -80,6 +80,7 @@ class _FlashState extends ConsumerState<_Flash> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const Row(children: [
         Expanded(child: ExerciseHeading('استكشف الكلمة')),
+        SizedBox(width: 12),
         Icon(Icons.auto_stories_outlined),
       ]),
       Card(
@@ -111,7 +112,12 @@ class _FlashState extends ConsumerState<_Flash> {
                 onPressed: () => setState(() => _revealed = !_revealed),
                 child: Text(_revealed ? 'أخفِ المعنى' : 'أظهر المعنى')),
             if (_revealed)
-              Text(it['ar'].toString(), style: const TextStyle(fontSize: 22)),
+              Text(
+                  it['en'] == 'cousin'
+                      ? 'ابن العم أو الخال أو ابن العمة أو الخالة، أو ابنة أحدهم'
+                      : it['ar'].toString(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 22)),
             if ((it['ex'] ?? '').toString().isNotEmpty) ...[
               const Divider(height: 24),
               Row(textDirection: TextDirection.ltr, children: [
@@ -412,15 +418,32 @@ class _ChoiceState extends ConsumerState<_Choice> {
                   widget.onSelect(i);
                 },
           child: visual == null
-              ? Align(
-                  alignment:
-                      arabic ? Alignment.centerRight : Alignment.centerLeft,
-                  child: Text(text,
-                      textDirection:
-                          arabic ? TextDirection.rtl : TextDirection.ltr,
-                      style: arabic
-                          ? const TextStyle(fontSize: 19)
-                          : en(context, size: 19)))
+              ? Row(
+                  textDirection: arabic ? TextDirection.rtl : TextDirection.ltr,
+                  children: [
+                      Expanded(
+                          child: Text(text,
+                              textDirection: arabic
+                                  ? TextDirection.rtl
+                                  : TextDirection.ltr,
+                              style: arabic
+                                  ? const TextStyle(fontSize: 19)
+                                  : en(context, size: 19))),
+                      if (_sel == i) ...[
+                        const SizedBox(width: 6),
+                        Icon(
+                            widget.locked && i != answer
+                                ? Icons.cancel_outlined
+                                : widget.locked
+                                    ? Icons.check_circle_outline
+                                    : Icons.radio_button_checked,
+                            color: widget.locked
+                                ? (i != answer
+                                    ? context.c.onErrorC
+                                    : context.c.onSuccessC)
+                                : Theme.of(context).colorScheme.primary),
+                      ]
+                    ])
               : Center(
                   child: (visual[0] as String).startsWith('studio:')
                       ? Image.asset(
