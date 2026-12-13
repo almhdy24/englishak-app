@@ -15,7 +15,7 @@ const games = {
   'memory': ('بطاقات الذاكرة', 'Memory Cards', 'اقلب البطاقات واجمع الصورة مع كلمتها', 'game-memory'),
   'spelling': ('بنّاء الكلمات', 'Spelling Builder', 'اسمع الكلمة وركّبها حرفاً حرفاً', 'game-spell'),
   'train': ('قطار الجمل', 'Sentence Train', 'رتّب عربات القطار لتكوين جملة صحيحة', 'game-train'),
-  'listen': ('اسمع واختار', 'Listen and Tap', 'اسمع الكلمة واضغط على صورتها', 'game-listen'),
+  'listen': ('اسمع واختر', 'Listen and Tap', 'اسمع الكلمة واضغط على صورتها', 'game-listen'),
   'fix': ('صحّح الجملة', 'Fix the Sentence', 'اكتشف الخطأ الشائع وصحّحه', 'game-fix'),
 };
 
@@ -151,7 +151,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           };
           if (!need) {
             return const Center(
-                child: Padding(padding: EdgeInsets.all(24), child: Text('ما في كلمات كافية لهذه اللعبة في وحدتك الحالية. جرّب لعبة ثانية.')));
+                child: Padding(padding: EdgeInsets.all(24), child: Text('لا توجد كلمات كافية لهذه اللعبة في وحدتك الحالية. جرّب لعبة ثانية.')));
           }
           return Column(children: [
             Semantics(

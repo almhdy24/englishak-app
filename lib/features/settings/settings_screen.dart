@@ -68,6 +68,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             title: Text(switch (setting) {
               FeedbackSetting.sound => 'مؤثرات التمرين',
               FeedbackSetting.haptic => 'اهتزاز خفيف',
+              FeedbackSetting.reduceHints => 'تقليل تلميحات هدهد',
               FeedbackSetting.motion => 'تقليل الحركة والاحتفالات',
             }),
             subtitle: setting == FeedbackSetting.sound ? const Text('مستقلة عن صوت النطق والاستماع') : null,

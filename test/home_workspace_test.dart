@@ -147,7 +147,7 @@ void main() {
     }
 
     await flush();
-    expect(find.text('كمّل من محل وقفت'), findsOneWidget);
+    expect(find.text('تابع درسك'), findsOneWidget);
     if (capture.isNotEmpty) {
       final repaint = boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       await tester.runAsync(() async {
@@ -157,11 +157,11 @@ void main() {
         image.dispose();
       });
     }
-    await tester.tap(find.text('المسار'));
+    await tester.tap(find.text('دروسي'));
     await flush();
     expect(find.text('مسار التدريب'), findsOneWidget);
     expect(find.text('اختبار البداية'), findsOneWidget);
-    await tester.tap(find.text('تقدّمي'));
+    await tester.tap(find.text('حسابي'));
     await flush();
     final report = find.text('ملخص الأسبوع لولي الأمر');
     await tester.scrollUntilVisible(report, 180, scrollable: find.byType(Scrollable).first);

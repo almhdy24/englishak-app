@@ -118,8 +118,8 @@ void main() {
     await press('السؤال التالي');
     await choose('too much');
     await press('تحقّق من إجابتك');
-    expect(find.textContaining('محاولة كويسة'), findsOneWidget);
-    await press('شوف نتيجتك');
+    expect(find.textContaining('اقرأ الشرح'), findsOneWidget);
+    await press('اعرض نتيجتك');
     expect(await services.db.get('field_best_garden'), '1');
     final review = find.widgetWithText(OutlinedButton, 'راجع الأسئلة الصعبة');
     await Scrollable.ensureVisible(tester.element(review), alignment: .55);
@@ -129,15 +129,15 @@ void main() {
     expect(find.text('السؤال ١ من ١'), findsOneWidget);
     await choose('not enough');
     await press('تحقّق من إجابتك');
-    await press('شوف نتيجتك');
+    await press('اعرض نتيجتك');
     expect(await services.db.get('field_best_garden'), '2');
 
     await tester.pumpWidget(app(const ValueKey(2), brightness: Brightness.dark));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'التدريب'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.textContaining('أفضل نتيجة على الجهاز دا'), 260, scrollable: find.byType(Scrollable).first);
-    expect(find.text('أفضل نتيجة على الجهاز دا: ٢ من ٢.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('أفضل نتيجة على هذا الجهاز'), 260, scrollable: find.byType(Scrollable).first);
+    expect(find.text('أفضل نتيجة على هذا الجهاز: ٢ من ٢.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -327,7 +327,7 @@ class _ChoiceState extends ConsumerState<_Choice> {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       ExerciseHeading(
-          studioLabels[it['activity']] ?? (it['t'] == 'fill' ? 'أكمل الجملة' : (it['q'] != null ? 'اختار الإجابة الصحيحة' : 'استمع واختار'))),
+          studioLabels[it['activity']] ?? (it['t'] == 'fill' ? 'أكمل الجملة' : (it['q'] != null ? 'اختر الإجابة الصحيحة' : 'استمع واختر'))),
       if (it['img'] != null) Center(child: PackImage(widget.book, it['img'] as String?, size: 120)),
       if (it['speaker'] case final String speaker)
         Text('$speaker يقول:', style: TextStyle(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700)),
@@ -674,7 +674,7 @@ class _RecorderButtonState extends State<RecorderButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (_denied) return Text('ما قدرنا نستخدم المايكروفون. تقدر تكمّل بدونه.', style: TextStyle(color: context.c.text2, fontSize: 15));
+    if (_denied) return Text('تعذّر استخدام الميكروفون. يمكنك المتابعة دونه.', style: TextStyle(color: context.c.text2, fontSize: 15));
     return Consumer(builder: (context, ref, _) {
       return Column(children: [
         Wrap(spacing: 8, alignment: WrapAlignment.center, children: [

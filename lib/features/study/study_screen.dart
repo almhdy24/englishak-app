@@ -193,7 +193,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
     if (score != null) {
       final passed = score == _questions.length;
       return _section(
-          passed ? 'أحسنت، كملت التدريب!' : 'خطوة كويسة. نراجع الصعب؟', [
+          passed ? 'أحسنت، أكملت التدريب!' : 'لنراجع الأسئلة الصعبة.', [
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: Image.asset(
@@ -286,7 +286,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                 color: correct ? colors.successC : colors.errorC,
                 borderRadius: BorderRadius.circular(12)),
             child: Text(
-              "${correct ? 'ممتاز! إجابتك صحيحة.' : 'محاولة كويسة. شوف الشرح وجرّب تاني.'} ${_mixed(question['why'] as String)}",
+              "${correct ? 'ممتاز! إجابتك صحيحة.' : 'اقرأ الشرح ثم حاول مرة أخرى.'} ${_mixed(question['why'] as String)}",
               style: TextStyle(
                   color: correct ? colors.onSuccessC : colors.onErrorC),
             ),
@@ -299,12 +299,12 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                 ? () => _check(index)
                 : null,
         child: Text(checked
-            ? (_position + 1 == _queue.length ? 'شوف نتيجتك' : 'السؤال التالي')
+            ? (_position + 1 == _queue.length ? 'اعرض نتيجتك' : 'السؤال التالي')
             : 'تحقّق من إجابتك'),
       ),
       if (_best > 0)
         Text(
-            'أفضل نتيجة على الجهاز دا: ${arNum(_best)} من ${arNum(_questions.length)}.'),
+            'أفضل نتيجة على هذا الجهاز: ${arNum(_best)} من ${arNum(_questions.length)}.'),
     ]);
   }
 
@@ -341,7 +341,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
           ? 'اكتب ما سمعته أولاً.'
           : norm(_dictation.text) == norm(sentence)
               ? 'صحيح. كتبت الجملة التي سمعتها.'
-              : 'اسمع البداية تاني وقارنها بالجملة: \u2066$sentence\u2069';
+              : 'استمع إلى البداية مرة أخرى وقارنها بالجملة: \u2066$sentence\u2069';
     });
   }
 
@@ -396,7 +396,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                           : Icons.play_arrow_rounded),
                       label: Text(playing
                           ? 'أوقف مؤقتاً'
-                          : (ready ? 'أكمل الاستماع' : 'جاري التحميل')),
+                          : (ready ? 'أكمل الاستماع' : 'جارٍ التحميل')),
                     ),
                     OutlinedButton(
                       onPressed: ready
@@ -540,7 +540,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                       Semantics(
                           liveRegion: true,
                           child: const Text(
-                              'المقطع ما اشتغل. جرّب تاني أو اقرأ النص.')),
+                              'تعذّر تشغيل التسجيل. حاول مرة أخرى أو اقرأ النص.')),
                     ExpansionTile(
                       tilePadding: EdgeInsets.zero,
                       childrenPadding: const EdgeInsets.only(bottom: 12),
@@ -587,7 +587,7 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                       minLines: 2,
                       maxLines: 5,
                       decoration: const InputDecoration(
-                          hintText: 'Write a short answer',
+                          hintText: 'اكتب إجابة قصيرة بالإنجليزية',
                           border: OutlineInputBorder()),
                     ),
                     const Text(

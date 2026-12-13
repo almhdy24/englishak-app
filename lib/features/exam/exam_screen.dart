@@ -124,7 +124,7 @@ class _ExamScreenState extends ConsumerState<ExamScreen> {
           if (strong.isNotEmpty) Text('نقاط قوتك: ${strong.join('، ')}', style: const TextStyle(fontWeight: FontWeight.w700)),
           if (weak.isNotEmpty) Text('راجع هذه: ${weak.join('، ')}. الأسئلة اللي ما ضبطت أُضيفت لدفتر الأخطاء.'),
         ],
-        if (_paper.values.every((l) => l.isEmpty)) const Padding(padding: EdgeInsets.all(20), child: Text('ما في أسئلة كافية لهذه الورقة.')),
+        if (_paper.values.every((l) => l.isEmpty)) const Padding(padding: EdgeInsets.all(20), child: Text('لا توجد أسئلة كافية لهذه الورقة.')),
         for (final t in _sections.keys)
           if ((_paper[t] ?? []).isNotEmpty) ...[
             const Divider(height: 28),

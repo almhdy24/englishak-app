@@ -96,7 +96,7 @@ class PackDownloader {
       await part.delete();
       return err;
     } on SocketException {
-      return 'ما في اتصال إنترنت. التحميل يكمل من حيث توقف لما يرجع الاتصال.';
+      return 'انقطع الاتصال. يستأنف التنزيل عند عودة الإنترنت.';
     } catch (_) {
       return 'حصلت مشكلة أثناء التحميل. يكمل من حيث توقف عند المحاولة مرة ثانية.';
     }

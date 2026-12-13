@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services.dart';
+import '../../core/strings.dart';
+import '../../core/hudhud.dart';
+import '../review/audio_library.dart';
 import '../../core/learning_profile.dart';
 import '../../core/config.dart';
 import '../competitions/competitions_screen.dart';
@@ -35,6 +38,7 @@ class _HomeData {
     bool unfinished
   })? resume;
   final int done, total;
+  final bool needsGrade;
   const _HomeData(
       this.book,
       this.progress,
@@ -46,7 +50,8 @@ class _HomeData {
       this.stampRows,
       this.resume,
       this.done,
-      this.total);
+      this.total,
+      this.needsGrade);
 }
 
 final _bookProvider = StateProvider<String?>((ref) => null);
@@ -61,7 +66,11 @@ final _homeProvider = FutureProvider.autoDispose<_HomeData>((ref) async {
   final lastId = await s.db.get('resume_lesson');
   final last = lastId == null ? null : s.packs.content.parseLessonId(lastId);
   final lastBook = last?.unit.book['id'] as String?;
-  var book = pickedBook ?? lastBook ?? await e.currentBook() ?? 'smile1';
+  final previous = pickedBook ??
+      await s.db.get('selected_grade') ??
+      lastBook ??
+      await e.currentBook();
+  var book = previous ?? 'smile1';
   if (!s.packs.hasBook(book)) book = 'smile1';
   final progress = await e.progressMap();
   final stamps = await s.store.stamps();
@@ -114,7 +123,8 @@ final _homeProvider = FutureProvider.autoDispose<_HomeData>((ref) async {
       stamps,
       resume,
       done,
-      total);
+      total,
+      previous == null);
 });
 
 class HomeScreen extends ConsumerWidget {
@@ -157,25 +167,30 @@ class HomeScreen extends ConsumerWidget {
                               _open(context, const SettingsScreen(), ref)),
                     ],
                   ),
-                  bottomNavigationBar: NavigationBar(
-                    selectedIndex: tab,
-                    onDestinationSelected: (index) =>
-                        ref.read(_homeTab.notifier).state = index,
-                    destinations: const [
-                      NavigationDestination(
-                          icon: Icon(Icons.today_outlined),
-                          selectedIcon: Icon(Icons.today_rounded),
-                          label: 'اليوم'),
-                      NavigationDestination(
-                          icon: Icon(Icons.route_outlined),
-                          selectedIcon: Icon(Icons.route_rounded),
-                          label: 'المسار'),
-                      NavigationDestination(
-                          icon: Icon(Icons.insights_outlined),
-                          selectedIcon: Icon(Icons.insights_rounded),
-                          label: 'تقدّمي'),
-                    ],
-                  ),
+                  bottomNavigationBar: data.asData?.value.needsGrade != false
+                      ? null
+                      : NavigationBar(
+                          selectedIndex: tab,
+                          onDestinationSelected: (index) =>
+                              ref.read(_homeTab.notifier).state = index,
+                          destinations: const [
+                            NavigationDestination(
+                                icon: Icon(Icons.today_outlined),
+                                selectedIcon: Icon(Icons.today_rounded),
+                                label: LearnerText.home),
+                            NavigationDestination(
+                                icon: Icon(Icons.route_outlined),
+                                selectedIcon: Icon(Icons.route_rounded),
+                                label: LearnerText.lessons),
+                            NavigationDestination(
+                                icon: Icon(Icons.insights_outlined),
+                                selectedIcon: Icon(Icons.insights_rounded),
+                                label: LearnerText.review),
+                            NavigationDestination(
+                                icon: Icon(Icons.person_outline),
+                                label: LearnerText.account),
+                          ],
+                        ),
                   body: data.when(
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
@@ -184,6 +199,41 @@ class HomeScreen extends ConsumerWidget {
                             padding: const EdgeInsets.all(24),
                             child: Text(s.strings.s('MC_ERR_GENERIC')))),
                     data: (d) {
+                      Future<void> selectGrade(String book) async {
+                        await s.db.set('selected_grade', book);
+                        if (context.mounted) {
+                          ref.read(_bookProvider.notifier).state = book;
+                        }
+                      }
+
+                      if (d.needsGrade) {
+                        return ListView(
+                            padding: const EdgeInsets.all(20),
+                            children: [
+                              Text(LearnerText.grade,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium),
+                              const Hudhud(HudhudPose.welcome),
+                              for (final (index, book)
+                                  in ContentIndex.bookIds.indexed)
+                                Card(
+                                    child: ListTile(
+                                        minVerticalPadding: 16,
+                                        title: Text(_BookTabs.titles[book]!),
+                                        subtitle: Text('SMILE ${index + 7}',
+                                            textDirection: TextDirection.ltr),
+                                        trailing:
+                                            const Icon(Icons.arrow_forward),
+                                        onTap: () => s.packs.hasBook(book)
+                                            ? selectGrade(book)
+                                            : _open(context,
+                                                const DownloadsScreen(), ref))),
+                            ]);
+                      }
+                      if (tab == 2) {
+                        return AudioLibrary(d.book, key: ValueKey(d.book));
+                      }
                       final units = (s.packs.bookMeta[d.book]!['units'] as List)
                           .cast<Map<String, dynamic>>();
                       final picked = (ref.watch(_unitProvider(d.book)) ??
@@ -200,18 +250,16 @@ class HomeScreen extends ConsumerWidget {
                               if (s.license.status ==
                                   LicenseStatus.clockTampered)
                                 _Notice(
-                                    'يبدو أن تاريخ الجهاز رجع للخلف. صحّح التاريخ والوقت من إعدادات الجهاز، أو اتصل بالإنترنت مرة واحدة ليتأكد التطبيق من الوقت. تقدمك محفوظ.',
+                                    'يبدو أن تاريخ الجهاز غير صحيح. صحّح التاريخ والوقت من إعدادات الجهاز، أو اتصل بالإنترنت مرة واحدة ليتأكد التطبيق من الوقت. تقدمك محفوظ.',
                                     color: context.c.rewardC),
                               if (s.license.promoActive && !s.license.ownActive)
                                 _Notice(
                                     'بمناسبة الإطلاق: إنجليزك مجاني بالكامل حتى ${arDate(s.license.promoUntil!)}. كل الوحدات مفتوحة.',
                                     color: context.c.successC),
-                              if (tab != 2) ...[
+                              if (tab == 1) ...[
                                 _BookTabs(
                                     current: d.book,
-                                    onPick: (b) => ref
-                                        .read(_bookProvider.notifier)
-                                        .state = b,
+                                    onPick: selectGrade,
                                     onDownload: () => _open(
                                         context, const DownloadsScreen(), ref)),
                                 const SizedBox(height: 12),
@@ -219,14 +267,8 @@ class HomeScreen extends ConsumerWidget {
                               if (tab == 0) ...[
                                 if (d.resume != null)
                                   _TodayCard(
-                                    icon: 'assets/studio/sidr.webp',
-                                    title: d.resume!.unfinished
-                                        ? 'كمّل من محل وقفت'
-                                        : (d.resume!.retry
-                                            ? 'أعد الدرس'
-                                            : (d.done > 0
-                                                ? 'ابدأ الدرس التالي'
-                                                : 'ابدأ أول درس')),
+                                    icon: 'assets/studio/hudhud-welcome.webp',
+                                    title: LearnerText.resume,
                                     sub: d.book == 'smile2'
                                         ? d.resume!.ar
                                         : '${d.resume!.ar} · الوحدة ${arNum(d.resume!.unitNo)}',
@@ -246,9 +288,9 @@ class HomeScreen extends ConsumerWidget {
                                     icon: 'icons/ic-map.webp',
                                     title: d.done == d.total
                                         ? 'أكملت الكتاب، ما شاء الله!'
-                                        : 'افتح باقي الوحدات',
+                                        : 'الوحدات المتاحة',
                                     sub: d.done == d.total
-                                        ? 'شوف أختامك في رحلتك'
+                                        ? 'شاهد أختامك في رحلتك'
                                         : 'أدخل مفتاح التفعيل',
                                     color: LearningColors.forest,
                                     foreground: LearningColors.onForest,
@@ -259,6 +301,11 @@ class HomeScreen extends ConsumerWidget {
                                             : const ActivationScreen(),
                                         ref),
                                   ),
+                                OutlinedButton.icon(
+                                    icon: const Icon(Icons.headphones),
+                                    onPressed: () =>
+                                        ref.read(_homeTab.notifier).state = 2,
+                                    label: const Text(LearnerText.audio)),
                                 _DailyPractice(
                                     data: d,
                                     open: (page) => _open(context, page, ref)),
@@ -269,7 +316,7 @@ class HomeScreen extends ConsumerWidget {
                                         context, const GamesScreen(), ref),
                                     icon: const Icon(
                                         Icons.sports_esports_outlined),
-                                    label: const Text('اتدرّب بلعبة'),
+                                    label: const Text('تدرّب بلعبة'),
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -386,7 +433,7 @@ class HomeScreen extends ConsumerWidget {
                                     onTap: () => _open(context,
                                         StudyScreen(book: d.book), ref)),
                               ],
-                              if (tab == 2) ...[
+                              if (tab == 3) ...[
                                 Text('تقدّمك',
                                     style: Theme.of(context)
                                         .textTheme
@@ -464,7 +511,7 @@ class _WeeklyCard extends StatelessWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton(
                       onPressed: onPractice,
-                      child: const Text('كمّل التحدّي'))),
+                      child: const Text('تابع التحدّي'))),
           ]),
         ),
       );

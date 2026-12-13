@@ -33,3 +33,16 @@ class Strings {
   String get creditName => s('MC_CREDIT_NAME');
   String get creditUrl => s('MC_CREDIT_URL');
 }
+
+abstract final class LearnerText {
+  static const grade = 'اختر صفّك';
+  static const welcome = 'مرحبًا، أنا هدهد. اختر صفّك لنبدأ.';
+  static const resume = 'تابع درسك';
+  static const audio = 'مراجعة الصوتيات';
+  static const home = 'الرئيسية';
+  static const lessons = 'دروسي';
+  static const review = 'المراجعة';
+  static const account = 'حسابي';
+  static const listen = 'استمع أولًا، ثم اختر الإجابة.';
+  static const hint = 'اقرأ السؤال مرة أخرى وابحث عن الكلمة التي تعلّمتها.';
+}

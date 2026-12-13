@@ -8,14 +8,14 @@ import '../../core/feedback.dart';
 import '../../core/theme.dart';
 
 const studioLabels = {
-  'pictures': 'اختار الصورة المطابقة',
+  'pictures': 'اختر الصورة المطابقة',
   'identify': 'سمِّ ما تراه',
-  'listen': 'استمع واختار الكلمة',
+  'listen': 'استمع واختر الكلمة',
   'memory': 'ذاكرة الكلمات',
   'classify': 'صنّف العبارات',
   'spell': 'كوّن الكلمة من الحروف',
-  'missing': 'اختار الحرف الناقص',
-  'correct': 'صلّح الجملة',
+  'missing': 'اختر الحرف الناقص',
+  'correct': 'صحّح الجملة',
   'conversation': 'ردّ في المحادثة',
   'dictation': 'إملاء',
 };
@@ -339,7 +339,7 @@ class _MemoryExerciseState extends ConsumerState<MemoryExercise> {
       setState(() {
         _mistakes++;
         _second = index;
-        _message = 'الكلمتين ما متطابقتين. جرّب زوج تاني.';
+        _message = 'الكلمتان مختلفتان. جرّب زوجًا آخر.';
       });
       _hide = Timer(const Duration(milliseconds: 950), () {
         if (mounted) {
@@ -355,7 +355,7 @@ class _MemoryExerciseState extends ConsumerState<MemoryExercise> {
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const ExerciseHeading('ذاكرة الكلمات'),
-        const Text('شوف الكلمات، بعدين اقلب بطاقتين في كل مرة لتلقى الأزواج.'),
+        const Text('اقرأ الكلمات، ثم اقلب بطاقتين في كل مرة وابحث عن الزوج المطابق.'),
         if (_preview) TextButton(onPressed: () => setState(() => _preview = false), child: const Text('غطِّ البطاقات وابدأ')),
         const SizedBox(height: 8),
         for (var i = 0; i < _cards.length; i += 2)
@@ -443,7 +443,7 @@ class _ListeningClipState extends ConsumerState<ListeningClip> {
                     ),
                   ),
                 ),
-              if (_failed) Semantics(liveRegion: true, child: const Text('الصوت ما اشتغل. اتأكد إن الوحدة محفوظة أو جرّب تاني.')),
+              if (_failed) Semantics(liveRegion: true, child: const Text('تعذّر تشغيل الصوت. تأكّد من حفظ الوحدة ثم حاول مرة أخرى.')),
             ]);
           },
         ),

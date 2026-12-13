@@ -42,7 +42,7 @@ class _CompetitionsScreenState extends ConsumerState<CompetitionsScreen> {
   Future<Map<String, dynamic>> _request({int? id, Map<String, Object?>? body}) async {
     final profile = await ref.read(servicesProvider).db.getJson('progress_sync');
     final token = profile?['token'];
-    if (token is! String) throw const _ContestError('اربط حسابك أولاً عشان تشارك باسم مستعار.');
+    if (token is! String) throw const _ContestError('اربط حسابك أولاً لتشارك باسم مستعار.');
     final url = Uri.parse('$siteUrl/api/competition.php').replace(queryParameters: body == null && id != null ? {'season': '$id'} : null);
     final request = http.Request(body == null ? 'GET' : 'POST', url)
       ..followRedirects = false
@@ -61,7 +61,7 @@ class _CompetitionsScreenState extends ConsumerState<CompetitionsScreen> {
     } on _ContestError {
       rethrow;
     } catch (_) {
-      throw const _ContestError('الاتصال انقطع. تقدر ترجع لنفس السؤال لما يرجع النت.');
+      throw const _ContestError('انقطع الاتصال. يمكنك العودة إلى السؤال عند اتّصال جهازك بالإنترنت.');
     } finally {
       client.close();
     }
@@ -145,7 +145,7 @@ class _CompetitionsScreenState extends ConsumerState<CompetitionsScreen> {
               child: const Text('اربط الحساب')),
         ] else if (season == null) ...[
           const Text('تحديات إنجليزي مجانية. درجتك لك، واللوحة تعرض متوسطات الفرق فقط.'),
-          if (!_busy && list.isEmpty && _error == null) const Text('ما في تحديات مجدولة حالياً. راجع دروسك أو جرّب التحدّي الأسبوعي.'),
+          if (!_busy && list.isEmpty && _error == null) const Text('لا توجد تحديات مجدولة حالياً. راجع دروسك أو جرّب التحدّي الأسبوعي.'),
           for (final item in list)
             ListTile(
               title: Text(item['title'] as String),
@@ -180,7 +180,7 @@ class _CompetitionsScreenState extends ConsumerState<CompetitionsScreen> {
       if (state == 'new' && season['open'] == true) ...[
         DropdownButtonFormField<String>(
           initialValue: _team ?? '',
-          decoration: const InputDecoration(labelText: 'اختار فريقاً إذا داير تشارك مع ولاية'),
+          decoration: const InputDecoration(labelText: 'اختر فريقاً إذا أردت المشاركة مع ولاية'),
           isExpanded: true,
           items: [
             const DropdownMenuItem(value: '', child: Text('بدون فريق')),

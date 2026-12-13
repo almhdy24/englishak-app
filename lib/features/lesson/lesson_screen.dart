@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' show Random;
 
 import 'package:englishak_core/englishak_core.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/services.dart';
 import '../../core/feedback.dart';
+import '../../core/hudhud.dart';
 import '../../core/learning_profile.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -57,6 +59,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   int _timeLeft = 0;
   bool _timerHidden = false;
   Map<String, dynamic>? _result;
+  int? _shuffleSeed;
   int _render = 0; // forces item widgets to rebuild for a new item
 
   bool get _isLesson => widget.mode == 'lesson';
@@ -106,18 +109,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       items = sess.items;
       if (widget.mode == 'challenge' && widget.timer) _startTimer(sess.timer);
     }
+    final partial = _isLesson ? await s.db.getJson(_partialKey) : null;
+    _shuffleSeed = partial?['seed'] as int? ?? s.rng.nextInt(1 << 30);
+    final shuffle = _isLesson ? Random(_shuffleSeed) : s.rng;
     final catalog = await _studioCatalog;
     if (!mounted) return;
     for (var i = 0; i < items.length; i++) {
       final item = studioItem(catalog, jsonDecode(jsonEncode(items[i])) as Map<String, dynamic>);
-      final c = shuffledOptions(item, s.rng);
+      final c = shuffledOptions(item, shuffle);
       c['_idx'] = i;
       _all.add(c);
     }
     _queue.addAll(studioSequence(catalog, _isLesson ? widget.keyId : '', _all));
     _total = _all.length;
     _graded = _all.where(isGraded).length;
-    if (_isLesson) await _restorePartial();
+    if (partial != null && _restorePartial(partial)) return;
     _show();
   }
 
@@ -130,36 +136,35 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     });
   }
 
-  /* ---------- partial save (lessons only, 7 days) ---------- */
+  /* ---------- partial save (lessons only) ---------- */
   Future<void> _savePartial() async {
-    if (!_isLesson || _cleared == 0 || _queue.where((q) => q['_done'] != true).isEmpty) return;
+    if (!_isLesson || _queue.isEmpty) return;
     await s.db.setJson(_partialKey, {
+      'seed': _shuffleSeed,
+      'checked': _phase == _Phase.checked && _cur?['_done'] == true,
+      'feedback': _feedback,
+      'ok': _feedbackOk,
+      'hint': _hintUsed,
       'cleared': _cleared,
       'gradedFirst': _gradedFirst,
       'answers': _answers,
       'mistakes': _mistakes.take(12).toList(),
       'remaining': [
         for (final q in _queue)
-          if (q['_done'] != true) {'idx': q['_idx'], 'retry': q['_retry'] == true, 'skipped': q['_skipped'] == true}
+          {'done': q['_done'] == true, 'id': q['id'], 'idx': q['_idx'], 'retry': q['_retry'] == true, 'skipped': q['_skipped'] == true}
       ],
       'ts': DateTime.now().millisecondsSinceEpoch,
     });
   }
 
-  Future<void> _restorePartial() async {
-    final j = await s.db.getJson(_partialKey);
-    if (j == null) return;
-    if (DateTime.now().millisecondsSinceEpoch - ((j['ts'] as num?) ?? 0) > 7 * 86400000) {
-      await s.db.remove(_partialKey);
-      return;
-    }
+  bool _restorePartial(Map<String, dynamic> j) {
     final rem = <Map<String, dynamic>>[];
     for (final r in (j['remaining'] as List).cast<Map<String, dynamic>>()) {
-      final idx = r['idx'] as int;
+      final idx = r['id'] is String ? _all.indexWhere((it) => it['id'] == r['id']) : r['idx'] as int;
       if (idx < 0 || idx >= _all.length) continue;
-      rem.add({..._all[idx], '_retry': r['retry'] == true, '_skipped': r['skipped'] == true});
+      rem.add({..._all[idx], '_done':r['done']==true, '_retry': r['retry'] == true, '_skipped': r['skipped'] == true});
     }
-    if (rem.isEmpty || rem.length >= _all.length) return;
+    if (rem.isEmpty) return false;
     _queue
       ..clear()
       ..addAll(rem);
@@ -167,6 +172,18 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     _gradedFirst = (j['gradedFirst'] as num?)?.toInt() ?? 0;
     _answers.addAll(((j['answers'] as Map?) ?? const {}).map((k, v) => MapEntry(k as String, (v as num).toInt())));
     _mistakes.addAll(((j['mistakes'] as List?) ?? const []).cast<String>());
+    if (_cur?['_done'] == true && j['checked'] == true) {
+      setState(() {
+        _phase = _Phase.checked;
+        _feedback = j['feedback'] as String?;
+        _feedbackOk = j['ok'] == true;
+        _render++;
+      });
+      return true;
+    }
+    _show();
+    if(j['hint']==true) setState(() { _hintUsed=true; _hintLevel=1; });
+    return true;
   }
 
   /* ---------- flow ---------- */
@@ -306,6 +323,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       _savePartial();
     } else if (_cur?['_done'] == true) {
       _queue.removeAt(0);
+      _hintUsed = false;
+      _savePartial();
     }
     s.audio.stop();
     _show();
@@ -317,6 +336,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       _hintUsed = true;
       _hintLevel = 1;
     });
+    _savePartial();
   }
 
   Future<void> _finish() async {
@@ -370,8 +390,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 
   Future<bool> _confirmExit() async {
     if (_phase == _Phase.saving) return false;
-    if (_phase == _Phase.done || _cleared == 0 || _queue.isEmpty) return true;
-    final leave = await confirmDialog(context, 'تخرج من الدرس؟', 'تقدّمك الجزئي محفوظ على هذا الجهاز.', yes: 'خروج', no: 'كمّل');
+    if (_phase == _Phase.done || _queue.isEmpty) return true;
+    final leave = await confirmDialog(context, 'تخرج من الدرس؟', 'تقدّمك الجزئي محفوظ على هذا الجهاز.', yes: 'خروج', no: 'تابع');
     if (leave) await _savePartial();
     return leave;
   }
@@ -406,7 +426,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                     ? '⏱'
                                     : (_timeLeft > 0
                                         ? '${_timeLeft ~/ 60}:${(_timeLeft % 60).toString().padLeft(2, '0')}'
-                                        : 'انتهى الوقت، أكمل براحتك'),
+                                        : 'انتهى الوقت. يمكنك المتابعة'),
                                 textDirection: TextDirection.ltr),
                           ),
                       ],
@@ -445,7 +465,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         return _Message(
             widget.mode == 'mistakes'
                 ? 'دفترك نظيف! أي سؤال تخطئ فيه يظهر هنا لتتدرب عليه.'
-                : 'ما في مراجعة اليوم. راجعت كل المطلوب، ممتاز! جرّب لعبة قصيرة أو كمّل درسك.',
+                : 'أتممت مراجعة اليوم. يمكنك متابعة درسك أو تجربة لعبة قصيرة.',
             action: FilledButton(
                 onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const GamesScreen())),
                 child: const Text('العب لعبة')));
@@ -461,6 +481,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   key: ValueKey(_render),
                   padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
                   children: [
+                    if (_hintUsed && _phase == _Phase.answer) const Hudhud(HudhudPose.hint)
+                    else if (it['say'] != null && _phase == _Phase.answer) const Hudhud(HudhudPose.listen),
                     ItemView(
                       key: ValueKey('item$_render'),
                       item: it,
@@ -506,8 +528,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Row(children: [
-                  Image.asset(_feedbackOk ? 'assets/studio/sidr-cheer.webp' : 'assets/studio/sidr-think.webp',
-                      width: 54, height: 44, excludeFromSemantics: true),
+                  Hudhud(_feedbackOk ? HudhudPose.cheer : HudhudPose.hint, message:false),
                   const SizedBox(width: 7),
                   Expanded(
                       child: Text(_feedback!,
@@ -577,7 +598,7 @@ class _ResultView extends ConsumerWidget {
       'lesson' =>
         score >= 90 ? 'ممتاز، أتقنت الدرس!' : (score >= 70 ? 'أحسنت!' : (score >= 60 ? 'جيد، أكملت الدرس!' : 'قرّبت! مراجعة قصيرة ثم نعيد الدرس')),
       'challenge' => result['passed'] == true ? 'نجحت في التحدي!' : 'محاولة جيدة! راجع النقاط الضعيفة وجرّب مرة ثانية',
-      'skipcheck' => result['passed'] == true ? 'ممتاز! تقدر تتخطى الدروس الباقية' : 'كمّل الدروس بالترتيب، تقدمك ممتاز',
+      'skipcheck' => result['passed'] == true ? 'ممتاز! يمكنك تخطّي الدروس المتبقية' : 'تابع الدروس بالترتيب، تقدمك ممتاز',
       'warmup' => 'يلا نعيد الدرس!',
       'review' => 'أنهيت مراجعة اليوم',
       _ => 'أنهيت دفتر الأخطاء',
@@ -639,7 +660,7 @@ class _ResultView extends ConsumerWidget {
           if ((mode == 'challenge' || mode == 'exam') && weak.isNotEmpty)
             OutlinedButton(onPressed: () => _go(context, LessonScreen(mode: 'mistakes', keyId: keyId)), child: const Text('راجع نقاط الضعف')),
           if (mode == 'challenge' && result['passed'] == true)
-            FilledButton(onPressed: () => _go(context, JourneyScreen(book: book)), child: const Text('شوف رحلتك')),
+            FilledButton(onPressed: () => _go(context, JourneyScreen(book: book)), child: const Text('اعرض رحلتك')),
           if ((mode == 'review' || mode == 'mistakes') && result['dueLeft'] != null)
             Text((result['dueLeft'] as int) > 0 ? 'باقي ${arNum(result['dueLeft'] as int)} للمراجعة لاحقاً' : 'خلصت مراجعة اليوم كلها!',
                 textAlign: TextAlign.center),

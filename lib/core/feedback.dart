@@ -10,7 +10,7 @@ import 'services.dart';
 
 enum Cue { tap, correct, incorrect, match, complete, results, xp, achievement, milestone, celebration }
 
-enum FeedbackSetting { sound, haptic, motion }
+enum FeedbackSetting { sound, haptic, motion, reduceHints }
 
 final feedbackProvider = ChangeNotifierProvider<LearningFeedback>((ref) => LearningFeedback(ref.read(servicesProvider).db));
 
@@ -57,7 +57,7 @@ class LearningFeedback extends ChangeNotifier {
     if (_disposed) return;
     notifyListeners();
     await db.setJson('learning_feedback', {for (final item in FeedbackSetting.values) item.name: enabled(item)});
-    if (value && setting != FeedbackSetting.motion && !_disposed) play(Cue.tap);
+    if (value && (setting == FeedbackSetting.sound || setting == FeedbackSetting.haptic) && !_disposed) play(Cue.tap);
   }
 
   void play(Cue cue, {Cue? then}) {
