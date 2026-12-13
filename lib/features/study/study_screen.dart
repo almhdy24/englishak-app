@@ -51,6 +51,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: DropdownButton<int>(
+                  itemHeight: null,
                   value: _unit,
                   isExpanded: true,
                   onChanged: (value) {
@@ -495,27 +496,34 @@ class _StudyLessonState extends ConsumerState<StudyLesson> {
                     margin: const EdgeInsets.only(bottom: 12),
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                        color: LearningColors.forest,
+                        color: Theme.of(context).colorScheme.primaryContainer,
                         borderRadius: BorderRadius.circular(22)),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                               '${widget.entry['grade']} · تدريب الوحدة ${arNum(_unit)}',
-                              style:
-                                  const TextStyle(color: LearningColors.lime)),
+                              style: TextStyle(
+                                  color:
+                                      Theme.of(context).colorScheme.primary)),
                           Text(_lesson['title'] as String,
-                              style: const TextStyle(
-                                  fontSize: 28,
+                              style: TextStyle(
+                                  fontSize: 24,
                                   fontWeight: FontWeight.w600,
-                                  color: LearningColors.onForest)),
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer)),
                           Text(_lesson['english'] as String,
                               textDirection: TextDirection.ltr,
-                              style: en(context)
-                                  .copyWith(color: LearningColors.onForest)),
+                              style: en(context).copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer)),
                           Text(_lesson['goal'] as String,
-                              style: const TextStyle(
-                                  color: LearningColors.onForest)),
+                              style: TextStyle(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onPrimaryContainer)),
                         ]),
                   ),
                 if (_step == 0 && !_units)

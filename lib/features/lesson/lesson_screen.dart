@@ -144,6 +144,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     for (var i = 0; i < items.length; i++) {
       final item = studioItem(
           catalog, jsonDecode(jsonEncode(items[i])) as Map<String, dynamic>);
+      if (item['_from'] == 'flash') {
+        item.remove('img');
+      }
       final c = shuffledOptions(item, shuffle);
       c['_idx'] = i;
       _all.add(c);
@@ -636,6 +639,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       default:
         final it = _cur!;
         final book = bookOfItem(it, _book);
+        final exampleId = switch (it['id']) {
+          's2u1l1-07' => 's2u1l1-02',
+          's2u1l1-08' || 's2u1l1-10' => 's2u1l1-03',
+          _ => it['_from'] == 'flash' ? it['id'] as String? : null,
+        };
+        final model = exampleId == null
+            ? null
+            : s.packs.content.itemFind(exampleId)?.item;
         return Center(
             child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 620),
@@ -660,20 +671,19 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                       },
                       onMatchDone: _matchDone,
                     ),
-                    if (it['id'] == 's2u1l1-07' &&
+                    if (model != null &&
+                        model['ex'] is String &&
                         _phase == _Phase.checked &&
-                        (_feedbackOk || (it['_errors'] ?? 0) >= 2))
-                      for (final model
-                          in _all.where((v) => v['id'] == 's2u1l1-02'))
-                        Card(
-                            child: ListTile(
-                                title: Text(model['ex'],
-                                    textDirection: TextDirection.ltr,
-                                    style: en(context)),
-                                trailing: HearButton(book, model['audio_ex']))),
+                        (it['_retryNow'] != true || (it['_errors'] ?? 0) >= 2))
+                      Card(
+                          child: ListTile(
+                              title: Text(model['ex'],
+                                  textDirection: TextDirection.ltr,
+                                  style: en(context)),
+                              trailing: HearButton(book, model['audio_ex']))),
                     if (_combo >= 3 && _phase == _Phase.checked && _feedbackOk)
                       Center(
-                          child: Text('${arNum(_combo)} صح متتالية',
+                          child: Text('${arNum(_combo)} إجابات صحيحة متتالية',
                               style: TextStyle(color: context.c.success))),
                   ],
                 )));
@@ -839,7 +849,7 @@ class _ResultView extends ConsumerWidget {
     final isLesson = mode == 'lesson';
     final head = switch (mode) {
       'lesson' => score >= 90
-          ? 'ممتاز، أتقنت الدرس!'
+          ? 'ممتاز، أكملت الدرس!'
           : (score >= 70
               ? 'أحسنت!'
               : (score >= 60

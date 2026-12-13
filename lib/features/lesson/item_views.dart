@@ -391,8 +391,9 @@ class _ChoiceState extends ConsumerState<_Choice> {
         : _audio(s, widget.book, it, 'audio', it['say'].toString(), 'say');
     final visuals = it['visuals'] as Map?;
     Widget option(int i) {
-      if (i == hidden && (it['_errors'] ?? 0) >= 2)
+      if (i == hidden && (it['_errors'] ?? 0) >= 2) {
         return const SizedBox.shrink();
+      }
       final text = options[i];
       final visual = visuals?[text] as List?;
       final arabic = RegExp('[؀-ۿ]').hasMatch(text);

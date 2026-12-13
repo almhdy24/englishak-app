@@ -487,6 +487,11 @@ void main() {
     expect(find.textContaining('المكتبة مكان'), findsOneWidget);
     await matrix('hint');
     await tap(find.text('حاول مجددًا'));
+    await tap(find.text('At the pharmacy'));
+    await tap(find.text('تحقق'));
+    expect(find.text('We buy fresh bread from the bakery.'), findsOneWidget);
+    await tap(find.text('جرّب خيارين'));
+    expect(find.byType(ExerciseTile), findsNWidgets(2));
     await tap(find.text('At the bakery'));
     await tap(find.text('تحقق'));
     await flush();

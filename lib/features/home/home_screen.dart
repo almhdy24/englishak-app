@@ -39,6 +39,7 @@ class _HomeData {
   })? resume;
   final int done, total;
   final bool needsGrade;
+  final List<String> missed;
   const _HomeData(
       this.book,
       this.progress,
@@ -51,7 +52,8 @@ class _HomeData {
       this.resume,
       this.done,
       this.total,
-      this.needsGrade);
+      this.needsGrade,
+      this.missed);
 }
 
 final _bookProvider = StateProvider<String?>((ref) => null);
@@ -122,7 +124,15 @@ final _homeProvider = FutureProvider.autoDispose<_HomeData>((ref) async {
       resume,
       done,
       total,
-      previous == null);
+      previous == null, [
+    for (final id in await e.mistakeItemIds(limit: 3))
+      if (s.packs.content.itemFind(id) case final item?)
+        (item.item['q'] ??
+                item.item['en'] ??
+                item.item['say'] ??
+                item.lesson['title_ar'])
+            .toString()
+  ]);
 });
 
 class HomeScreen extends ConsumerWidget {
@@ -456,6 +466,15 @@ class HomeScreen extends ConsumerWidget {
                                       data: d,
                                       open: (page) =>
                                           _open(context, page, ref)),
+                                for (final missed in d.missed.toSet())
+                                  Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 6),
+                                      child: Text(missed,
+                                          textDirection: RegExp('[a-zA-Z]')
+                                                  .hasMatch(missed)
+                                              ? TextDirection.ltr
+                                              : TextDirection.rtl)),
                                 ExpansionTile(
                                     title:
                                         const Text('الأهداف والرحلة والأنشطة'),
