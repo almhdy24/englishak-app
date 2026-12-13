@@ -30,7 +30,7 @@ Note: website APKs signed with the upload key and Play-installed builds (signed 
 4. Local light checks (phone): `cd packages/englishak_core && dart test`, `dart analyze lib test`, `flutter test -j 1 test/packs_test.dart`.
 5. Run `android.yml` on the review branch. The workflow builds a signed universal direct APK, per-ABI direct APKs, the Play AAB, `release.json`, and `SHA256SUMS` in GitHub Actions.
 6. Verify the review build and test on a low-end device before tagging. The universal APK version code must exceed the version code of every previous direct APK, including per-ABI overrides.
-7. Push the reviewed stable version tag from `main`. GitHub Actions publishes the signed files to GitHub Releases. The stable universal asset is `englishak-android.apk`.
+7. Push the reviewed stable version tag from `main`. GitHub Actions publishes the verified universal APK and its metadata to GitHub Releases as `englishak-android.apk`. The per-ABI APKs and Play AAB remain in the Actions archive.
 8. Verify the anonymous public download with the website's `bin/verify-android-download.py`. Select its verified metadata in `android_release_manifest`, then check the same-site download route.
 
 ## Low-end device test (manual, ~20 minutes)
