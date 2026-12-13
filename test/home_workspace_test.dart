@@ -363,6 +363,10 @@ void main() {
     expect(await tester.runAsync(services.store.mistakesCount), 1);
     expect(tester.takeException(), isNull);
   });
+}
+
+void registerTownTest() {
+  sqfliteFfiInit();
   testWidgets('town practice resumes a wrong choice and offers guided recall',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(360, 780));
@@ -446,7 +450,10 @@ void main() {
             scale = factor;
             await tester.binding.setSurfaceSize(Size(w.toDouble(), 780));
             await tester.pumpWidget(lessonApp());
-            await tester.pumpAndSettle();
+            for (var frame = 0; frame < 4; frame++) {
+              await tester.pump(const Duration(milliseconds: 150));
+            }
+            expect(find.byType(CircularProgressIndicator), findsNothing);
             final render = boundary.currentContext!.findRenderObject()!
                 as RenderRepaintBoundary;
             await tester.runAsync(() async {
@@ -469,6 +476,10 @@ void main() {
     expect(readMode(null), ThemeMode.light);
     await tester.pumpWidget(lessonApp());
     await flush();
+    for (var i = 0; i < 8 && find.text('bakery').evaluate().isEmpty; i++) {
+      await flush();
+    }
+    expect(find.text('bakery'), findsOneWidget);
     await matrix('word');
     for (final word in ['bakery', 'library', 'pharmacy']) {
       expect(find.text(word), findsOneWidget);

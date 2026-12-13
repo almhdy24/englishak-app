@@ -19,9 +19,10 @@ import 'challenge_screen.dart';
 import 'item_views.dart';
 import 'exercise_views.dart';
 
-final _studioCatalog = rootBundle
-    .loadString('assets/studio/activities.json')
-    .then((json) => jsonDecode(json) as Map<String, dynamic>);
+Map<String, dynamic>? _catalog;
+Future<Map<String, dynamic>> _loadCatalog() async => _catalog ??=
+    jsonDecode(await rootBundle.loadString('assets/studio/activities.json'))
+        as Map<String, dynamic>;
 
 String bookOfItem(Map<String, dynamic> it, String fallback) {
   final id = it['id'] as String?;
@@ -139,7 +140,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     }
     _shuffleSeed = partial?['seed'] as int? ?? s.rng.nextInt(1 << 30);
     final shuffle = _isLesson ? Random(_shuffleSeed) : s.rng;
-    final catalog = await _studioCatalog;
+    final catalog = await _loadCatalog();
     if (!mounted) return;
     for (var i = 0; i < items.length; i++) {
       final item = studioItem(
